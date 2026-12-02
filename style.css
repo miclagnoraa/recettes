@@ -2433,3 +2433,705 @@ body {
   90%  { rotate: -15deg; }
   100% { scale: 1; rotate: -12deg; }
 }
+
+/* =========================================================
+   15. ★ ÉTAPE 5 : LE PASSEPORT ET LE VOYAGE SURPRISE
+   ========================================================= */
+
+/* ---------- 15.1 La boussole du voyage surprise ---------- */
+.boussole-surprise {
+  position: absolute;
+  top: -14px;
+  right: 3%;
+  z-index: 4;
+  width: clamp(92px, 20vw, 150px);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  rotate: 6deg;
+  filter: drop-shadow(0 6px 6px rgba(74, 52, 36, 0.35));
+  transition: transform 0.3s ease;
+}
+.boussole-surprise svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.boussole-surprise:hover {
+  transform: translateY(-3px);
+}
+.boussole-surprise:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 4px;
+}
+.boussole-surprise.en-cours {
+  cursor: progress;
+}
+.boussole-surprise__texte {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: "Homemade Apple", cursive;
+  font-size: clamp(0.7rem, 2.4vw, 0.95rem);
+  color: var(--encre-nuit);
+  text-align: center;
+  white-space: nowrap;
+  rotate: -8deg;
+  text-shadow: 0 0 4px rgba(247, 243, 234, 0.95), 0 0 8px rgba(247, 243, 234, 0.8);
+}
+
+
+/* ---------- 15.2 Les mini-tampons sur la carte ---------- */
+.marques-tampons {
+  pointer-events: none;
+}
+.marque circle {
+  fill: rgba(247, 243, 234, 0.85);
+  stroke: var(--encre-nuit);
+  stroke-width: 1;
+  stroke-dasharray: 2 1.5;
+}
+.marque path {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ---------- 15.3 La section du passeport ---------- */
+.zone-passeport {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 6% 1rem;
+}
+
+.passeport {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.4rem;
+  perspective: 1600px;
+}
+
+
+/* ---------- 15.4 La couverture bleu égéen ---------- */
+.passeport__couverture {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: min(300px, 78vw);
+  aspect-ratio: 0.72;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: none;
+  border-radius: 6px 14px 14px 6px;
+  background: radial-gradient(ellipse at 30% 20%, #2D78A8, var(--bleu-egeen) 55%, #154566);
+  box-shadow:
+    inset 8px 0 12px rgba(0, 0, 0, 0.25),
+    var(--ombre-objet),
+    0 18px 30px rgba(30, 42, 58, 0.25);
+  color: var(--jaune-soleil);
+  font-family: "Special Elite", monospace;
+  cursor: pointer;
+  rotate: -2deg;
+  transform-origin: left center;
+  transition: translate 0.3s ease;
+}
+/* Le grain du carton */
+.passeport__couverture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--texture-grain);
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* Le filet doré */
+.passeport__couverture::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(232, 182, 74, 0.5);
+  border-radius: 4px 10px 10px 4px;
+  pointer-events: none;
+}
+.passeport__couverture:hover {
+  translate: 0 -4px;
+}
+.passeport__couverture:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 5px;
+}
+.passeport__couverture[hidden] {
+  display: none;
+}
+.passeport__republique {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.passeport__embleme {
+  width: 42%;
+}
+.passeport__nom {
+  font-size: clamp(0.95rem, 4vw, 1.15rem);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+.passeport__aide {
+  font-family: "Kalam", cursive;
+  font-size: 0.9rem;
+  color: rgba(247, 243, 234, 0.75);
+}
+/* L'étiquette "nouveau tampon !" sur la couverture */
+.passeport__badge {
+  position: absolute;
+  top: 16px;
+  right: 6px;
+  z-index: 2;
+  padding: 0.2rem 0.6rem;
+  background: var(--terracotta);
+  color: var(--blanc-chaux);
+  font-size: 0.7rem;
+  rotate: 8deg;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: badge-respire 1.8s ease-in-out infinite;
+}
+.passeport__badge[hidden] {
+  display: none;
+}
+@keyframes badge-respire {
+  50% { scale: 1.08; }
+}
+
+
+/* ---------- 15.5 Ouvrir et fermer le passeport (3D) ---------- */
+.passeport.ouverture .passeport__couverture {
+  pointer-events: none;
+  animation: couverture-ouvre 0.6s cubic-bezier(0.5, 0, 0.6, 1) forwards;
+}
+.passeport.fermeture .passeport__couverture {
+  animation: couverture-ferme 0.5s ease-out;
+}
+.passeport.est-ouvert .passeport__interieur {
+  animation: interieur-deplie 0.55s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+@keyframes couverture-ouvre {
+  from { transform: rotateY(0); opacity: 1; }
+  80%  { opacity: 1; }
+  to   { transform: rotateY(-110deg); opacity: 0; }
+}
+@keyframes couverture-ferme {
+  from { transform: rotateY(-110deg); opacity: 0; }
+  to   { transform: rotateY(0); opacity: 1; }
+}
+@keyframes interieur-deplie {
+  from { transform: rotateY(60deg) scale(0.96); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+
+/* ---------- 15.6 L'intérieur du passeport ---------- */
+.passeport__interieur {
+  width: 100%;
+  padding: 0.8rem;
+  border: 6px solid var(--bleu-egeen);
+  border-radius: 10px;
+  background: #F3EEE2;
+  box-shadow: var(--ombre-objet), 0 18px 30px rgba(30, 42, 58, 0.2);
+  transform-origin: left center;
+}
+.passeport__interieur[hidden] {
+  display: none;
+}
+.passeport__barre-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.3rem 0.6rem;
+  font-family: "Special Elite", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bleu-egeen);
+}
+.passeport__fermer {
+  padding: 0.4rem;
+  border: none;
+  background: none;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  color: var(--terracotta);
+  cursor: pointer;
+}
+.passeport__fermer:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+}
+
+/* Les pages défilent sur le côté (glisser du doigt ou flèches) */
+.passeport__pages {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.passeport__pages::-webkit-scrollbar {
+  display: none;
+}
+.passeport__pages:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+
+/* Une page de passeport (papier sécurisé avec motif "guilloché") */
+.passeport__page {
+  position: relative;
+  flex: 0 0 100%;
+  min-height: 380px;
+  padding: 1.2rem 1rem 2.2rem;
+  scroll-snap-align: start;
+  background-color: #FBF8F0;
+  background-image:
+    var(--texture-grain),
+    repeating-radial-gradient(circle at 50% 40%, rgba(31, 95, 139, 0.05) 0 2px, transparent 2px 9px);
+  box-shadow: inset 12px 0 16px -12px rgba(30, 42, 58, 0.25);
+}
+.passeport__titre-page {
+  margin: 0 0 0.9rem;
+  font-family: "IM Fell English SC", serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: var(--encre-nuit);
+}
+.passeport__numero {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0;
+  right: 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.7rem;
+  text-align: center;
+  color: rgba(74, 52, 36, 0.55);
+}
+.passeport__note {
+  margin: 0.8rem 0 0;
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--encre-sepia);
+}
+
+/* -- Page d'identité -- */
+.identite {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+.passeport__photo {
+  width: 84px;
+  height: 104px;
+  border: 2px solid var(--encre-sepia);
+  background: var(--parchemin);
+  rotate: -2deg;
+  box-shadow: 0 2px 4px rgba(74, 52, 36, 0.2);
+}
+.passeport__photo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.passeport__label {
+  display: block;
+  font-family: "Special Elite", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bleu-egeen);
+}
+.passeport__champ {
+  width: 100%;
+  padding: 0.1rem 0;
+  border: none;
+  border-bottom: 2px dotted var(--encre-sepia);
+  background: transparent;
+  font-family: "Kalam", cursive;
+  font-size: 1.3rem;
+  color: var(--encre-nuit);
+}
+.passeport__champ:focus {
+  outline: none;
+  border-bottom: 2px solid var(--terracotta);
+}
+.passeport__titre-actuel {
+  margin: 0.2rem 0 0;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1rem;
+  color: var(--bleu-egeen);
+}
+.passeport__ligne {
+  margin: 0.8rem 0 0;
+}
+.passeport__progression {
+  margin: 0.9rem 0 0.2rem;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  color: var(--encre-nuit);
+}
+.passeport__barre-svg {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: 22px;
+  overflow: visible;
+}
+.passeport__barre-cadre {
+  fill: none;
+  stroke: var(--encre-sepia);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.passeport__barre-remplie {
+  fill: var(--terracotta);
+  opacity: 0.8;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 1s ease 0.3s;
+}
+.passeport__prochain {
+  margin: 0.3rem 0 0;
+  font-family: "Kalam", cursive;
+  font-size: 0.9rem;
+  color: var(--encre-sepia);
+  opacity: 0.8;
+}
+.passeport__delivre {
+  margin: 0.8rem 0 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.7rem;
+  color: var(--encre-sepia);
+}
+/* La ligne "lisible par machine" en bas des vrais passeports */
+.passeport__machine {
+  margin: 1rem 0 0;
+  padding-top: 0.5rem;
+  overflow: hidden;
+  border-top: 1px dashed rgba(74, 52, 36, 0.3);
+  font-family: "Special Elite", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: var(--encre-nuit);
+  opacity: 0.7;
+}
+
+/* -- Les tampons des pays -- */
+.passeport__grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem 0.5rem;
+  justify-items: center;
+  align-items: center;
+  padding: 0.4rem 0;
+}
+
+.tampon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border: 3px double var(--couleur);
+  color: var(--couleur);
+  font-family: "Special Elite", monospace;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  filter: url(#filtre-encre);   /* effet d'encre irrégulière */
+  rotate: var(--rotation, -6deg);
+  translate: var(--decalage-x, 0) var(--decalage-y, 0);
+}
+.tampon--rond {
+  width: 98px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.tampon--ovale {
+  width: 124px;
+  height: 82px;
+  border-radius: 50%;
+}
+.tampon--rect {
+  width: 122px;
+  height: 76px;
+  border-radius: 4px;
+  outline: 1.5px solid var(--couleur);
+  outline-offset: -8px;
+}
+.tampon__haut {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+}
+.tampon__pays {
+  margin: 0.15rem 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+.tampon__date {
+  font-size: 0.58rem;
+}
+.tampon--special .tampon__pays {
+  font-size: 0.66rem;
+}
+
+/* Le nouveau tampon arrive en s'écrasant, puis tremble */
+.tampon--nouveau {
+  animation: tampon-nouveau 0.75s ease 0.7s both;
+}
+@keyframes tampon-nouveau {
+  0%   { opacity: 0; scale: 1.8; }
+  55%  { opacity: 0.9; scale: 0.94; }
+  65%  { translate: calc(var(--decalage-x, 0px) - 2px) var(--decalage-y, 0px); }
+  75%  { translate: calc(var(--decalage-x, 0px) + 2px) var(--decalage-y, 0px); }
+  85%  { translate: calc(var(--decalage-x, 0px) - 1px) var(--decalage-y, 0px); }
+  100% { opacity: 0.88; scale: 1; translate: var(--decalage-x, 0px) var(--decalage-y, 0px); }
+}
+
+/* Emplacement vide (aucun tampon encore) */
+.emplacement-vide {
+  display: grid;
+  place-items: center;
+  width: 98px;
+  aspect-ratio: 1;
+  margin: 1rem auto 0;
+  border: 2px dashed rgba(74, 52, 36, 0.3);
+  border-radius: 50%;
+  font-family: "Kalam", cursive;
+  font-size: 1.6rem;
+  color: rgba(74, 52, 36, 0.4);
+}
+
+/* -- Les tampons spéciaux -- */
+.emplacements-speciaux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.emplacement-special {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+.emplacement-special p {
+  margin: 0;
+}
+.emplacement-special__cadre {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  aspect-ratio: 1;
+  border: 2px dashed rgba(74, 52, 36, 0.35);
+  border-radius: 50%;
+}
+.emplacement-special__cadre.est-rempli {
+  border-color: transparent;
+}
+.emplacement-special__vide {
+  font-size: 1.6rem;
+  color: rgba(74, 52, 36, 0.3);
+}
+.emplacement-special__nom {
+  font-family: "Special Elite", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--encre-nuit);
+}
+.emplacement-special__indice {
+  font-family: "Kalam", cursive;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--encre-sepia);
+  opacity: 0.8;
+}
+
+/* -- Navigation entre les pages -- */
+.passeport__navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.7rem;
+}
+.passeport__fleche {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--encre-sepia);
+  border-radius: 50%;
+  background: none;
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--encre-sepia);
+  cursor: pointer;
+}
+.passeport__fleche:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+.passeport__points {
+  display: flex;
+  gap: 8px;
+}
+.passeport__point {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--bleu-egeen);
+  opacity: 0.3;
+  cursor: pointer;
+  transition: opacity 0.3s ease, scale 0.3s ease;
+}
+.passeport__point.actif {
+  opacity: 1;
+  scale: 1.3;
+}
+
+/* -- Recommencer mon voyage (discret) -- */
+.passeport__recommencer {
+  margin-top: 0.8rem;
+  text-align: center;
+}
+.lien-discret {
+  padding: 0.3rem;
+  border: none;
+  background: none;
+  font-family: "Kalam", cursive;
+  font-size: 0.85rem;
+  color: var(--encre-sepia);
+  opacity: 0.55;
+  cursor: pointer;
+}
+.lien-discret:hover,
+.lien-discret:focus-visible {
+  opacity: 1;
+}
+.passeport__confirmation {
+  margin-top: 0.4rem;
+  font-family: "Kalam", cursive;
+  font-size: 0.95rem;
+  color: var(--encre-nuit);
+}
+.passeport__confirmation[hidden] {
+  display: none;
+}
+.passeport__confirmation p {
+  margin: 0 0 0.4rem;
+}
+.passeport__bouton-confirmer,
+.passeport__bouton-annuler {
+  margin: 0.2rem;
+  padding: 0.35rem 0.8rem;
+  border: 2px dashed var(--encre-sepia);
+  border-radius: 4px;
+  background: var(--blanc-chaux);
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  color: var(--encre-sepia);
+  cursor: pointer;
+}
+.passeport__bouton-confirmer {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+/* Sur ordinateur : deux pages côte à côte, comme un vrai passeport ouvert */
+@media (min-width: 760px) {
+  .passeport__page {
+    flex-basis: 50%;
+  }
+  .passeport__page:nth-child(odd) {
+    box-shadow: inset -16px 0 18px -14px rgba(30, 42, 58, 0.25);
+  }
+  .passeport__page:nth-child(even) {
+    box-shadow: inset 16px 0 18px -14px rgba(30, 42, 58, 0.25);
+  }
+}
+
+
+/* ---------- 15.7 La notification en haut de l'écran ---------- */
+.notification-haut {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  z-index: 59;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.6rem 1.1rem 0.6rem 0.7rem;
+  border: 2px solid var(--couleur, var(--terracotta));
+  background: var(--blanc-chaux);
+  box-shadow: var(--ombre-objet);
+  translate: -50% -180%;
+  rotate: 1deg;
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.25, 1.2);
+}
+.notification-haut.visible {
+  translate: -50% 0;
+}
+/* Le mini-tampon qui s'abat */
+.notification-haut__tampon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 3px double var(--couleur, var(--terracotta));
+  border-radius: 50%;
+  font-family: "Special Elite", monospace;
+  font-size: 1.2rem;
+  color: var(--couleur, var(--terracotta));
+  rotate: -12deg;
+}
+.notification-haut.visible .notification-haut__tampon {
+  animation: s-abat 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.35s both;
+}
+@keyframes s-abat {
+  0%   { scale: 2.4; opacity: 0; rotate: -40deg; }
+  70%  { scale: 0.9; opacity: 1; }
+  100% { scale: 1; rotate: -12deg; }
+}
+.notification-haut__texte {
+  display: flex;
+  flex-direction: column;
+  font-family: "Special Elite", monospace;
+  font-size: 0.78rem;
+  color: var(--encre-sepia);
+}
+.notification-haut__texte strong {
+  font-family: "Homemade Apple", cursive;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--encre-nuit);
+}

@@ -239,6 +239,8 @@ d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
     chargement.hidden = true;
     dessinerPays(pays);
     lancerBateau();
+        // ★ ÉTAPE 5 : on prévient le passeport et la boussole que la carte est prête
+    document.dispatchEvent(new Event("carte-prete"));
   })
   .catch((erreur) => {
     clearTimeout(minuteurLent);
@@ -793,6 +795,10 @@ function afficherPages() {
 
 // Met à jour les flèches et les onglets
 function mettreAJourNavigation() {
+      // ★ ÉTAPE 5 : si la dernière page (conseils de voyage) est affichée, le carnet est « lu »
+  if (recetteOuverte && pageActuelle === NB_PAGES - 1) {
+    document.dispatchEvent(new CustomEvent("carnet-lu", { detail: { recette: recetteOuverte } }));
+  }
   const pas = estDouble() ? 2 : 1;
   boutonPrecedent.disabled = pageActuelle === 0;
   boutonSuivant.disabled = pageActuelle + pas > NB_PAGES - 1;

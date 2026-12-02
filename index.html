@@ -189,6 +189,34 @@
         </p>
       </div>
 
+            <!-- ★ ÉTAPE 5 : la boussole du voyage surprise (posée sur la table, au coin de la carte) -->
+      <button class="boussole-surprise" id="boussole-surprise" type="button" aria-label="Voyage surprise : la boussole choisit un pays au hasard">
+        <svg viewBox="-62 -76 124 138" aria-hidden="true">
+          <!-- L'anneau pour la tenir -->
+          <circle cy="-66" r="7" fill="none" stroke="#B8893A" stroke-width="3.5"/>
+          <rect x="-6" y="-62" width="12" height="9" rx="3" fill="#C9A45C" stroke="#4A3424" stroke-width="1"/>
+          <!-- Le boîtier en laiton -->
+          <circle r="56" fill="#C9A45C" stroke="#4A3424" stroke-width="2"/>
+          <circle r="51" fill="#E2C27E" stroke="#8A6A2E" stroke-width="1"/>
+          <!-- Le cadran -->
+          <circle r="46" fill="#F7F3EA" stroke="#4A3424" stroke-width="1"/>
+          <circle r="41" fill="none" stroke="#4A3424" stroke-width="3" stroke-dasharray="0.8 3.5"/>
+          <path d="M0,-46 V-36 M0,46 V36 M-46,0 H-36 M46,0 H36" stroke="#4A3424" stroke-width="1.6"/>
+          <text y="-24" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="12" fill="#C8643B">N</text>
+          <text x="30" y="4" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="11" fill="#4A3424">E</text>
+          <text y="33" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="11" fill="#4A3424">S</text>
+          <text x="-30" y="4" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="11" fill="#4A3424">O</text>
+          <!-- L'aiguille (c'est elle qui tourne) -->
+          <g id="boussole-surprise-aiguille">
+            <polygon points="0,-34 5,0 -5,0" fill="#C8643B" stroke="#4A3424" stroke-width="0.6"/>
+            <polygon points="0,34 5,0 -5,0" fill="#1F5F8B" stroke="#4A3424" stroke-width="0.6"/>
+          </g>
+          <circle r="4" fill="#C9A45C" stroke="#4A3424" stroke-width="1"/>
+          <!-- Le reflet du verre -->
+          <ellipse cx="-16" cy="-20" rx="18" ry="8" fill="#FFFFFF" opacity="0.3" transform="rotate(-35 -16 -20)"/>
+        </svg>
+        <span class="boussole-surprise__texte">Voyage surprise !</span>
+      </button>
       <!-- Annotation de l'explorateur avec une flèche dessinée -->
       <p class="legende-carte">
                 <span class="scotch" aria-hidden="true"></span>
@@ -198,6 +226,59 @@
         </svg>
         Les pays colorés cachent une recette !
       </p>
+    </section>
+
+    <!-- =========================================================
+         ★ ÉTAPE 5 : LE PASSEPORT (le code est dans passeport.js)
+         ========================================================= -->
+    <section class="zone-passeport" aria-labelledby="titre-passeport">
+      <h2 class="titre-manuscrit" id="titre-passeport">Mon passeport</h2>
+
+      <div class="passeport" id="passeport">
+
+        <!-- La couverture (passeport fermé) : on clique pour l'ouvrir -->
+        <button class="passeport__couverture" id="passeport-couverture" type="button" aria-expanded="false" aria-controls="passeport-interieur">
+          <span class="passeport__badge" id="passeport-badge" hidden></span>
+          <span class="passeport__republique">République des Saveurs</span>
+          <svg class="passeport__embleme" viewBox="-50 -50 100 100" aria-hidden="true">
+            <circle r="44" fill="none" stroke="#E8B64A" stroke-width="2"/>
+            <circle r="38" fill="none" stroke="#E8B64A" stroke-width="1" stroke-dasharray="2 3"/>
+            <polygon points="0,-34 6,-6 0,0 -6,-6" fill="#E8B64A"/>
+            <polygon points="34,0 6,6 0,0 6,-6" fill="#E8B64A" opacity="0.75"/>
+            <polygon points="0,34 -6,6 0,0 6,6" fill="#E8B64A" opacity="0.75"/>
+            <polygon points="-34,0 -6,-6 0,0 -6,6" fill="#E8B64A" opacity="0.75"/>
+            <circle r="4" fill="#1F5F8B" stroke="#E8B64A" stroke-width="1.5"/>
+          </svg>
+          <span class="passeport__nom">Passeport de l'explorateur</span>
+          <span class="passeport__aide">Clique pour l'ouvrir</span>
+        </button>
+
+        <!-- L'intérieur (passeport ouvert) : les pages sont créées par passeport.js -->
+        <div class="passeport__interieur" id="passeport-interieur" hidden>
+          <div class="passeport__barre-haut">
+            <span class="passeport__petit-titre">Passeport de l'explorateur</span>
+            <button class="passeport__fermer" id="passeport-fermer" type="button">Refermer ✕</button>
+          </div>
+
+          <div class="passeport__pages" id="passeport-pages" tabindex="0" aria-label="Pages du passeport"></div>
+
+          <div class="passeport__navigation">
+            <button class="passeport__fleche" id="passeport-precedent" type="button" aria-label="Page précédente">‹</button>
+            <div class="passeport__points" id="passeport-points"></div>
+            <button class="passeport__fleche" id="passeport-suivant" type="button" aria-label="Page suivante">›</button>
+          </div>
+
+          <!-- Le petit bouton discret pour tout effacer -->
+          <div class="passeport__recommencer">
+            <button class="lien-discret" id="passeport-recommencer" type="button">recommencer mon voyage</button>
+            <div class="passeport__confirmation" id="passeport-confirmation" hidden>
+              <p>Sûr·e ? Tous tes tampons et ton titre seront effacés.</p>
+              <button class="passeport__bouton-confirmer" id="passeport-confirmer" type="button">Oui, tout effacer</button>
+              <button class="passeport__bouton-annuler" id="passeport-annuler" type="button">Non, je garde</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- =========================================================
@@ -267,11 +348,7 @@
       </svg>
 
       <div class="objets">
-        <article class="objet objet--passeport" id="passeport">
-          <span class="trombone" aria-hidden="true"></span>
-          <h3 class="objet__titre">Mon passeport</h3>
-          <p class="objet__texte">Bientôt… des tampons à collectionner.</p>
-        </article>
+       
 
        
 
@@ -378,5 +455,7 @@
   <script src="data/recettes.js"></script>
   <script src="script.js"></script>
     <script src="jeu.js"></script>
+      <script src="passeport.js"></script>
+  <script src="surprise.js"></script>
 </body>
 </html>

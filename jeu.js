@@ -907,6 +907,8 @@
   // --- Clavier (ordinateur) ---
   window.addEventListener("keydown", (event) => {
     if (!jeuConcerne()) return;
+        // ★ ÉTAPE 5 : si on écrit dans un champ de texte, le jeu ne réagit pas au clavier
+    if (event.target.closest && event.target.closest("input, textarea, select")) return;
     if (event.code === "Space" || event.key === "ArrowUp") {
       event.preventDefault(); // empêche la page de défiler
       if (!event.repeat) actionPrincipale();
