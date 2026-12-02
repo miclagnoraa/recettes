@@ -728,7 +728,7 @@
   if (scene) {
     new MutationObserver(() => {
       if (!scene.hidden) {
-        jouer("ouverture");
+        // (plus de souffle d'ouverture ici : la vague du clic, puis les mouettes, suffisent)
         mouettesBientot();               // ★ les mouettes au loin, 0,3 s plus tard
       } else {
         clearTimeout(minuteurMouettes);  // carnet refermé tout de suite : pas de mouettes
