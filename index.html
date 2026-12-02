@@ -16,6 +16,7 @@
   <!-- ===== Notre feuille de style ===== -->
   <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="mur.css">
+      <link rel="stylesheet" href="valise-quiz.css">
 </head>
 <body>
 
@@ -412,34 +413,70 @@
 
       <p class="zone-mur__glisser" aria-hidden="true">← fais glisser les photos →</p>
     </section>
-    <!-- =========================================================
-         LES FUTURES SECTIONS : objets posés sur la table
-         (vides pour l'instant, on les remplira étape par étape)
+       <!-- =========================================================
+         ★ ÉTAPE 9 : PRÉPARE TA VALISE (code : valise.js)
          ========================================================= -->
-    <section class="table-objets" aria-labelledby="titre-table">
-      <h2 class="titre-manuscrit" id="titre-table">Sur la table de l'explorateur…</h2>
-            <!-- ★ ÉTAPE 3 : soulignement à la main -->
-      <svg class="soulignement" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="100" d="M5 10 C 60 15, 120 4, 180 11 S 260 14, 295 8" />
-      </svg>
+    <section class="zone-valise" aria-labelledby="titre-valise">
+      <h2 class="titre-manuscrit" id="titre-valise">Prépare ta valise</h2>
+      <p class="zone-valise__intro">Glisse des ingrédients dans la valise (ou clique dessus), puis ferme-la : on t'emmène vers la recette qui leur ressemble le plus !</p>
 
-      <div class="objets">
-       
+      <div class="valise-atelier">
 
+        <!-- L'étagère (les ingrédients sont créés par valise.js) -->
+        <div class="etagere">
+          <p class="etagere__titre">L'étagère du marché</p>
+          <div class="etagere__liste" id="etagere-liste"></div>
+        </div>
 
-        <article class="objet objet--valise" id="valise">
-          <span class="punaise punaise--bleue" aria-hidden="true"></span>
-          <h3 class="objet__titre">Prépare ta valise</h3>
-          <p class="objet__texte">Bientôt… glisse tes ingrédients.</p>
-        </article>
+        <!-- La valise -->
+        <div class="valise-zone">
+          <div class="valise" id="valise">
+            <div class="valise__couvercle">
+              <div class="valise__face valise__face--dedans"><span>Glisse tes ingrédients ici ↓</span></div>
+              <div class="valise__face valise__face--dehors">
+                <span class="autocollant autocollant--1">✈ Athènes</span>
+                <span class="autocollant autocollant--2">Grand Hôtel<br>Roma</span>
+                <span class="autocollant autocollant--3">Tokyo</span>
+              </div>
+            </div>
+            <div class="valise__fond" id="valise-fond" aria-label="Contenu de la valise"></div>
+            <div class="valise__devant">
+              <span class="valise__fermoir"></span>
+              <span class="autocollant autocollant--4">Séville</span>
+              <span class="autocollant autocollant--5">Bon<br>voyage !</span>
+              <span class="valise__fermoir"></span>
+            </div>
+          </div>
 
-        <article class="objet objet--quiz" id="quiz">
-          <span class="scotch" aria-hidden="true"></span>
-          <h3 class="objet__titre">Le quiz du globe-trotter</h3>
-          <p class="objet__texte">Bientôt… devine d'où vient ce plat.</p>
-        </article>
+          <p class="valise__compteur" id="valise-compteur" aria-live="polite">0 / 8 ingrédients</p>
+          <div class="valise__boutons">
+            <button class="bouton-papier" id="valise-partir" type="button">Fermer la valise et partir !</button>
+            <button class="bouton-papier bouton-papier--discret" id="valise-vider" type="button">Vider la valise</button>
+          </div>
 
-    
+          <!-- L'étiquette de bagage avec le résultat -->
+          <div class="etiquette-bagage" id="valise-resultat" role="status" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ★ ÉTAPE 9 : LE QUIZ DU GLOBE-TROTTER (code : quiz.js)
+         ========================================================= -->
+    <section class="zone-quiz" id="quiz" aria-labelledby="titre-quiz">
+      <h2 class="titre-manuscrit" id="titre-quiz">Le quiz du globe-trotter</h2>
+
+      <div class="fiche-examen">
+        <div class="fiche__entete">
+          <span>École des voyageurs gourmands</span>
+          <span>Nom : <span class="fiche__nom" id="quiz-nom">……………</span></span>
+        </div>
+        <p class="fiche__titre">Examen du globe-trotter</p>
+        <p class="fiche__sous-titre">Réponds aux questions. Pas de triche : la carte te regarde !</p>
+
+        <div class="fiche__contenu" id="quiz-contenu" aria-live="polite">
+          <button class="bouton-papier" id="quiz-commencer" type="button">Commencer l'examen</button>
+        </div>
       </div>
     </section>
 
@@ -727,5 +764,7 @@
     <script src="lettre.js"></script>
       <script src="recette-menu.js"></script>
         <script src="mur.js"></script>
+          <script src="valise.js"></script>
+  <script src="quiz.js"></script>
 </body>
 </html>

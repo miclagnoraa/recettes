@@ -28,7 +28,7 @@
   // Les tampons spéciaux et leurs emplacements
   const SPECIAUX = [
     { id: "explorateur-intrepide", nom: "Explorateur intrépide", indice: "Atteins 1000 points à la course de l'explorateur", couleur: "#C2457A", symbole: "✦" },
-    { id: "fin-connaisseur", nom: "Fin connaisseur", indice: "Bientôt : réussis le quiz du globe-trotter", couleur: "#7A8B4A", symbole: "❦" }
+    { id: "fin-connaisseur", nom: "Fin connaisseur", indice: "Fais 5/5 au quiz du globe-trotter", couleur: "#7A8B4A", symbole: "❦" }
   ];
 
   // Les formes et couleurs possibles pour les tampons des pays

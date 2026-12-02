@@ -8,6 +8,12 @@
    - photo          : photo DU PLAT dans le carnet (ex : "images/grece.jpg")
    - photoEtudiant  : photo DE L'ÉTUDIANT·E sur le mur (ex : "images/etudiants/eleni.jpg")
    - phrase         : petite phrase au dos de la carte postale du mois
+
+   motsCles (pour « Prépare ta valise ») : des ingrédients simples,
+   écrits EXACTEMENT comme sur l'étagère. Liste possible :
+   tomate, feta, fromage, riz, farine, pâtes, citron, olive, piment,
+   poisson, œuf, poulet, viande, pois chiches, haricots rouges,
+   chocolat, aubergine, pomme de terre, oignon, miel, lait, basilic
    ========================================================= */
 
 const RECETTES = [
@@ -27,6 +33,9 @@ const RECETTES = [
     ville: "Thessalonique",
     phrasePerso: "Le plat qui me rappelle les dimanches chez ma grand-mère.",
     photoEtudiant: "",            // ex : "images/etudiants/eleni.jpg" (vide = petit avatar dessiné)
+
+    // Pour « Prépare ta valise »
+    motsCles: ["aubergine", "viande", "tomate", "oignon", "fromage", "lait", "œuf", "farine"],
 
     bonjour: "Γειά σου !",
     bonjourPrononciation: "Yiá sou",
@@ -81,6 +90,8 @@ const RECETTES = [
     phrasePerso: "Chez nous, l'été sent l'aubergine frite et le basilic !",
     photoEtudiant: "",
 
+    motsCles: ["aubergine", "pâtes", "tomate", "fromage", "basilic"],
+
     bonjour: "Ciao !",
     bonjourPrononciation: "",
     personnes: 4,
@@ -128,6 +139,8 @@ const RECETTES = [
     phrasePerso: "Ma mère la coupe toujours en petits carrés pour les fêtes de famille.",
     photoEtudiant: "",
 
+    motsCles: ["pomme de terre", "œuf", "oignon", "olive"],
+
     bonjour: "¡Hola!",
     bonjourPrononciation: "",
     personnes: 4,
@@ -171,6 +184,8 @@ const RECETTES = [
     ville: "Osaka",
     phrasePerso: "Mon goûter préféré en rentrant de l'école, avec un grand verre de thé glacé.",
     photoEtudiant: "",
+
+    motsCles: ["œuf", "farine", "miel", "haricots rouges"],
 
     bonjour: "こんにちは",
     bonjourPrononciation: "Konnichiwa",

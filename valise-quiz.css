@@ -1,0 +1,699 @@
+/* =========================================================
+   valise-quiz.css — Prépare ta valise + Quiz du globe-trotter
+   (étape 9). Chargé APRÈS style.css : il réutilise ses
+   couleurs et ses polices.
+   ========================================================= */
+
+
+/* ---------- 0. Un bouton "papier" réutilisable ---------- */
+.bouton-papier {
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--encre-sepia);
+  border-radius: 6px;
+  background: #FBF6EA;
+  box-shadow: 0 3px 0 var(--encre-sepia);
+  font-family: "Special Elite", monospace;
+  font-size: 0.9rem;
+  color: var(--encre-nuit);
+  cursor: pointer;
+}
+.bouton-papier:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--encre-sepia);
+}
+.bouton-papier:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 3px;
+}
+.bouton-papier--discret {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   PARTIE 1 : PRÉPARE TA VALISE
+   ========================================================= */
+
+.zone-valise {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 5% 2.5rem;
+}
+.zone-valise__intro {
+  max-width: 34rem;
+  margin: 0.8rem auto 0;
+  text-align: center;
+  font-family: "Kalam", cursive;
+  font-size: 1.05rem;
+  color: var(--encre-sepia);
+}
+.valise-atelier {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.2rem;
+  align-items: start;
+  margin-top: 1.8rem;
+}
+@media (min-width: 860px) {
+  .valise-atelier {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ---------- 1. L'étagère du marché ---------- */
+.etagere {
+  padding: 1rem 0.8rem 0.6rem;
+  border: 3px solid #8A5A36;
+  border-radius: 6px;
+  background: linear-gradient(#EAD9B5, #E2CDA2);
+  box-shadow: var(--ombre-objet);
+  rotate: -1deg;
+}
+.etagere__titre {
+  margin: 0 0 0.6rem;
+  text-align: center;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1rem;
+  color: var(--encre-nuit);
+}
+/* Les ingrédients sont rangés sur des planches en bois */
+.etagere__liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  grid-auto-rows: 80px;
+  gap: 14px 4px;
+  background-image: repeating-linear-gradient(
+    transparent 0 80px,
+    #8A5A36 80px 88px,
+    rgba(0, 0, 0, 0.18) 88px 91px,
+    transparent 91px 94px
+  );
+  background-size: 100% 94px;
+}
+.ingredient-etagere {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.1rem;
+  padding: 0 0 4px;
+  border: none;
+  background: none;
+  font-family: "Kalam", cursive;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--encre-nuit);
+  cursor: grab;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: translate 0.2s ease, opacity 0.3s ease;
+}
+.ingredient-etagere svg {
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+}
+.ingredient-etagere:hover {
+  translate: 0 -3px;
+}
+.ingredient-etagere:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+/* Déjà dans la valise : l'ingrédient pâlit sur l'étagère */
+.ingredient-etagere.dans-valise {
+  opacity: 0.35;
+}
+
+/* L'ingrédient qu'on fait glisser avec la souris */
+.ingredient-fantome {
+  position: fixed;
+  z-index: 70;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  translate: -50% -50%;
+  rotate: -8deg;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3));
+}
+.ingredient-fantome svg {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ---------- 2. La valise ---------- */
+.valise-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.valise {
+  position: relative;
+  width: min(380px, 100%);
+  perspective: 1200px;
+}
+
+/* Le couvercle (il se rabat sur le fond pour fermer la valise) */
+.valise__couvercle {
+  position: relative;
+  z-index: 2;
+  height: 150px;
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.valise.est-fermee .valise__couvercle {
+  transform: rotateX(-180deg);
+}
+.valise__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px 16px 4px 4px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+/* L'intérieur du couvercle (doublure à rayures) */
+.valise__face--dedans {
+  display: grid;
+  place-items: center;
+  border: 10px solid #7A4A2A;
+  border-bottom-width: 6px;
+  background: repeating-linear-gradient(45deg, #C98F7A 0 10px, #BF8370 10px 20px);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.3);
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  color: rgba(255, 253, 246, 0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+/* L'extérieur du couvercle (cuir + étiquettes de voyage) */
+.valise__face--dehors {
+  overflow: hidden;
+  border: 3px solid #5E3A20;
+  background:
+    var(--texture-grain),
+    radial-gradient(ellipse at 30% 30%, #A66B43, #8A5A36 55%, #6E4528);
+  transform: rotateX(180deg);
+}
+
+/* Le fond de la valise (c'est ici qu'on dépose les ingrédients) */
+.valise__fond {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 150px;
+  padding: 0.6rem;
+  overflow: hidden;
+  border: 10px solid #7A4A2A;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(45deg, #C98F7A 0 10px, #BF8370 10px 20px);
+  box-shadow: inset 0 10px 18px rgba(0, 0, 0, 0.25);
+}
+.valise__fond.survol {
+  outline: 3px dashed var(--jaune-soleil);
+  outline-offset: -14px;
+}
+.valise__vide-texte {
+  width: 100%;
+  margin: auto 0;
+  text-align: center;
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  color: rgba(255, 253, 246, 0.85);
+}
+
+/* Les ingrédients rangés dans la valise (clic = on le retire) */
+.objet-valise {
+  width: 46px;
+  height: 46px;
+  padding: 2px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(247, 243, 234, 0.3);
+  cursor: pointer;
+  animation: tomber-dans-valise 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.objet-valise svg {
+  width: 100%;
+  height: 100%;
+}
+.objet-valise:focus-visible {
+  outline: 2px dashed var(--blanc-chaux);
+}
+@keyframes tomber-dans-valise {
+  from { translate: 0 -24px; scale: 1.3; opacity: 0; }
+  to   { translate: 0 0; scale: 1; opacity: 1; }
+}
+
+/* L'avant de la valise (cuir, fermoirs et étiquettes) */
+.valise__devant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  height: 56px;
+  border: 3px solid #5E3A20;
+  border-top: 4px solid #4A2C17;
+  border-radius: 0 0 14px 14px;
+  background:
+    var(--texture-grain),
+    linear-gradient(#9A6440, #7E5032);
+  box-shadow: var(--ombre-objet);
+}
+.valise__fermoir {
+  width: 26px;
+  height: 16px;
+  border: 1px solid #5E3A20;
+  border-radius: 3px;
+  background: linear-gradient(#E8C77A, #B8893A);
+}
+
+/* Les étiquettes de voyage collées sur la valise */
+.autocollant {
+  padding: 0.15rem 0.45rem;
+  border: 2px solid currentColor;
+  font-family: "Special Elite", monospace;
+  font-size: 0.55rem;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.valise__face--dehors .autocollant {
+  position: absolute;
+}
+.autocollant--1 { top: 18%; left: 8%;  background: #F7F3EA; color: var(--bleu-egeen); border-radius: 50%; padding: 0.6rem 0.5rem; rotate: -12deg; }
+.autocollant--2 { top: 40%; left: 40%; background: #E8B64A; color: var(--encre-sepia); rotate: 6deg; }
+.autocollant--3 { top: 16%; right: 8%; background: #C2457A; color: #F7F3EA; border-radius: 4px; rotate: 10deg; }
+.autocollant--4 { background: #F7F3EA; color: var(--terracotta); rotate: -6deg; }
+.autocollant--5 { background: #8EC5E0; color: var(--encre-nuit); border-radius: 50%; padding: 0.3rem 0.4rem; rotate: 8deg; }
+
+/* La valise tremble avant le départ */
+.valise.tremble {
+  animation: valise-tremble 0.6s ease;
+}
+@keyframes valise-tremble {
+  20% { rotate: -3deg; translate: -2px 0; }
+  40% { rotate: 3deg; translate: 2px 0; }
+  60% { rotate: -2deg; translate: -1px 0; }
+  80% { rotate: 1deg; translate: 1px 0; }
+}
+
+.valise__compteur {
+  margin: 0.7rem 0 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  color: var(--encre-sepia);
+}
+.valise__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+
+/* ---------- 3. L'étiquette de bagage (le résultat) ---------- */
+.etiquette-bagage {
+  position: relative;
+  width: min(320px, 100%);
+  margin: 1.6rem auto 0;
+  padding: 1rem 1.2rem 1rem 2.6rem;
+  border-radius: 6px 18px 18px 6px;
+  background-color: #F1E4C3;
+  background-image: var(--texture-grain);
+  box-shadow: var(--ombre-objet);
+  rotate: 3deg;
+  animation: etiquette-arrive 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.etiquette-bagage[hidden] {
+  display: none;
+}
+/* Le trou renforcé et la ficelle */
+.etiquette-bagage::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #C9A45C;
+  border-radius: 50%;
+  background: var(--parchemin);
+  translate: 0 -50%;
+}
+.etiquette-bagage::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 30px);
+  left: -26px;
+  width: 44px;
+  height: 30px;
+  border: 2px solid #8A5A36;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 40px 0 0 0;
+}
+.etiquette-bagage p {
+  margin: 0;
+}
+.etiquette-bagage__titre {
+  font-family: "Special Elite", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.etiquette-bagage__pays {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--encre-nuit);
+}
+.etiquette-bagage__plat {
+  font-family: "Lora", serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--terracotta);
+}
+.etiquette-bagage__communs {
+  margin-top: 0.4rem !important;
+  font-family: "Kalam", cursive;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--encre-sepia);
+}
+.etiquette-bagage__ouvrir {
+  margin-top: 0.7rem;
+  padding: 0.3rem 0.8rem;
+  border: 2px dashed var(--terracotta);
+  border-radius: 4px;
+  background: none;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  color: var(--terracotta);
+  cursor: pointer;
+}
+.etiquette-bagage__ouvrir:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+@keyframes etiquette-arrive {
+  from { translate: 0 -30px; rotate: -20deg; opacity: 0; }
+  to   { translate: 0 0; rotate: 3deg; opacity: 1; }
+}
+
+
+/* =========================================================
+   PARTIE 2 : LE QUIZ DU GLOBE-TROTTER
+   ========================================================= */
+
+.zone-quiz {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 5% 2.5rem;
+}
+
+/* La fiche d'examen (papier ligné, marge rouge, trous de classeur) */
+.fiche-examen {
+  position: relative;
+  max-width: 640px;
+  min-height: 440px;
+  margin: 1.8rem auto 0;
+  padding: 1.8rem 1.2rem 1.6rem 3.1rem;
+  border-radius: 2px;
+  background-color: #FDFBF4;
+  background-image:
+    var(--texture-grain),
+    linear-gradient(90deg, transparent 2.3rem, rgba(194, 69, 122, 0.45) 2.3rem, rgba(194, 69, 122, 0.45) calc(2.3rem + 1.5px), transparent calc(2.3rem + 1.5px)),
+    repeating-linear-gradient(transparent 0 calc(1.9rem - 1px), rgba(31, 95, 139, 0.16) calc(1.9rem - 1px) 1.9rem);
+  box-shadow: var(--ombre-objet);
+  rotate: 0.8deg;
+}
+.fiche-examen::before {
+  content: "";
+  position: absolute;
+  top: 70px;
+  left: 0.65rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(74, 52, 36, 0.2);
+  box-shadow: 0 140px 0 rgba(74, 52, 36, 0.2), 0 280px 0 rgba(74, 52, 36, 0.2);
+}
+
+.fiche__entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--encre-nuit);
+  font-family: "Special Elite", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--encre-sepia);
+}
+.fiche__nom {
+  font-family: "Homemade Apple", cursive;
+  font-size: 0.9rem;
+  text-transform: none;
+  color: var(--bleu-egeen);
+}
+.fiche__titre {
+  margin: 0.9rem 0 0.1rem;
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.5rem;
+  color: var(--encre-nuit);
+}
+.fiche__sous-titre {
+  margin: 0;
+  text-align: center;
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  color: var(--encre-sepia);
+}
+.fiche__contenu {
+  position: relative;
+  min-height: 260px;
+  margin-top: 1.2rem;
+}
+.fiche__contenu > .bouton-papier {
+  display: block;
+  margin: 2.5rem auto 0;
+}
+
+/* Une question */
+.quiz__numero {
+  margin: 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--bleu-egeen);
+}
+.quiz__question {
+  margin: 0.3rem 0 1rem;
+  padding-right: 4.5rem;   /* la place pour le tampon */
+  font-family: "Special Elite", monospace;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--encre-nuit);
+}
+.quiz__choix {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quiz__reponse {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.35rem 0.4rem;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--encre-nuit);
+  cursor: pointer;
+}
+.quiz__reponse:hover:not(:disabled) {
+  background: rgba(232, 182, 74, 0.15);
+}
+.quiz__reponse:disabled {
+  cursor: default;
+}
+.quiz__reponse:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+}
+.quiz__reponse.est-juste .quiz__texte {
+  color: #4E7A3A;
+  font-weight: 700;
+}
+.quiz__reponse.est-faux .quiz__texte {
+  color: #B3262E;
+  opacity: 0.75;
+}
+
+/* La case dessinée + la coche verte ou la croix rouge */
+.quiz__case {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+}
+.quiz__case svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.quiz__cadre {
+  fill: none;
+  stroke: var(--encre-sepia);
+  stroke-width: 1.6;
+}
+.quiz__marque path {
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tracer-marque 0.4s ease forwards;
+}
+.quiz__marque path:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.quiz__marque--juste path { stroke: #4E7A3A; }
+.quiz__marque--faux path  { stroke: #B3262E; }
+@keyframes tracer-marque {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Le petit tampon "Bravo !" */
+.quiz__tampon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.3rem 0.6rem;
+  border: 3px double #4E7A3A;
+  border-radius: 6px;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #4E7A3A;
+  rotate: -12deg;
+  mix-blend-mode: multiply;
+  animation: s-abat 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.quiz__correction {
+  margin: 0.8rem 0 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.05rem;
+  color: #B3262E;
+  rotate: -1deg;
+}
+.quiz__suivant {
+  margin-top: 1.1rem;
+}
+
+/* L'écran de résultat */
+.quiz__resultat {
+  text-align: center;
+}
+.quiz__note {
+  position: relative;
+  display: inline-block;
+  margin: 0.4rem 0 0;
+  padding: 0.4rem 1.4rem;
+  font-family: "Homemade Apple", cursive;
+  font-size: 2.4rem;
+  color: #B3262E;
+  rotate: -4deg;
+}
+/* Le cercle rouge autour de la note */
+.quiz__note svg {
+  position: absolute;
+  inset: -6px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 12px);
+  overflow: visible;
+}
+.quiz__note path {
+  fill: none;
+  stroke: #B3262E;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.quiz__commentaire {
+  margin: 0.8rem auto 0;
+  max-width: 26rem;
+  font-family: "Kalam", cursive;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: #B3262E;
+  rotate: -2deg;
+}
+.quiz__tampon-special {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  aspect-ratio: 1;
+  margin: 1.2rem auto 0;
+  border: 4px double var(--olive);
+  border-radius: 50%;
+  font-family: "Special Elite", monospace;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--olive);
+  rotate: -10deg;
+  mix-blend-mode: multiply;
+  animation: s-abat 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.4s both;
+}
+.quiz__tampon-special strong {
+  font-size: 0.85rem;
+}
+.quiz__info {
+  margin: 0.8rem 0 0;
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  color: var(--encre-sepia);
+}
+.quiz__rejouer {
+  margin-top: 1.4rem;
+}
+
+
+/* ---------- Animations réduites ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .quiz__marque path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
