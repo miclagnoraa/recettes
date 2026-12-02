@@ -201,6 +201,61 @@
     </section>
 
     <!-- =========================================================
+         ★ ÉTAPE 4 : LE MINI-JEU (tout le code est dans jeu.js)
+         Présenté comme un vieux ticket de train posé sur la table
+         ========================================================= -->
+    <section class="zone-jeu" id="jeu" aria-labelledby="titre-jeu">
+      <div class="ticket-jeu">
+        <span class="scotch" aria-hidden="true"></span>
+
+        <!-- L'en-tête du ticket -->
+        <p class="ticket-jeu__compagnie">Compagnie des Chemins de Fer Gourmands</p>
+        <h2 class="ticket-jeu__titre" id="titre-jeu">La course de l'explorateur</h2>
+        <p class="ticket-jeu__infos">Billet n° 0042 · Aller simple · Classe aventure</p>
+
+        <!-- Score, décor actuel et record -->
+        <div class="jeu__tableau">
+          <span>Score <strong id="jeu-score">00000</strong></span>
+          <span class="jeu__decor" id="jeu-decor">Îles grecques</span>
+          <span>Record <strong id="jeu-record">00000</strong></span>
+        </div>
+
+        <!-- L'écran de jeu -->
+        <div class="jeu__ecran" id="jeu-ecran">
+          <canvas class="jeu__canvas" id="jeu-canvas" width="288" height="128" aria-label="Jeu : la course de l'explorateur"></canvas>
+
+          <!-- Écran de départ -->
+          <div class="jeu__message" id="jeu-depart">
+            <p class="jeu__message-titre">Appuie pour partir à l'aventure !</p>
+            <p class="jeu__message-aide">Espace ou ↑ : sauter · ↓ : se baisser<br>Téléphone : touche pour sauter, glisse vers le bas pour te baisser</p>
+          </div>
+
+          <!-- Écran de pause -->
+          <div class="jeu__message" id="jeu-pause" hidden>
+            <p class="jeu__message-titre">Pause…</p>
+            <p class="jeu__message-aide">Appuie pour reprendre la route</p>
+          </div>
+
+          <!-- Écran de fin -->
+          <div class="jeu__message" id="jeu-fin" hidden>
+            <p class="jeu__message-titre">Fin du voyage !</p>
+            <p class="jeu__message-score">Score : <span id="jeu-score-final">0</span></p>
+            <p class="jeu__message-aide" id="jeu-nouveau-record" hidden>✦ Nouveau record ! ✦</p>
+            <button class="jeu__rejouer" id="jeu-rejouer" type="button">↻ Rejouer</button>
+          </div>
+        </div>
+
+        <!-- Gros boutons pour téléphone (cachés sur ordinateur) -->
+        <div class="jeu__boutons">
+          <button class="jeu__bouton jeu__bouton--sauter" id="jeu-bouton-sauter" type="button">⤒ Sauter</button>
+          <button class="jeu__bouton jeu__bouton--baisser" id="jeu-bouton-baisser" type="button">⤓ Se baisser</button>
+        </div>
+
+        <p class="ticket-jeu__bas">Ramasse tomates, olives, piments et citrons : +50 points ! À 1000 points, un tampon spécial t'attend…</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
          LES FUTURES SECTIONS : objets posés sur la table
          (vides pour l'instant, on les remplira étape par étape)
          ========================================================= -->
@@ -218,11 +273,7 @@
           <p class="objet__texte">Bientôt… des tampons à collectionner.</p>
         </article>
 
-        <article class="objet objet--ticket" id="jeu">
-          <span class="scotch" aria-hidden="true"></span>
-          <h3 class="objet__titre">La course de l'explorateur</h3>
-          <p class="objet__texte">Bientôt… un ticket pour jouer.</p>
-        </article>
+       
 
         <article class="objet objet--carte-postale" id="recette-du-jour">
           <span class="punaise" aria-hidden="true"></span>
@@ -326,5 +377,6 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
   <script src="data/recettes.js"></script>
   <script src="script.js"></script>
+    <script src="jeu.js"></script>
 </body>
 </html>
