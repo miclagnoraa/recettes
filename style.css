@@ -1,0 +1,2151 @@
+/* =========================================================
+   style.css — Le Carnet des Saveurs du Monde
+   Univers : « La table de l'explorateur »
+   Pensé d'abord pour le téléphone (mobile first)
+   ========================================================= */
+
+
+/* ---------- 1. LA PALETTE (variables CSS) ---------- */
+:root {
+  --bleu-egeen: #1F5F8B;
+  --bleu-clair: #8EC5E0;
+  --blanc-chaux: #F7F3EA;
+  --parchemin: #EADBB8;
+  --terracotta: #C8643B;
+  --olive: #7A8B4A;
+  --jaune-soleil: #E8B64A;
+  --bougainvillier: #C2457A;
+  --encre-sepia: #4A3424;
+  --encre-nuit: #1E2A3A;
+
+  /* Ombre douce pour que les objets aient l'air "posés" sur la table */
+  --ombre-objet: 0 2px 3px rgba(74, 52, 36, 0.18), 0 10px 20px rgba(74, 52, 36, 0.18);
+
+  /* Texture de grain (réutilisée pour le site, les pages et le cuir) */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0 0.14 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* Curseurs dessinés : une plume pour la carte, une loupe pour les pays à recette */
+  --curseur-plume: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M29 2C20 4 11 12 6 24l2 1C14 15 21 8 29 2z' fill='%23F7F3EA' stroke='%234A3424' stroke-width='1.5'/%3E%3Cpath d='M6 24 3 30' stroke='%234A3424' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 3 30, grab;
+  --curseur-loupe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='8' fill='rgba(247,243,234,0.5)' stroke='%234A3424' stroke-width='2.5'/%3E%3Cpath d='M19 19 L28 28' stroke='%234A3424' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, pointer;
+}
+
+
+/* ---------- 2. RÉGLAGES DE BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* LE FOND : une journée de voyage en descendant la page
+   ciel grec → maisons blanches → mer → parchemin → sable → soir → nuit */
+body {
+  margin: 0;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Lora", Georgia, serif;
+  color: var(--encre-sepia);
+  line-height: 1.6;
+  background: linear-gradient(
+    180deg,
+    #8EC5E0 0%,
+    #CFE6F0 5%,
+    #F7F3EA 9%,
+    #A9D1E4 11%,
+    #5E9CC2 15%,
+    #CFE0DA 20%,
+    #EADBB8 26%,
+    #EADBB8 52%,
+    #E6CFA0 60%,
+    #DDBB83 70%,
+    #E2A86B 80%,
+    #C8643B 86%,
+    #7A3F5E 91%,
+    #1E2A3A 97%
+  );
+}
+
+/* Le filtre SVG est dans la page mais ne doit prendre aucune place */
+.filtres-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+
+/* ---------- 3. GRAIN DE PAPIER (sur tout le site) ---------- */
+/* pointer-events: none = on peut cliquer à travers. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: var(--texture-grain);
+}
+
+
+/* ---------- 4. DÉCOR : taches d'aquarelle et de café ---------- */
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Une tache d'aquarelle = un dégradé rond, flou, à la forme irrégulière */
+.tache {
+  position: absolute;
+  display: block;
+  width: clamp(180px, 45vw, 420px);
+  aspect-ratio: 1.3;
+  border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%;
+  filter: blur(18px);
+  opacity: 0.45;
+  will-change: translate;
+}
+
+.tache--bleu       { top: 1%;  left: -10%;  background: radial-gradient(circle, var(--bleu-clair), transparent 70%); }
+.tache--jaune      { top: 3%;  right: -12%; background: radial-gradient(circle, var(--jaune-soleil), transparent 70%); opacity: 0.35; }
+.tache--rose       { top: 40%; left: -14%;  background: radial-gradient(circle, var(--bougainvillier), transparent 70%); opacity: 0.18; }
+.tache--olive      { top: 62%; right: -12%; background: radial-gradient(circle, var(--olive), transparent 70%); opacity: 0.25; }
+.tache--terracotta { top: 80%; left: -8%;   background: radial-gradient(circle, var(--terracotta), transparent 70%); opacity: 0.3; }
+
+/* Une trace de tasse de café = un anneau brun */
+.tache-cafe {
+  position: absolute;
+  display: block;
+  width: 120px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 56%,
+    rgba(122, 80, 40, 0.22) 60%,
+    rgba(122, 80, 40, 0.08) 64%,
+    transparent 68%);
+  will-change: translate;
+}
+
+.tache-cafe--1 { top: 24%; right: 3%; }
+.tache-cafe--2 { top: 56%; left: 2%; width: 90px; }
+
+
+/* ---------- 5. EN-TÊTE ET CARTOUCHE ---------- */
+.entete {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2.5rem 1.2rem 1.5rem;
+}
+
+/* Le cartouche : un parchemin roulé aux deux bouts */
+.cartouche {
+  position: relative;
+  display: inline-block;
+  max-width: 34rem;
+  padding: 0.9rem 2.2rem 1.2rem;
+  background: linear-gradient(170deg, #F3E8CC, var(--parchemin) 60%, #DCC79A);
+  border: 2px solid var(--encre-sepia);
+  outline: 1px solid var(--encre-sepia);
+  outline-offset: -7px;
+  box-shadow: var(--ombre-objet);
+  rotate: -1deg;
+}
+
+/* Les deux rouleaux sur les côtés */
+.cartouche::before,
+.cartouche::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  bottom: -7px;
+  width: 18px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #B89A60, #F1E4C3 45%, #A88A52);
+  box-shadow: 0 3px 5px rgba(74, 52, 36, 0.3);
+}
+.cartouche::before { left: -13px; }
+.cartouche::after  { right: -13px; }
+
+.cartouche__ornement {
+  display: block;
+  color: var(--terracotta);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.cartouche__titre {
+  margin: 0.2rem 0 0;
+  font-family: "IM Fell English SC", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 6.5vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--encre-nuit);
+}
+
+/* Soulignement dessiné à la main, qui se trace à l'arrivée */
+.soulignement {
+  display: block;
+  width: 75%;
+  height: 14px;
+  margin: 0.2rem auto 0;
+  overflow: visible;
+}
+.soulignement path {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: tracer 1.2s 0.4s ease-out forwards;
+}
+.soulignement--petit {
+  width: 55%;
+  height: 10px;
+}
+
+.cartouche__sous-titre {
+  margin: 0.4rem 0 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--encre-sepia);
+}
+
+/* Phrase manuscrite de l'explorateur */
+.entete__phrase {
+  margin: 1.4rem 0 0;
+  font-family: "Homemade Apple", cursive;
+  font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+  color: var(--encre-nuit);
+  rotate: -3deg;
+}
+
+@keyframes tracer {
+  to { stroke-dashoffset: 0; }
+}
+
+
+/* ---------- 6. LA CARTE ---------- */
+.zone-carte {
+  position: relative;
+  z-index: 1;
+  /* Les marges sur les côtés laissent un bord de "table"
+     où poser le doigt pour faire défiler la page sur téléphone */
+  padding: 1rem 6% 2rem;
+}
+
+.carte {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1.15;   /* presque carré sur téléphone */
+}
+
+/* Le parchemin : bords déchirés + ombre qui le "pose" sur la table */
+.carte__parchemin {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 250, 235, 0.6), transparent 50%),
+    radial-gradient(ellipse at center, #F1E6C8 0%, var(--parchemin) 60%, #D6BE88 100%);
+  box-shadow: inset 0 0 40px rgba(120, 80, 30, 0.35);
+  filter: url(#filtre-bords-dechires) drop-shadow(0 10px 14px rgba(74, 52, 36, 0.35));
+}
+
+/* Le SVG de la carte, posé sur le parchemin avec une petite marge */
+.carte__svg {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+  display: block;
+  touch-action: none;           /* les doigts servent à zoomer/déplacer la carte */
+  cursor: var(--curseur-plume);
+}
+
+/* -- Les mers -- */
+.mer {
+  fill: url(#degrade-mer);
+}
+.mer-lavis {
+  fill: #FFFFFF;
+  filter: url(#filtre-lavis);
+  pointer-events: none;
+}
+.contour-globe {
+  fill: none;
+  stroke: var(--encre-sepia);
+  stroke-width: calc(1.5px / var(--k, 1));
+  pointer-events: none;
+}
+
+/* -- Grille des latitudes et lignes de navigation -- */
+.graticule {
+  fill: none;
+  stroke: var(--encre-sepia);
+  stroke-opacity: 0.12;
+  stroke-width: calc(0.5px / var(--k, 1));
+  pointer-events: none;
+}
+.lignes-navigation line {
+  stroke: var(--encre-sepia);
+  stroke-opacity: 0.18;
+  stroke-width: calc(0.6px / var(--k, 1));
+}
+.lignes-navigation circle {
+  fill: var(--terracotta);
+  opacity: 0.6;
+}
+.lignes-navigation {
+  pointer-events: none;
+}
+
+/* -- Les pays -- */
+/* --k = niveau de zoom (mis à jour par le JavaScript)
+   On divise l'épaisseur du trait par le zoom pour qu'il reste fin. */
+.pays {
+  fill: #F4ECD8;                 /* beige très pâle */
+  fill-opacity: 0;               /* invisible au départ */
+  stroke: var(--encre-sepia);
+  stroke-width: calc(0.6px / var(--k, 1));
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill-opacity 1.4s ease, fill 0.3s ease, transform 0.35s ease;
+}
+
+/* Quand le JS ajoute la classe "couleurs-visibles", l'aquarelle apparaît */
+.couleurs-visibles .pays {
+  fill-opacity: 0.9;
+}
+
+/* Survol d'un pays SANS recette : il s'éclaire un peu */
+.pays:not(.pays--recette):hover {
+  fill: #FFF9EA;
+}
+
+/* Pays AVEC recette : couleur aquarelle + bords qui débordent + curseur loupe */
+.pays--recette {
+  fill: var(--couleur);
+  filter: url(#filtre-aquarelle);
+  cursor: var(--curseur-loupe);
+}
+.couleurs-visibles .pays--recette {
+  fill-opacity: 0.72;
+}
+
+/* Survol d'un pays avec recette : il se soulève et sa couleur s'intensifie */
+.couleurs-visibles .pays--recette:hover {
+  fill-opacity: 1;
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* -- Route et bateau -- */
+.route-bateau {
+  fill: none;
+  stroke: var(--encre-sepia);
+  stroke-opacity: 0.55;
+  stroke-width: calc(1.2px / var(--k, 1));
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.bateau {
+  pointer-events: none;
+}
+
+/* -- Ombres de nuages -- */
+.carte__nuages {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nuage {
+  position: absolute;
+  left: -45%;
+  width: 40%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(30, 42, 58, 0.16), transparent 70%);
+  filter: blur(6px);
+  animation: passer-nuage 75s linear infinite;
+}
+.nuage--1 { top: 8%; animation-delay: -10s; }
+.nuage--2 { top: 42%; width: 55%; height: 32%; animation-duration: 95s; animation-delay: -55s; }
+.nuage--3 { top: 68%; width: 35%; animation-duration: 65s; animation-delay: -30s; }
+
+@keyframes passer-nuage {
+  from { transform: translateX(0); }
+  to   { transform: translateX(400%); }
+}
+
+/* -- Rose des vents -- */
+.rose-des-vents {
+  position: absolute;
+  left: 4%;
+  bottom: 4%;
+  width: clamp(56px, 14%, 120px);
+  pointer-events: none;
+  rotate: -8deg;
+  opacity: 0.9;
+}
+.rose-des-vents svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* -- Boutons de zoom en tampons -- */
+.carte__zoom {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bouton-tampon {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2.5px solid var(--terracotta);
+  background: rgba(247, 243, 234, 0.85);
+  color: var(--terracotta);
+  font-family: "Special Elite", monospace;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  /* deux cercles intérieurs pour faire "tampon encreur" */
+  box-shadow:
+    inset 0 0 0 3px rgba(247, 243, 234, 0.9),
+    inset 0 0 0 4.5px var(--terracotta),
+    0 2px 4px rgba(74, 52, 36, 0.25);
+  rotate: var(--rotation, 0deg);
+  transition: transform 0.2s ease;
+}
+.bouton-tampon:nth-child(1) { --rotation: -8deg; }
+.bouton-tampon:nth-child(2) { --rotation: 6deg; }
+.bouton-tampon:nth-child(3) { --rotation: -3deg; }
+
+.bouton-tampon--bleu {
+  border-color: var(--bleu-egeen);
+  color: var(--bleu-egeen);
+  box-shadow:
+    inset 0 0 0 3px rgba(247, 243, 234, 0.9),
+    inset 0 0 0 4.5px var(--bleu-egeen),
+    0 2px 4px rgba(74, 52, 36, 0.25);
+}
+/* Petite version (pour l'ajusteur de personnes) */
+.bouton-tampon--petit {
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+}
+.bouton-tampon:hover  { transform: scale(1.08); }
+.bouton-tampon:active { transform: scale(0.92); }
+.bouton-tampon:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 3px;
+}
+
+/* -- Étiquette manuscrite (nom du pays au survol) -- */
+.etiquette-pays {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  padding: 0.25rem 0.75rem 0.3rem;
+  background: rgba(247, 243, 234, 0.95);
+  border: 1px solid rgba(74, 52, 36, 0.35);
+  border-radius: 3px 8px 4px 9px;   /* coins irréguliers */
+  box-shadow: 0 3px 6px rgba(74, 52, 36, 0.2);
+  font-family: "Kalam", cursive;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--encre-nuit);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.etiquette-pays.visible {
+  opacity: 1;
+}
+/* Le nom "s'écrit" de gauche à droite */
+.etiquette-pays__texte {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  animation: ecrire 0.7s ease-out forwards;
+}
+.etiquette-pays__plat {
+  display: block;
+  font-family: "Special Elite", monospace;
+  font-size: 0.75rem;
+  color: var(--terracotta);
+}
+
+@keyframes ecrire {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* -- Note "pas encore de recette" (comme un post-it) -- */
+.note-carte {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  max-width: 220px;
+  padding: 0.6rem 0.9rem;
+  background: #FFF4C4;
+  box-shadow: 0 4px 8px rgba(74, 52, 36, 0.25);
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--encre-nuit);
+  rotate: 2deg;
+  opacity: 0;
+  translate: 0 6px;
+  pointer-events: none;
+  transition: opacity 0.25s ease, translate 0.25s ease;
+}
+.note-carte.visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* -- Message de chargement -- */
+.carte__chargement {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.2rem;
+  color: var(--encre-sepia);
+  text-align: center;
+  padding: 2rem;
+  pointer-events: none;
+  animation: respirer 1.6s ease-in-out infinite;
+}
+.carte__chargement[hidden] {
+  display: none;
+}
+
+@keyframes respirer {
+  50% { opacity: 0.4; }
+}
+
+/* -- Annotation sous la carte -- */
+.legende-carte {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.2rem 0 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  color: var(--encre-nuit);
+  rotate: -2deg;
+}
+.fleche-main {
+  width: 46px;
+  height: 32px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.fleche-main path {
+  fill: none;
+  stroke: var(--encre-nuit);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ---------- 7. LES OBJETS POSÉS SUR LA TABLE ---------- */
+.table-objets {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 7% 4rem;
+}
+
+.titre-manuscrit {
+  margin: 0;
+  font-family: "Homemade Apple", cursive;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  color: var(--encre-nuit);
+  text-align: center;
+  rotate: -2deg;
+}
+
+.objets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem 1.5rem;
+  margin-top: 2.5rem;
+}
+
+/* Un objet : un papier légèrement tourné, avec une ombre douce */
+.objet {
+  position: relative;
+  min-height: 150px;
+  padding: 1.6rem 1.2rem 1.3rem;
+  background: var(--blanc-chaux);
+  box-shadow: var(--ombre-objet);
+  rotate: var(--rotation, -1.5deg);
+  transition: rotate 0.4s ease, translate 0.4s ease;
+}
+.objet:hover {
+  rotate: 0deg;
+  translate: 0 -4px;
+}
+
+/* Chaque objet a sa propre petite rotation : rien n'est parfaitement aligné */
+.objet:nth-child(1) { --rotation: -2deg; }
+.objet:nth-child(2) { --rotation: 1.5deg; }
+.objet:nth-child(3) { --rotation: -1deg; }
+.objet:nth-child(4) { --rotation: 2.5deg; }
+.objet:nth-child(5) { --rotation: -2.5deg; }
+.objet:nth-child(6) { --rotation: 1deg; }
+.objet:nth-child(7) { --rotation: 2deg; }
+.objet:nth-child(8) { --rotation: -1.5deg; }
+
+/* Sur téléphone (une colonne), on décale un peu à gauche / à droite */
+.objet:nth-child(odd)  { margin-right: 6%; }
+.objet:nth-child(even) { margin-left: 6%; }
+
+.objet__titre {
+  margin: 0 0 0.6rem;
+  font-family: "Homemade Apple", cursive;
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--encre-nuit);
+}
+.objet__texte {
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.05rem;
+  color: var(--encre-sepia);
+}
+
+/* -- Variantes d'objets -- */
+
+/* Passeport bleu égéen avec lettres dorées */
+.objet--passeport {
+  background: linear-gradient(160deg, #2A6E9C, var(--bleu-egeen) 60%, #174A6C);
+  border-radius: 5px 10px 10px 5px;
+  border-left: 7px solid #174A6C;
+}
+.objet--passeport .objet__titre {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.4rem;
+  color: var(--jaune-soleil);
+}
+.objet--passeport .objet__texte {
+  color: var(--blanc-chaux);
+}
+
+/* Ticket de train (machine à écrire + bord pointillé) */
+.objet--ticket {
+  background: #F1E4C3;
+  outline: 2px dashed rgba(74, 52, 36, 0.35);
+  outline-offset: -9px;
+}
+.objet--ticket .objet__titre,
+.objet--ticket .objet__texte {
+  font-family: "Special Elite", monospace;
+}
+.objet--ticket .objet__titre {
+  font-size: 1.05rem;
+  color: var(--terracotta);
+}
+
+/* Carte postale avec un timbre dans le coin */
+.objet--carte-postale::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 46px;
+  border: 2px dashed var(--terracotta);
+  background: rgba(232, 182, 74, 0.35);
+  rotate: 4deg;
+}
+
+/* Polaroid : cadre blanc + photo (en attendant les vraies) */
+.objet--polaroid {
+  background: #FFFDF8;
+  padding: 0.8rem 0.8rem 1.2rem;
+}
+.objet__photo {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(160deg, var(--bleu-clair), var(--blanc-chaux) 55%, var(--jaune-soleil));
+}
+
+/* Étiquette de valise en kraft */
+.objet--valise {
+  background: #C9A574;
+  border-radius: 12px;
+}
+.objet--valise::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #B48F5E;
+  box-shadow: inset 0 0 0 3px #E8D3AC;
+}
+.objet--valise .objet__titre {
+  padding-left: 1.2rem;
+}
+
+/* Page de cahier à carreaux pour le quiz */
+.objet--quiz {
+  background-color: #FBF8F0;
+  background-image:
+    linear-gradient(rgba(31, 95, 139, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 95, 139, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Menu de bistrot avec double bordure */
+.objet--menu {
+  background: var(--parchemin);
+  border: 3px double var(--encre-sepia);
+  text-align: center;
+}
+
+/* Enveloppe : deux triangles dessinés en dégradé */
+.objet--lettre {
+  background:
+    linear-gradient(to bottom right, transparent 49.5%, rgba(74, 52, 36, 0.15) 50%, transparent 51%) top left / 50% 45% no-repeat,
+    linear-gradient(to bottom left, transparent 49.5%, rgba(74, 52, 36, 0.15) 50%, transparent 51%) top right / 50% 45% no-repeat,
+    var(--blanc-chaux);
+}
+
+/* -- Les attaches : scotch, punaise, trombone -- */
+.scotch {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 90px;
+  height: 26px;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(240, 228, 190, 0.7);
+  border-left: 2px dotted rgba(255, 255, 255, 0.6);
+  border-right: 2px dotted rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(74, 52, 36, 0.15);
+}
+
+.punaise {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F0A083, var(--terracotta) 45%, #7D3518);
+  box-shadow: 1px 3px 3px rgba(0, 0, 0, 0.3);
+}
+.punaise--bleue {
+  background: radial-gradient(circle at 35% 35%, #9CCBE6, var(--bleu-egeen) 45%, #0F3A58);
+}
+
+.trombone {
+  position: absolute;
+  top: -16px;
+  right: 18%;
+  width: 14px;
+  height: 40px;
+  border: 2px solid #8A8F94;
+  border-radius: 8px;
+  rotate: 8deg;
+}
+.trombone::after {
+  content: "";
+  position: absolute;
+  inset: 5px 2px 9px 2px;
+  border: 2px solid #8A8F94;
+  border-radius: 6px;
+}
+
+
+/* ---------- 8. PIED DE PAGE : ciel étoilé ---------- */
+.pied {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 1rem 3.5rem;
+  text-align: center;
+  color: var(--blanc-chaux);
+  /* Des petites étoiles = des petits points lumineux */
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 30%, #FFFFFF, transparent),
+    radial-gradient(1px 1px at 25% 70%, #FFFFFF, transparent),
+    radial-gradient(1.5px 1.5px at 40% 20%, #FFF6D8, transparent),
+    radial-gradient(1px 1px at 55% 60%, #FFFFFF, transparent),
+    radial-gradient(2px 2px at 70% 35%, #FFF6D8, transparent),
+    radial-gradient(1px 1px at 85% 75%, #FFFFFF, transparent),
+    radial-gradient(1.5px 1.5px at 92% 15%, #FFFFFF, transparent);
+}
+.pied__message {
+  margin: 0;
+  font-family: "Homemade Apple", cursive;
+  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  rotate: -2deg;
+}
+.pied__petit {
+  margin: 1rem 0 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+
+/* ---------- 9. ★ NOUVEAU : LE TRAJET EN POINTILLÉS SUR LA CARTE ---------- */
+.carte__trajet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.trajet__ligne {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 7;
+  stroke-linecap: round;
+}
+.trajet__croix path {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+
+/* ---------- 10. ★ NOUVEAU : LE CARNET DE VOYAGE ---------- */
+
+/* -- La scène (tout l'écran) -- */
+.carnet-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+}
+/* Important : sinon "display: grid" empêche "hidden" de cacher le carnet */
+.carnet-scene[hidden] {
+  display: none;
+}
+
+/* Fond assombri et légèrement flou */
+.carnet-scene__fond {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 42, 58, 0.5);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.carnet-scene.ouverte .carnet-scene__fond {
+  opacity: 1;
+}
+
+/* -- L'objet carnet : il arrive depuis le bas de l'écran -- */
+.carnet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 2200px;
+  transform: translateY(110vh);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.carnet-scene.ouverte .carnet {
+  transform: translateY(0);
+}
+
+/* -- La couverture en cuir -- */
+.carnet__couverture {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  background:
+    radial-gradient(ellipse at 30% 25%, #8A5A36, #5E3A20 55%, #3E2412);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  transform-origin: left center;
+  transition: transform 0.4s ease, opacity 0.2s ease;
+}
+/* Le grain du cuir */
+.carnet__couverture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--texture-grain);
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* Les coutures dorées */
+.carnet__couverture::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px dashed rgba(232, 182, 74, 0.55);
+  border-radius: 8px;
+  pointer-events: none;
+}
+/* Quand le carnet est arrivé, la couverture s'ouvre vers la gauche */
+.carnet-scene.ouverte .carnet__couverture {
+  transform: rotateY(-115deg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.55s,
+    opacity 0.4s ease 1.1s;
+}
+
+/* L'élastique qui tient le carnet fermé */
+.carnet__elastique {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 12%;
+  width: 16px;
+  background: linear-gradient(90deg, #1D130B, #3A2716 50%, #1D130B);
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Le nom du pays "gravé" dans le cuir */
+.carnet__couverture-pays {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 2.5rem;
+  font-family: "IM Fell English SC", serif;
+  font-size: clamp(2.2rem, 9vw, 3.8rem);
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: #3A2212;
+  text-shadow: 0 1px 0 rgba(255, 220, 170, 0.28), 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Le tampon du pays sur la couverture */
+.carnet__couverture-tampon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px double rgba(232, 182, 74, 0.8);
+  color: rgba(232, 182, 74, 0.9);
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: -12deg;
+}
+.tampon__pays {
+  font-size: 0.95rem;
+}
+
+/* -- L'intérieur du carnet (pages posées sur le cuir) -- */
+.carnet__livre {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  overflow: hidden;
+  perspective: 2200px;
+  background: #4A2C17;
+}
+
+/* Un emplacement de page */
+.page-slot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+/* Sur téléphone : une seule page, donc on cache la page de droite */
+.page-slot--droite {
+  display: none;
+}
+
+/* -- Une page de papier crème -- */
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #FBF6EA;
+  background-image:
+    var(--texture-grain),
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.5), transparent 70%);
+}
+/* L'ombre de la reliure, du côté du centre du carnet */
+.page--gauche { box-shadow: inset -22px 0 26px -16px rgba(74, 52, 36, 0.4); }
+.page--droite { box-shadow: inset 22px 0 26px -16px rgba(74, 52, 36, 0.4); }
+.page--unique { box-shadow: inset 12px 0 18px -12px rgba(74, 52, 36, 0.35); }
+
+/* Le coin corné en bas de la page */
+.page::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(315deg, #4A2C17 50%, #E6DAC0 50%);
+  box-shadow: -2px -2px 4px rgba(74, 52, 36, 0.15);
+  pointer-events: none;
+}
+.page--gauche::after {
+  right: auto;
+  left: 0;
+  background: linear-gradient(45deg, #4A2C17 50%, #E6DAC0 50%);
+  box-shadow: 2px -2px 4px rgba(74, 52, 36, 0.15);
+}
+
+/* Le contenu de la page (défile si trop long) */
+.page__contenu {
+  flex: 1;
+  overflow-y: auto;
+  padding: 3.6rem 1.4rem 5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Numéro de page en bas */
+.page__numero {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: "Special Elite", monospace;
+  font-size: 0.75rem;
+  color: rgba(74, 52, 36, 0.6);
+  pointer-events: none;
+}
+
+/* Titre de chaque page */
+.page__titre {
+  margin: 0;
+  font-family: "IM Fell English SC", serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--encre-nuit);
+}
+
+/* -- PAGE 1 : la couverture intérieure -- */
+.page-couv {
+  text-align: center;
+}
+.page-couv__bonjour {
+  margin: 0;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1.35rem;
+  color: var(--bleu-egeen);
+  rotate: -3deg;
+}
+.page-couv__prononciation {
+  margin: 0.2rem 0 0;
+  font-family: "Kalam", cursive;
+  font-size: 0.95rem;
+  color: var(--encre-sepia);
+}
+.page-couv__pays {
+  margin: 1rem 0 0;
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  color: var(--encre-sepia);
+}
+.page-couv__plat {
+  margin: 0.2rem 0 0;
+  font-family: "Lora", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  line-height: 1.1;
+  color: var(--terracotta);
+}
+.page-couv__etudiant {
+  margin: 0.8rem 0 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.25rem;
+  color: var(--encre-nuit);
+}
+.page-couv__tags {
+  margin: 0.5rem 0 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  color: var(--encre-sepia);
+}
+
+/* La photo scotchée en biais */
+.photo-scotchee {
+  position: relative;
+  width: min(230px, 72%);
+  margin: 1.6rem auto 0.4rem;
+  padding: 10px 10px 30px;
+  background: #FFFDF8;
+  box-shadow: var(--ombre-objet);
+  rotate: 3deg;
+}
+.photo-scotchee img,
+.photo-scotchee .dessin-plat {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #F4ECD8;
+}
+.photo-scotchee figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  font-family: "Kalam", cursive;
+  font-size: 0.9rem;
+  color: var(--encre-sepia);
+}
+
+/* -- PAGE 2 : les ingrédients -- */
+.ajusteur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.2rem 0 1rem;
+  font-family: "Kalam", cursive;
+  font-size: 1.2rem;
+  color: var(--encre-nuit);
+}
+.ajusteur__nombre {
+  min-width: 1.6rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--terracotta);
+}
+
+.liste-ingredients {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chaque ingrédient est un bouton qu'on coche */
+.ingredient {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.35rem 0.2rem;
+  border: none;
+  background: none;
+  text-align: left;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--encre-nuit);
+  cursor: pointer;
+}
+.ingredient:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+.ingredient__texte {
+  transition: opacity 0.3s ease;
+}
+.ingredient__quantite {
+  font-weight: 700;
+  color: var(--terracotta);
+}
+.est-coche .ingredient__texte {
+  opacity: 0.45;
+}
+
+/* La case dessinée à la main */
+.case {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  overflow: visible;
+}
+.case__cadre {
+  fill: none;
+  stroke: var(--encre-sepia);
+  stroke-width: 1.6;
+}
+.case__coche {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.35s ease;
+}
+.est-coche .case__coche {
+  stroke-dashoffset: 0;
+}
+
+/* -- PAGE 3 : les étapes -- */
+.liste-etapes {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+}
+.etape {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+.etape__numero {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--encre-nuit);
+}
+.etape__numero svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.etape__numero path {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.etape__texte {
+  margin: 0;
+  padding-top: 0.45rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* -- PAGE 4 : occasions et fun facts (notes collées) -- */
+.note {
+  position: relative;
+  margin: 2rem 0.4rem 1.2rem;
+  padding: 1.1rem 1.1rem 1rem;
+  box-shadow: var(--ombre-objet);
+}
+.note p {
+  margin: 0;
+}
+.note__etiquette {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: "Special Elite", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.note--postit {
+  background: #FFF1A8;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--encre-nuit);
+  rotate: -2deg;
+}
+.note--ticket {
+  background: #F1E4C3;
+  outline: 2px dashed rgba(74, 52, 36, 0.35);
+  outline-offset: -7px;
+  font-family: "Special Elite", monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  rotate: 1.5deg;
+}
+.note--rose {
+  background: #F6D3E2;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--encre-nuit);
+  rotate: 2.5deg;
+}
+/* La petite flèche dessinée qui pointe vers la note */
+.note__fleche {
+  position: absolute;
+  top: -30px;
+  left: -4px;
+  width: 46px;
+  height: 32px;
+  overflow: visible;
+}
+.note__fleche path {
+  fill: none;
+  stroke: var(--encre-nuit);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* -- PAGE 5 : le dos de la carte postale -- */
+.carte-postale {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+  padding: 1.2rem 1rem 1rem;
+  background: #FDF9EE;
+  border: 1px solid rgba(74, 52, 36, 0.15);
+  box-shadow: var(--ombre-objet);
+  rotate: -1deg;
+}
+.carte-postale__conseils {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--encre-nuit);
+}
+.carte-postale__conseils li {
+  margin-bottom: 0.7rem;
+}
+.carte-postale__numero {
+  font-weight: 700;
+  color: var(--terracotta);
+}
+.carte-postale__cote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 0.8rem;
+  border-left: 1.5px solid rgba(74, 52, 36, 0.25);
+}
+/* Le timbre (bord dentelé en pointillés blancs) */
+.timbre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 72px;
+  height: 88px;
+  padding: 4px;
+  border: 3px dashed #FFFDF6;
+  outline: 1px solid rgba(74, 52, 36, 0.25);
+  background: linear-gradient(160deg, var(--bleu-clair), var(--bleu-egeen));
+  color: #FFFDF6;
+  font-family: "Special Elite", monospace;
+  font-size: 0.6rem;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: 4deg;
+}
+.timbre svg {
+  width: 34px;
+  height: 34px;
+}
+/* Le cachet de la poste */
+.cachet {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(194, 69, 122, 0.6);
+  color: rgba(194, 69, 122, 0.75);
+  font-family: "Special Elite", monospace;
+  font-size: 0.55rem;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: -15deg;
+}
+.carte-postale__signature {
+  grid-column: 1 / -1;
+  margin: 0.4rem 0 0;
+  text-align: right;
+  font-family: "Homemade Apple", cursive;
+  font-size: 0.95rem;
+  color: var(--bleu-egeen);
+}
+
+/* -- Dernière page (fin du carnet, sur ordinateur) -- */
+.page-fin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  gap: 0.8rem;
+  text-align: center;
+}
+.page-fin__titre {
+  margin: 0;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1.6rem;
+  color: var(--encre-nuit);
+  rotate: -3deg;
+}
+.page-fin__texte {
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  color: var(--encre-sepia);
+}
+.lien-manuscrit {
+  margin-top: 0.6rem;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  background: none;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  color: var(--terracotta);
+  cursor: pointer;
+}
+.lien-manuscrit:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+}
+
+/* -- Les flèches à l'encre pour tourner les pages -- */
+.carnet__fleche {
+  position: absolute;
+  bottom: 10px;
+  z-index: 6;
+  width: 64px;
+  height: 44px;
+  padding: 2px;
+  border: none;
+  background: none;
+  color: var(--encre-nuit);
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+.carnet__fleche svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.carnet__fleche path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.carnet__fleche--precedente { left: 14px; }
+.carnet__fleche--precedente svg { transform: scaleX(-1); }
+.carnet__fleche--suivante { right: 40px; }
+.carnet__fleche:hover { transform: scale(1.1); }
+.carnet__fleche:disabled {
+  opacity: 0.2;
+  cursor: default;
+  transform: none;
+}
+.carnet__fleche:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+}
+
+/* -- Les onglets / points de navigation -- */
+/* Sur téléphone : des petits points en bas */
+.carnet__onglets {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  gap: 10px;
+  translate: -50% 0;
+}
+.onglet {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--couleur);
+  opacity: 0.4;
+  font-size: 0;
+  cursor: pointer;
+  transition: opacity 0.3s ease, scale 0.3s ease, translate 0.25s ease;
+}
+.onglet.actif {
+  opacity: 1;
+  scale: 1.35;
+}
+.onglet:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+
+/* Le bouton fermer, en haut à droite */
+.carnet__fermer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 7;
+}
+
+/* -- La feuille qui tourne (ordinateur) -- */
+.feuille {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  z-index: 3;
+  width: calc(50% - 10px);
+  transform-style: preserve-3d;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1);
+  animation-fill-mode: forwards;
+}
+.feuille--droite {
+  left: 50%;
+  transform-origin: left center;
+  animation-name: tourner-vers-gauche;
+}
+.feuille--gauche {
+  left: 10px;
+  transform-origin: right center;
+  animation-name: tourner-vers-droite;
+}
+.feuille__face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.feuille__face--dos {
+  transform: rotateY(180deg);
+}
+/* L'ombre qui passe sur la page pendant qu'elle tourne */
+.feuille__ombre {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to left, rgba(30, 20, 10, 0.35), transparent 70%);
+  opacity: 0;
+  animation: ombre-page 0.8s ease-in-out;
+}
+.feuille--droite .feuille__face--avant .feuille__ombre,
+.feuille--gauche .feuille__face--dos .feuille__ombre {
+  background: linear-gradient(to right, rgba(30, 20, 10, 0.35), transparent 70%);
+}
+
+@keyframes tourner-vers-gauche {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(-180deg); }
+}
+@keyframes tourner-vers-droite {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(180deg); }
+}
+@keyframes ombre-page {
+  0%   { opacity: 0; }
+  50%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* -- La page qui glisse (téléphone) -- */
+.feuille-mobile {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  box-shadow: -8px 0 18px rgba(30, 20, 10, 0.25);
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1);
+  animation-fill-mode: forwards;
+}
+.feuille-mobile--depuis-droite { animation-name: glisser-depuis-droite; }
+.feuille-mobile--depuis-gauche { animation-name: glisser-depuis-gauche; }
+
+@keyframes glisser-depuis-droite {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes glisser-depuis-gauche {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+
+/* ---------- 11. ÉCRANS PLUS LARGES ---------- */
+@media (min-width: 600px) {
+  .objets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* plus besoin du décalage gauche/droite */
+  .objet:nth-child(odd),
+  .objet:nth-child(even) {
+    margin: 0;
+  }
+}
+
+@media (min-width: 700px) {
+  .carte {
+    aspect-ratio: 16 / 10;   /* plus large sur ordinateur */
+  }
+}
+
+/* Carnet en double page sur ordinateur */
+@media (min-width: 900px) {
+  .carnet {
+    width: min(92vw, 1080px);
+    height: min(86vh, 700px);
+  }
+  .carnet-scene.ouverte .carnet {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  .carnet__couverture {
+    border-radius: 8px 14px 14px 8px;
+  }
+  .carnet__livre {
+    padding: 10px;
+    overflow: visible;
+    border-radius: 8px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  }
+  .page-slot--droite {
+    display: block;
+  }
+  .page__contenu {
+    padding: 2.4rem 2rem 4.5rem;
+  }
+
+  /* Les onglets deviennent de vrais onglets colorés sur le bord droit */
+  .carnet__onglets {
+    top: 12%;
+    bottom: auto;
+    left: auto;
+    right: -30px;
+    z-index: 1;
+    flex-direction: column;
+    gap: 6px;
+    translate: none;
+  }
+  .onglet {
+    width: 36px;
+    height: 54px;
+    padding-left: 10px;
+    border-radius: 0 8px 8px 0;
+    opacity: 1;
+    font-family: "Special Elite", monospace;
+    font-size: 0.85rem;
+    color: #FFFDF6;
+    translate: -10px 0;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+  }
+  .onglet:hover {
+    translate: -4px 0;
+  }
+  .onglet.actif {
+    scale: 1;
+    translate: 0 0;
+  }
+
+  .carnet__fleche {
+    bottom: 18px;
+  }
+  .carnet__fleche--precedente { left: 26px; }
+  .carnet__fleche--suivante { right: 26px; }
+  .carnet__fermer {
+    top: -14px;
+    right: -14px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .objets {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+/* ---------- 12. ANIMATIONS RÉDUITES ---------- */
+/* Si la personne a demandé moins d'animations dans les réglages
+   de son téléphone ou ordinateur, on les coupe presque toutes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .nuage {
+    display: none;
+  }
+}
+
+/* =========================================================
+   13. ★ ÉTAPE 3 : PASSE DE STYLE ET D'ANIMATION
+   Ce bloc est collé à la fin : il complète et remplace
+   certains réglages au-dessus, sans rien casser.
+   ========================================================= */
+
+
+/* ---------- 13.1 Emplacements pour TES aquarelles scannées ----------
+   Pour utiliser une vraie image : mets-la dans images/textures/
+   puis enlève les deux "barres-étoiles" au début et à la fin
+   de la ligne qui correspond (explications dans le chat). */
+:root {
+  /* --scan-papier: url("images/textures/papier.jpg"); */
+  /* --scan-parchemin: url("images/textures/parchemin.jpg"); */
+  /* --scan-aquarelle-1: url("images/textures/aquarelle-1.jpg"); */
+  /* --scan-aquarelle-2: url("images/textures/aquarelle-2.jpg"); */
+
+  /* Grandes taches irrégulières du papier (générées, en attendant tes scans) */
+  --texture-taches-papier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.18 0 0 0 0.6 -0.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
+
+  /* Curseurs : plume sur la page, loupe sur la carte */
+  --curseur-plume-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M29 2C20 4 11 12 6 24l2 1C14 15 21 8 29 2z' fill='%23F7F3EA' stroke='%234A3424' stroke-width='1.5'/%3E%3Cpath d='M6 24 3 30' stroke='%234A3424' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 3 30, auto;
+  --curseur-loupe-carte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='8' fill='rgba(247,243,234,0.5)' stroke='%234A3424' stroke-width='2.5'/%3E%3Cpath d='M19 19 L28 28' stroke='%234A3424' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, grab;
+}
+
+
+/* ---------- 13.2 Grain de papier plus présent ---------- */
+.grain {
+  opacity: 0.42;
+  background-image: var(--scan-papier, var(--texture-grain)), var(--texture-taches-papier);
+  background-size: auto, 600px 600px;
+}
+
+
+/* ---------- 13.3 Plus de taches sur la table ---------- */
+/* Emplacements pour tes aquarelles scannées (invisibles tant qu'il n'y a pas d'image) */
+.decor::before,
+.decor::after {
+  content: "";
+  position: absolute;
+  width: clamp(220px, 40vw, 420px);
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  mix-blend-mode: multiply;   /* le blanc du scan disparaît tout seul */
+  opacity: 0.85;
+}
+.decor::before { top: 6%;  right: 2%; background-image: var(--scan-aquarelle-1, none); rotate: 12deg; }
+.decor::after  { top: 48%; left: 1%;  background-image: var(--scan-aquarelle-2, none); rotate: -8deg; }
+
+.tache--bleu-2  { top: 33%; right: -10%; background: radial-gradient(circle, var(--bleu-egeen), transparent 70%); opacity: 0.2; }
+.tache--jaune-2 { top: 70%; left: 30%;   background: radial-gradient(circle, var(--jaune-soleil), transparent 70%); opacity: 0.3; }
+.tache--rose-2  { top: 88%; right: -6%;  background: radial-gradient(circle, var(--bougainvillier), transparent 70%); opacity: 0.22; }
+
+.tache-cafe--3 { top: 64%; right: 8%; width: 100px; rotate: 30deg; }
+.tache-cafe--4 { top: 8%;  left: 6%;  width: 70px; }
+
+/* Éclaboussures de peinture (une goutte + ses petites sœurs) */
+.eclaboussure {
+  position: absolute;
+  display: block;
+  width: 14px;
+  aspect-ratio: 1;
+  border-radius: 50% 45% 55% 50%;
+  background: var(--terracotta);
+  opacity: 0.28;
+  filter: blur(1px);
+  will-change: translate;
+  box-shadow:
+    18px 10px 0 -3px rgba(200, 100, 59, 0.8),
+    -12px 22px 0 -4px rgba(200, 100, 59, 0.7),
+    30px -8px 0 -5px rgba(200, 100, 59, 0.6);
+}
+.eclaboussure--1 { top: 20%; left: 12%; }
+.eclaboussure--2 {
+  top: 75%;
+  right: 14%;
+  background: var(--bleu-egeen);
+  box-shadow:
+    18px 10px 0 -3px rgba(31, 95, 139, 0.8),
+    -12px 22px 0 -4px rgba(31, 95, 139, 0.7),
+    30px -8px 0 -5px rgba(31, 95, 139, 0.6);
+}
+
+
+/* ---------- 13.4 La carte : scan du parchemin, plis et tache de café ---------- */
+.carte__parchemin {
+  background:
+    var(--scan-parchemin, none) center / cover no-repeat,
+    radial-gradient(ellipse at 30% 20%, rgba(255, 250, 235, 0.6), transparent 50%),
+    radial-gradient(ellipse at center, #F1E6C8 0%, var(--parchemin) 60%, #D6BE88 100%);
+}
+
+/* Les plis de la carte (pliée en 6, comme une vraie carte) */
+.carte::after {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,  transparent 49.4%, rgba(74, 52, 36, 0.14) 49.9%, rgba(255, 255, 255, 0.22) 50.2%, transparent 50.8%),
+    linear-gradient(180deg, transparent 32.6%, rgba(74, 52, 36, 0.1) 33.1%, rgba(255, 255, 255, 0.2) 33.4%, transparent 34%),
+    linear-gradient(180deg, transparent 65.8%, rgba(74, 52, 36, 0.1) 66.3%, rgba(255, 255, 255, 0.2) 66.6%, transparent 67.2%),
+    linear-gradient(90deg,  transparent 24.6%, rgba(74, 52, 36, 0.06) 25%, transparent 25.5%),
+    linear-gradient(90deg,  transparent 74.6%, rgba(74, 52, 36, 0.06) 75%, transparent 75.5%);
+}
+
+/* Une trace de tasse de café posée sur la carte */
+.carte::before {
+  content: "";
+  position: absolute;
+  top: 3%;
+  right: 12%;
+  z-index: 2;
+  width: clamp(60px, 12%, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, transparent 55%, rgba(122, 80, 40, 0.28) 59%, rgba(122, 80, 40, 0.1) 63%, transparent 67%),
+    radial-gradient(circle at 40% 45%, rgba(122, 80, 40, 0.08), transparent 60%);
+  rotate: 20deg;
+}
+
+/* L'échelle à la machine à écrire */
+.echelle {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  translate: -50% 0;
+  rotate: -1deg;
+  font-family: "Special Elite", monospace;
+  font-size: 0.62rem;
+  color: var(--encre-sepia);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.echelle svg {
+  width: 90px;
+  height: 7px;
+}
+
+
+/* ---------- 13.5 Objets posés : cachet de cire, flèche, étiquette scotchée ---------- */
+.cachet-cire {
+  position: absolute;
+  right: -10px;
+  bottom: -20px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 48% 52% 45% 55% / 52% 46% 54% 48%;   /* forme irrégulière */
+  background: radial-gradient(circle at 35% 30%, #D96A8F, var(--bougainvillier) 45%, #7A1F45);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35), inset 0 0 0 4px rgba(0, 0, 0, 0.12);
+  color: rgba(255, 230, 200, 0.75);
+  font-size: 1.1rem;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.4);
+  rotate: 14deg;
+}
+
+.fleche-entete {
+  display: block;
+  width: 48px;
+  height: 44px;
+  margin: 0.3rem auto 0;
+  overflow: visible;
+  translate: 70px 0;
+}
+.fleche-entete path {
+  fill: none;
+  stroke: var(--encre-sepia);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* L'annotation sous la carte devient un petit papier scotché */
+.legende-carte {
+  position: relative;
+  width: fit-content;
+  max-width: 90%;
+  margin: 1.6rem auto 0;
+  padding: 0.6rem 1.2rem 0.5rem;
+  background: #FBF6EA;
+  box-shadow: var(--ombre-objet);
+}
+.legende-carte .scotch {
+  top: -10px;
+  width: 70px;
+  height: 22px;
+}
+
+/* Le soulignement sous « Sur la table de l'explorateur… » */
+.table-objets .soulignement {
+  width: min(320px, 70%);
+  rotate: -2deg;
+}
+
+
+/* ---------- 13.6 Annotations manuscrites sur la carte ---------- */
+.annotations {
+  pointer-events: none;
+  opacity: 0;
+  animation: apparaitre 1.2s ease 3.2s forwards;   /* elles arrivent après l'aquarelle */
+}
+.annotation {
+  font-family: "Kalam", cursive;
+  font-size: 17px;
+}
+.annotation--plume {
+  font-family: "Homemade Apple", cursive;
+  font-size: 14px;
+}
+.annotation--sepia { fill: var(--encre-sepia); }
+.annotation--nuit  { fill: var(--encre-nuit); }
+.annotation__trait {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.annotation__trait--sepia { stroke: var(--encre-sepia); }
+.annotation__trait--nuit  { stroke: var(--encre-nuit); }
+
+@keyframes apparaitre {
+  to { opacity: 1; }
+}
+
+
+/* ---------- 13.7 Les mers qui ondulent (petites vagues) ---------- */
+.vaguelettes {
+  pointer-events: none;
+}
+.vaguelette {
+  fill: none;
+  stroke: var(--bleu-egeen);
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  animation: onduler 5s ease-in-out infinite alternate;
+}
+@keyframes onduler {
+  from { transform: translate(-3px, 1px); }
+  to   { transform: translate(3px, -1.5px); }
+}
+
+
+/* ---------- 13.8 La baleine qui sort la tête de l'eau ---------- */
+.baleine {
+  pointer-events: none;
+}
+.baleine__corps {
+  animation: baleine-corps 22s ease-in-out infinite;
+}
+.baleine__jet {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: baleine-jet 22s ease-out infinite;
+}
+.baleine__remous {
+  fill: none;
+  stroke: var(--bleu-egeen);
+  stroke-width: 1;
+  opacity: 0;
+  animation: baleine-remous 22s ease-in-out infinite;
+}
+/* La 2e baleine est décalée dans le temps */
+.baleine--2 .baleine__corps,
+.baleine--2 .baleine__jet,
+.baleine--2 .baleine__remous {
+  animation-delay: -11s;
+}
+
+@keyframes baleine-corps {
+  0%, 62%   { transform: translateY(16px); }
+  70%, 86%  { transform: translateY(0); }
+  94%, 100% { transform: translateY(16px); }
+}
+@keyframes baleine-jet {
+  0%, 72% { opacity: 0; transform: scaleY(0.2); }
+  75%     { opacity: 1; transform: scaleY(1); }
+  82%     { opacity: 0; transform: scaleY(1.2); }
+  100%    { opacity: 0; }
+}
+@keyframes baleine-remous {
+  0%, 64%   { opacity: 0; }
+  70%, 86%  { opacity: 0.6; }
+  94%, 100% { opacity: 0; }
+}
+
+
+/* ---------- 13.9 La mouette ---------- */
+.mouette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 55;
+  width: 46px;
+  height: 24px;
+  pointer-events: none;
+  will-change: transform;
+  animation: voler 16s linear forwards;
+}
+.mouette--retour {
+  animation-name: voler-retour;
+}
+.mouette svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: center;
+  animation: battre 0.35s ease-in-out infinite alternate;
+}
+.mouette path {
+  fill: none;
+  stroke: var(--encre-nuit);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes voler {
+  from { transform: translate(-60px, var(--y-depart)); }
+  to   { transform: translate(calc(100vw + 60px), var(--y-arrivee)); }
+}
+@keyframes voler-retour {
+  from { transform: translate(calc(100vw + 60px), var(--y-depart)); }
+  to   { transform: translate(-60px, var(--y-arrivee)); }
+}
+@keyframes battre {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.45) translateY(3px); }
+}
+
+
+/* ---------- 13.10 Fluidité des nuages ---------- */
+.nuage {
+  will-change: transform;
+}
+
+
+/* ---------- 13.11 Curseurs (seulement avec une souris, pas sur téléphone) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: var(--curseur-plume-page);
+  }
+  .carte__svg {
+    cursor: var(--curseur-loupe-carte);
+  }
+  .carte__svg:active {
+    cursor: grabbing;
+  }
+}
+
+
+/* ---------- 13.12 Les sections se « posent » sur la table au défilement ---------- */
+/* (les classes sont ajoutées par le JavaScript) */
+.a-poser {
+  opacity: 0;
+  translate: 0 -22px;
+  scale: 1.04;
+  transition:
+    opacity 0.7s ease,
+    translate 0.8s cubic-bezier(0.2, 0.8, 0.25, 1),
+    scale 0.8s cubic-bezier(0.2, 0.8, 0.25, 1),
+    rotate 0.4s ease,
+    box-shadow 0.9s ease;
+}
+.a-poser.posee {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+/* L'ombre est grande et floue en l'air, puis s'adoucit une fois posée */
+.objet.a-poser {
+  box-shadow: 0 26px 40px rgba(74, 52, 36, 0.1);
+}
+.objet.a-poser.posee {
+  box-shadow: var(--ombre-objet);
+}
+.objet.a-poser.posee:hover {
+  translate: 0 -4px;
+}
+
+
+/* ---------- 13.13 Animations réduites (pour ce bloc) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .a-poser {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+  .mouette {
+    display: none;
+  }
+  .annotations {
+    opacity: 1;
+    animation: none;
+  }
+}
