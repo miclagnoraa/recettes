@@ -3759,3 +3759,432 @@ body {
     margin: 0;
   }
 }
+
+/* =========================================================
+   17. ★ ÉTAPE 7 : RECETTE DU MOIS ET MENU DU TOUR DU MONDE
+   ========================================================= */
+
+/* ---------- 17.1 La section ---------- */
+.zone-chef {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 6% 2.5rem;
+}
+.chef {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  align-items: start;
+  justify-items: center;
+  margin-top: 2rem;
+}
+@media (min-width: 860px) {
+  .chef {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ---------- 17.2 La carte postale qui se retourne ---------- */
+.carte-du-mois {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(420px, 100%);
+}
+.carte-du-mois__intitule {
+  margin: 0 0 0.7rem;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1.05rem;
+  color: var(--encre-nuit);
+  rotate: -3deg;
+}
+
+/* La "scène" 3D, posée de travers sur la table */
+.cpm {
+  width: 100%;
+  perspective: 1200px;
+  rotate: -3deg;
+}
+.cpm__carte {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.2, 1);
+  cursor: pointer;
+}
+.cpm__carte.est-retournee {
+  transform: rotateY(180deg);
+}
+
+/* Les deux faces (on ne voit jamais l'envers d'une face) */
+.cpm__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: #FDF9EE;
+  background-image: var(--texture-grain);
+  box-shadow: var(--ombre-objet);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.cpm__face--verso {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  padding: 0.9rem;
+  transform: rotateY(180deg);
+}
+
+/* -- Recto -- */
+.cpm__dessin {
+  position: absolute;
+  inset: 6% 18% 24% 6%;
+}
+.cpm__dessin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cpm__bons-baisers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  margin: 0;
+  text-align: center;
+  font-family: "Homemade Apple", cursive;
+  font-size: clamp(0.9rem, 3.6vw, 1.15rem);
+  color: var(--encre-nuit);
+  rotate: -3deg;
+}
+.cpm__bons-baisers span {
+  color: var(--terracotta);
+}
+
+/* Le timbre (couleur du pays) */
+.cpm__timbre {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 56px;
+  padding: 2px;
+  border: 3px dashed #FFFDF6;
+  outline: 1px solid rgba(74, 52, 36, 0.25);
+  background: var(--couleur-timbre, var(--bleu-egeen));
+  color: #FFFDF6;
+  font-family: "Special Elite", monospace;
+  font-size: 0.5rem;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: 5deg;
+}
+
+/* Le cachet de la poste avec la date du jour */
+.cpm__cachet {
+  position: absolute;
+  top: 26px;
+  right: 34px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(30, 42, 58, 0.55);
+  border-radius: 50%;
+  font-family: "Special Elite", monospace;
+  font-size: 0.5rem;
+  text-align: center;
+  color: rgba(30, 42, 58, 0.75);
+  rotate: -14deg;
+  mix-blend-mode: multiply;
+}
+/* Les traits ondulés du cachet */
+.cpm__cachet::after {
+  content: "";
+  position: absolute;
+  right: 88%;
+  top: 28%;
+  width: 46px;
+  height: 26px;
+  background: repeating-linear-gradient(transparent 0 5px, rgba(30, 42, 58, 0.45) 5px 6.5px);
+}
+
+/* -- Verso -- */
+.cpm__message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-right: 0.8rem;
+  border-right: 1.5px solid rgba(74, 52, 36, 0.25);
+}
+.cpm__message p {
+  margin: 0;
+}
+.cpm__plat {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--encre-nuit);
+}
+.cpm__phrase {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  font-family: "Kalam", cursive;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--encre-nuit);
+}
+.cpm__signature {
+  font-family: "Homemade Apple", cursive;
+  font-size: 0.8rem;
+  color: var(--bleu-egeen);
+}
+.cpm__ouvrir {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.3rem 0.7rem;
+  border: 2px dashed var(--terracotta);
+  border-radius: 4px;
+  background: none;
+  font-family: "Special Elite", monospace;
+  font-size: 0.78rem;
+  color: var(--terracotta);
+  cursor: pointer;
+  rotate: -2deg;
+}
+.cpm__ouvrir:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+.cpm__adresse {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-left: 0.8rem;
+}
+.cpm__adresse p {
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: var(--encre-sepia);
+  background-image: repeating-linear-gradient(transparent 0 calc(1.9em - 1px), rgba(74, 52, 36, 0.3) calc(1.9em - 1px) 1.9em);
+}
+.cpm__timbre--verso {
+  top: 0;
+  right: 0;
+  width: 38px;
+  height: 46px;
+  font-size: 0.9rem;
+}
+
+/* Le bouton "Retourner la carte" */
+.cpm__retourner {
+  margin-top: 1rem;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  background: none;
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  color: var(--encre-nuit);
+  cursor: pointer;
+}
+.cpm__retourner:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+}
+
+
+/* ---------- 17.3 L'ardoise de bistrot ---------- */
+.ardoise {
+  position: relative;
+  width: min(440px, 100%);
+  margin-top: 2.2rem;   /* la place pour la ficelle */
+  padding: 1.6rem 1.4rem 1.4rem;
+  border: 12px solid #8A5A36;   /* le cadre en bois */
+  border-radius: 6px;
+  background-color: #26332E;
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgba(255, 255, 255, 0.05), transparent 50%),
+    var(--texture-grain);
+  box-shadow:
+    inset 0 0 0 2px #5E3A20,
+    inset 0 0 24px rgba(0, 0, 0, 0.5),
+    var(--ombre-objet);
+  color: #F2EEE4;
+  text-align: center;
+  rotate: 2deg;
+}
+/* La ficelle et le clou qui tiennent l'ardoise */
+.ardoise::before {
+  content: "";
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  width: 55%;
+  height: 46px;
+  border: 2px solid #5E3A20;
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  translate: -50% 0;
+}
+.ardoise::after {
+  content: "";
+  position: absolute;
+  top: -54px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #C9C2B5, #6E6A62);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+  translate: -50% 0;
+}
+
+.ardoise__titre {
+  margin: 0;
+  font-family: "Homemade Apple", cursive;
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  color: #F7F3EA;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.6);
+}
+.ardoise__trait {
+  display: block;
+  width: 70%;
+  height: 10px;
+  margin: 0.2rem auto 1rem;
+  overflow: visible;
+}
+.ardoise__trait path {
+  fill: none;
+  stroke: rgba(247, 243, 234, 0.7);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ardoise__menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 220px;
+}
+.ardoise__attente {
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+.ardoise__ligne {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+.ardoise__categorie {
+  font-family: "Special Elite", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--jaune-soleil);
+  opacity: 0.9;
+}
+/* Chaque plat est un bouton qui ouvre son carnet */
+.ardoise__plat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.ardoise__nom {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.ardoise__plat:hover .ardoise__nom,
+.ardoise__plat:focus-visible .ardoise__nom {
+  color: var(--jaune-soleil);
+  text-shadow: 0 0 8px rgba(247, 243, 234, 0.4);
+}
+.ardoise__plat:focus-visible {
+  outline: 2px dashed rgba(247, 243, 234, 0.8);
+  outline-offset: 2px;
+}
+.ardoise__pays {
+  font-family: "Kalam", cursive;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+.ardoise__manque {
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  color: #F6D3E2;
+  rotate: -1deg;
+}
+.ardoise__lien {
+  font-family: "Kalam", cursive;
+  font-size: 0.9rem;
+  color: var(--bleu-clair);
+}
+.ardoise__fin {
+  margin: 0.3rem 0 0;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1rem;
+  color: #F7F3EA;
+}
+
+/* Les lignes s'écrivent à la craie, une par une */
+.s-ecrit {
+  clip-path: inset(0 100% 0 0);
+  animation: ecrire 0.9s ease-out var(--delai, 0s) forwards;
+}
+
+.ardoise__bouton {
+  margin-top: 1.2rem;
+  padding: 0.55rem 1.2rem;
+  border: 2px dashed rgba(247, 243, 234, 0.75);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: "Special Elite", monospace;
+  font-size: 0.95rem;
+  color: #F7F3EA;
+  cursor: pointer;
+  rotate: -1deg;
+  transition: transform 0.2s ease;
+}
+.ardoise__bouton:hover {
+  transform: scale(1.05);
+}
+.ardoise__bouton:focus-visible {
+  outline: 2px dashed #F7F3EA;
+  outline-offset: 3px;
+}
+
+
+/* ---------- 17.4 Animations réduites ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .s-ecrit {
+    clip-path: none;
+    animation: none;
+  }
+}

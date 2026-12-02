@@ -336,6 +336,63 @@
       </div>
     </section>
 
+        <!-- =========================================================
+         ★ ÉTAPE 7 : RECETTE DU MOIS + MENU DU TOUR DU MONDE
+         (le code est dans recette-menu.js)
+         ========================================================= -->
+    <section class="zone-chef" aria-labelledby="titre-chef">
+      <h2 class="titre-manuscrit" id="titre-chef">À la table du chef…</h2>
+
+      <div class="chef">
+
+        <!-- LA CARTE POSTALE (recette du mois) -->
+        <div class="carte-du-mois">
+          <p class="carte-du-mois__intitule" id="cpm-intitule">La recette du mois</p>
+
+          <div class="cpm">
+            <div class="cpm__carte" id="cpm-carte">
+
+              <!-- Recto : le dessin et "Bons baisers de…" -->
+              <div class="cpm__face cpm__face--recto">
+                <div class="cpm__dessin" id="cpm-dessin"></div>
+                <p class="cpm__bons-baisers">Bons baisers de <span id="cpm-pays">…</span></p>
+                <span class="cpm__timbre" id="cpm-timbre"></span>
+                <span class="cpm__cachet"><span id="cpm-date"></span></span>
+              </div>
+
+              <!-- Verso : le petit mot et le bouton pour ouvrir le carnet -->
+              <div class="cpm__face cpm__face--verso" aria-hidden="true">
+                <div class="cpm__message">
+                  <p class="cpm__plat" id="cpm-plat"></p>
+                  <p class="cpm__phrase" id="cpm-phrase"></p>
+                  <p class="cpm__signature" id="cpm-etudiant"></p>
+                  <button class="cpm__ouvrir" id="cpm-ouvrir" type="button" tabindex="-1">Ouvrir le carnet →</button>
+                </div>
+                <div class="cpm__adresse">
+                  <span class="cpm__timbre cpm__timbre--verso" aria-hidden="true">✦</span>
+                  <p>À toi,<br>explorateur·rice gourmand·e,<br>quelque part sur la carte</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="cpm__retourner" id="cpm-retourner" type="button" aria-pressed="false">↻ Retourner la carte</button>
+        </div>
+
+        <!-- LE MENU DU TOUR DU MONDE (ardoise de bistrot) -->
+        <div class="ardoise">
+          <p class="ardoise__titre">Menu du tour du monde</p>
+          <svg class="ardoise__trait" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M5 12 C 70 5, 130 15, 200 9 S 270 8, 295 11" />
+          </svg>
+          <div class="ardoise__menu" id="ardoise-menu" aria-live="polite">
+            <p class="ardoise__attente">Le chef attend ta commande…</p>
+          </div>
+          <button class="ardoise__bouton" id="ardoise-bouton" type="button">Composer mon menu</button>
+        </div>
+
+      </div>
+    </section>
     <!-- =========================================================
          LES FUTURES SECTIONS : objets posés sur la table
          (vides pour l'instant, on les remplira étape par étape)
@@ -351,12 +408,6 @@
        
 
        
-
-        <article class="objet objet--carte-postale" id="recette-du-jour">
-          <span class="punaise" aria-hidden="true"></span>
-          <h3 class="objet__titre">La recette du jour</h3>
-          <p class="objet__texte">Bientôt… une carte postale chaque matin.</p>
-        </article>
 
         <article class="objet objet--polaroid" id="mur-etudiants">
           <span class="scotch" aria-hidden="true"></span>
@@ -375,12 +426,6 @@
           <span class="scotch" aria-hidden="true"></span>
           <h3 class="objet__titre">Le quiz du globe-trotter</h3>
           <p class="objet__texte">Bientôt… devine d'où vient ce plat.</p>
-        </article>
-
-        <article class="objet objet--menu" id="menu">
-          <span class="trombone" aria-hidden="true"></span>
-          <h3 class="objet__titre">Menu du tour du monde</h3>
-          <p class="objet__texte">Bientôt… entrée, plat, dessert.</p>
         </article>
 
     
@@ -669,5 +714,6 @@
       <script src="passeport.js"></script>
   <script src="surprise.js"></script>
     <script src="lettre.js"></script>
+      <script src="recette-menu.js"></script>
 </body>
 </html>
