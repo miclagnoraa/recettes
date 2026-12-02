@@ -18,6 +18,24 @@
   --encre-sepia: #4A3424;
   --encre-nuit: #1E2A3A;
 
+  /* ★ Les écritures du carnet de voyage */
+  /* L'écriture à la plume (titres de pages, annotations, notes, conseils).
+     Pour essayer une autre écriture, remplace la première police de la liste par :
+       "Mynerve"            → plus spontanée, comme des notes prises sur le vif
+       "Cedarville Cursive" → très fine et penchée, façon lettre ancienne
+     (les deux sont déjà chargées dans index.html ; ajuste alors un peu les tailles) */
+  --police-manuscrite: "Playwrite FR Moderne", "Kalam", cursive;
+  /* Les grands titres "gravés" (nom du plat, nom du pays), en italique */
+  --police-gravee: "IM Fell English", "IM Fell English SC", Georgia, serif;
+  /* Les textes longs à suivre pendant qu'on cuisine (ingrédients, étapes) */
+  --police-lecture: "Lora", Georgia, serif;
+
+  /* L'encre de la plume : sépia foncé, une nuance voisine pour les variations,
+     et une bavure presque invisible (l'encre qui "boit" un peu dans le papier) */
+  --encre-plume: #3B2718;
+  --encre-plume-nuance: #4A3322;
+  --bavure-encre: 0 0 0.6px rgba(59, 39, 24, 0.45);
+
   /* Ombre douce pour que les objets aient l'air "posés" sur la table */
   --ombre-objet: 0 2px 3px rgba(74, 52, 36, 0.18), 0 10px 20px rgba(74, 52, 36, 0.18);
 
@@ -962,9 +980,10 @@ body {
   z-index: 1;
   margin: 0;
   padding: 0 2.5rem;
-  font-family: "IM Fell English SC", serif;
+  font-family: var(--police-gravee);
+  font-style: italic;
   font-size: clamp(2.2rem, 9vw, 3.8rem);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   text-align: center;
   color: #3A2212;
   text-shadow: 0 1px 0 rgba(255, 220, 170, 0.28), 0 -1px 0 rgba(0, 0, 0, 0.5);
@@ -1058,6 +1077,7 @@ body {
   overflow-y: auto;
   padding: 3.6rem 1.4rem 5rem;
   -webkit-overflow-scrolling: touch;
+  overflow-wrap: break-word; /* sécurité : rien ne dépasse de la page sur téléphone */
 }
 
 /* Numéro de page en bas */
@@ -1076,10 +1096,11 @@ body {
 /* Titre de chaque page */
 .page__titre {
   margin: 0;
-  font-family: "IM Fell English SC", serif;
+  /* À la plume. Playwrite est large : plus petit et interligne plus grand qu'avant */
+  font-family: var(--police-manuscrite);
   font-weight: 400;
-  font-size: 1.7rem;
-  line-height: 1.1;
+  font-size: 1.3rem;
+  line-height: 1.6;
   text-align: center;
   color: var(--encre-nuit);
 }
@@ -1090,37 +1111,41 @@ body {
 }
 .page-couv__bonjour {
   margin: 0;
-  font-family: "Homemade Apple", cursive;
-  font-size: 1.35rem;
+  font-family: var(--police-manuscrite);
+  font-size: 1.15rem;
+  line-height: 1.6;
   color: var(--bleu-egeen);
   rotate: -3deg;
 }
 .page-couv__prononciation {
   margin: 0.2rem 0 0;
-  font-family: "Kalam", cursive;
-  font-size: 0.95rem;
-  color: var(--encre-sepia);
+  font-family: var(--police-manuscrite);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--encre-plume);
 }
 .page-couv__pays {
   margin: 1rem 0 0;
-  font-family: "IM Fell English SC", serif;
-  font-size: 1.15rem;
-  letter-spacing: 0.1em;
+  font-family: var(--police-gravee);
+  font-style: italic;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
   color: var(--encre-sepia);
 }
 .page-couv__plat {
   margin: 0.2rem 0 0;
-  font-family: "Lora", serif;
+  font-family: var(--police-gravee);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400; /* IM Fell n'existe qu'en un seul poids : pas de faux gras */
   font-size: clamp(2rem, 7vw, 2.7rem);
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--terracotta);
 }
 .page-couv__etudiant {
   margin: 0.8rem 0 0;
-  font-family: "Kalam", cursive;
-  font-size: 1.25rem;
+  font-family: var(--police-manuscrite);
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--encre-nuit);
 }
 .page-couv__tags {
@@ -1131,10 +1156,10 @@ body {
 }
 .page-couv__infos {
   margin: 0.3rem 0 0;
-  font-family: "Kalam", cursive;
-  font-size: 0.95rem;
-  line-height: 1.3;
-  color: var(--encre-sepia);
+  font-family: var(--police-manuscrite);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--encre-plume);
 }
 
 /* La photo scotchée en biais */
@@ -1160,9 +1185,10 @@ body {
   left: 0;
   right: 0;
   bottom: 5px;
-  font-family: "Kalam", cursive;
-  font-size: 0.9rem;
-  color: var(--encre-sepia);
+  font-family: var(--police-manuscrite);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--encre-plume);
 }
 
 /* -- PAGE 2 : les ingrédients -- */
@@ -1172,15 +1198,16 @@ body {
   justify-content: center;
   gap: 0.6rem;
   margin: 1.2rem 0 1rem;
-  font-family: "Kalam", cursive;
-  font-size: 1.2rem;
+  font-family: var(--police-manuscrite);
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--encre-nuit);
 }
 .ajusteur__nombre {
   min-width: 1.6rem;
   text-align: center;
-  font-weight: 700;
-  font-size: 1.5rem;
+  font-weight: 400; /* l'écriture à la plume n'a pas de gras */
+  font-size: 1.3rem;
   color: var(--terracotta);
 }
 
@@ -1200,9 +1227,11 @@ body {
   border: none;
   background: none;
   text-align: left;
-  font-family: "Kalam", cursive;
-  font-size: 1.1rem;
-  line-height: 1.35;
+  /* Ingrédients : police de lecture en italique, facile à suivre sur téléphone */
+  font-family: var(--police-lecture);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.45;
   color: var(--encre-nuit);
   cursor: pointer;
 }
@@ -1214,7 +1243,7 @@ body {
   transition: opacity 0.3s ease;
 }
 .ingredient__quantite {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--terracotta);
 }
 .est-coche .ingredient__texte {
@@ -1266,9 +1295,9 @@ body {
   height: 40px;
   display: grid;
   place-items: center;
-  font-family: "Kalam", cursive;
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-family: var(--police-manuscrite);
+  font-weight: 400;
+  font-size: 1.05rem;
   color: var(--encre-nuit);
 }
 .etape__numero svg {
@@ -1285,6 +1314,7 @@ body {
 .etape__texte {
   margin: 0;
   padding-top: 0.45rem;
+  font-family: var(--police-lecture); /* étapes : on garde Lora, bien lisible */
   font-size: 0.98rem;
   line-height: 1.55;
 }
@@ -1310,10 +1340,10 @@ body {
 }
 .note--postit {
   background: #FFF1A8;
-  font-family: "Kalam", cursive;
-  font-size: 1.1rem;
-  line-height: 1.4;
-  color: var(--encre-nuit);
+  font-family: var(--police-manuscrite);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--encre-plume);
   rotate: -2deg;
 }
 .note--ticket {
@@ -1327,9 +1357,9 @@ body {
 }
 .note--rose {
   background: #F6D3E2;
-  font-family: "Kalam", cursive;
-  font-size: 1.1rem;
-  line-height: 1.4;
+  font-family: var(--police-manuscrite);
+  font-size: 0.88rem;
+  line-height: 1.75;
   color: var(--encre-nuit);
   rotate: 2.5deg;
 }
@@ -1367,16 +1397,16 @@ body {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-family: "Kalam", cursive;
-  font-size: 1.05rem;
-  line-height: 1.4;
-  color: var(--encre-nuit);
+  font-family: var(--police-manuscrite);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--encre-plume);
 }
 .carte-postale__conseils li {
   margin-bottom: 0.7rem;
 }
 .carte-postale__numero {
-  font-weight: 700;
+  font-weight: 400;
   color: var(--terracotta);
 }
 .carte-postale__cote {
@@ -1431,8 +1461,9 @@ body {
   grid-column: 1 / -1;
   margin: 0.4rem 0 0;
   text-align: right;
-  font-family: "Homemade Apple", cursive;
-  font-size: 0.95rem;
+  font-family: var(--police-manuscrite);
+  font-size: 0.85rem;
+  line-height: 1.6;
   color: var(--bleu-egeen);
 }
 
@@ -1448,24 +1479,27 @@ body {
 }
 .page-fin__titre {
   margin: 0;
-  font-family: "Homemade Apple", cursive;
-  font-size: 1.6rem;
+  font-family: var(--police-manuscrite);
+  font-size: 1.3rem;
+  line-height: 1.6;
   color: var(--encre-nuit);
   rotate: -3deg;
 }
 .page-fin__texte {
   margin: 0;
-  font-family: "Kalam", cursive;
-  font-size: 1.1rem;
-  color: var(--encre-sepia);
+  font-family: var(--police-manuscrite);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--encre-plume);
 }
 .lien-manuscrit {
   margin-top: 0.6rem;
   padding: 0.3rem 0.6rem;
   border: none;
   background: none;
-  font-family: "Kalam", cursive;
-  font-size: 1.1rem;
+  font-family: var(--police-manuscrite);
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--terracotta);
   cursor: pointer;
 }
@@ -1634,6 +1668,31 @@ body {
   to   { transform: translateX(0); }
 }
 
+
+/* -- ★ L'encre de la plume : de très légères variations, comme une vraie encre -- */
+/* Une bavure presque invisible autour des lettres écrites à la plume */
+.page__titre,
+.page-couv__bonjour,
+.page-couv__prononciation,
+.page-couv__etudiant,
+.page-couv__infos,
+.photo-scotchee figcaption,
+.ajusteur,
+.etape__numero,
+.note--postit,
+.note--rose,
+.carte-postale__conseils,
+.carte-postale__signature,
+.page-fin__titre,
+.page-fin__texte {
+  text-shadow: var(--bavure-encre);
+}
+/* L'encre n'a pas tout à fait la même teinte d'une ligne à l'autre
+   (comme si la plume avait été retrempée dans l'encrier) */
+.carte-postale__conseils li:nth-child(2) { color: var(--encre-plume-nuance); }
+.carte-postale__conseils li:nth-child(3) { color: #352A2E; }
+.etape:nth-child(even) .etape__numero { color: #26303F; }
+.page-couv__etudiant { color: #24303F; }
 
 /* ---------- 11. ÉCRANS PLUS LARGES ---------- */
 @media (min-width: 600px) {

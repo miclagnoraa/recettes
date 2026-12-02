@@ -326,6 +326,183 @@
   }
 
 
+  /* ---------- 5 bis. ★ LES MOUETTES AU LOIN (ouverture du carnet) ----------
+     Comme allongé sur la plage : 2 ou 3 cris lointains, très doux.
+     - On essaie d'abord le fichier sons/mouettes.mp3.
+     - S'il n'existe pas, le navigateur fabrique les cris lui-même.
+     - Dans les deux cas, le son passe par un "chemin lointain" :
+       filtre passe-bas (plus d'aigus perçants) + écho + montée/descente douces. */
+
+  const FICHIER_MOUETTES = "sons/mouettes.mp3";
+  const DELAI_MOUETTES = 300;          // 0,3 s après l'ouverture du carnet (après la vague du clic)
+  const VOLUME_MOUETTES_FICHIER = 0.11; // ≈ 18 % du volume des fichiers son (0,6)
+  const VOLUME_MOUETTES_FABRIQUE = 0.06; // ≈ 18 % d'un effet normal fabriqué (≈ 0,35)
+
+  let tamponMouettes;          // undefined = pas encore essayé, null = pas de fichier, sinon le son décodé
+  let mouettesEnCours = null;  // les mouettes qui jouent en ce moment (pour ne pas les empiler)
+  let minuteurMouettes = null; // le petit délai de 0,3 s avant les cris
+
+  // Charge le fichier une seule fois (en avance, dès que le son est activé)
+  function chargerMouettes() {
+    const ctx = obtenirContexte();
+    if (!ctx || tamponMouettes !== undefined || !window.fetch) return;
+    tamponMouettes = null; // en attendant : on fabriquera les cris si besoin
+    fetch(FICHIER_MOUETTES)
+      .then((reponse) => {
+        if (!reponse.ok) throw new Error("pas de fichier mouettes");
+        return reponse.arrayBuffer();
+      })
+      // (forme "avec fonctions" pour que ça marche aussi sur les anciens Safari)
+      .then((octets) => new Promise((ok, ko) => ctx.decodeAudioData(octets, ok, ko)))
+      .then((son) => { tamponMouettes = son; })
+      .catch(() => { tamponMouettes = null; }); // pas de fichier : on gardera les cris fabriqués
+  }
+
+  // Le "chemin lointain" : renvoie l'entrée où brancher les cris
+  function cheminLointain(ctx, sortie, volume, debut, duree) {
+    // On enlève le grave (bruit de fond) et surtout les aigus perçants
+    const passeHaut = ctx.createBiquadFilter();
+    passeHaut.type = "highpass";
+    passeHaut.frequency.value = 350;
+    const passeBas = ctx.createBiquadFilter();
+    passeBas.type = "lowpass";
+    passeBas.frequency.value = 1800 + Math.random() * 600;   // entre 1800 et 2400 Hz
+    passeBas.Q.value = 0.5;
+
+    // Montée et descente progressives de l'ensemble
+    const enveloppe = ctx.createGain();
+    enveloppe.gain.setValueAtTime(0, debut);
+    enveloppe.gain.linearRampToValueAtTime(volume, debut + 0.3);
+    enveloppe.gain.setValueAtTime(volume, debut + duree - 0.5);
+    enveloppe.gain.linearRampToValueAtTime(0, debut + duree);
+
+    // L'écho : le son rebondit au loin, de plus en plus étouffé
+    const delai = ctx.createDelay(1);
+    delai.delayTime.value = 0.17 + Math.random() * 0.08;
+    const retour = ctx.createGain();
+    retour.gain.value = 0.32;
+    const etouffe = ctx.createBiquadFilter();
+    etouffe.type = "lowpass";
+    etouffe.frequency.value = 1300;
+    const niveauEcho = ctx.createGain();
+    niveauEcho.gain.value = 0.45;
+
+    passeHaut.connect(passeBas).connect(enveloppe);
+    enveloppe.connect(sortie);                                   // le son "direct"
+    enveloppe.connect(delai).connect(etouffe).connect(retour).connect(delai); // la boucle d'écho
+    etouffe.connect(niveauEcho).connect(sortie);                 // ce qu'on entend de l'écho
+
+    return { entree: passeHaut, gain: enveloppe.gain };
+  }
+
+  // Un cri de mouette fabriqué : "kiou" qui glisse vers le bas, avec un léger vibrato
+  function criMouette(ctx, entree, debut, duree, hauteur, volume) {
+    const osc = ctx.createOscillator();
+    osc.type = "sawtooth"; // un son un peu "nasal", comme une vraie mouette (adouci par les filtres)
+    osc.frequency.setValueAtTime(hauteur * 0.85, debut);
+    osc.frequency.linearRampToValueAtTime(hauteur, debut + 0.06);              // petite montée
+    osc.frequency.exponentialRampToValueAtTime(hauteur * 0.6, debut + duree);  // puis glissement descendant
+
+    // Le vibrato : la hauteur tremble un tout petit peu
+    const vibrato = ctx.createOscillator();
+    vibrato.frequency.value = 14 + Math.random() * 6;
+    const profondeur = ctx.createGain();
+    profondeur.gain.value = hauteur * 0.025;
+    vibrato.connect(profondeur).connect(osc.frequency);
+
+    // Un filtre "voix" pour que ça ressemble à un cri et pas à un bip
+    const voix = ctx.createBiquadFilter();
+    voix.type = "bandpass";
+    voix.frequency.value = hauteur * 0.9;
+    voix.Q.value = 1.2;
+
+    const enveloppe = ctx.createGain();
+    enveloppe.gain.setValueAtTime(0.0001, debut);
+    enveloppe.gain.exponentialRampToValueAtTime(volume, debut + 0.04);
+    enveloppe.gain.exponentialRampToValueAtTime(volume * 0.6, debut + duree * 0.6);
+    enveloppe.gain.exponentialRampToValueAtTime(0.0001, debut + duree);
+
+    osc.connect(voix).connect(enveloppe).connect(entree);
+    osc.start(debut);
+    vibrato.start(debut);
+    osc.stop(debut + duree + 0.05);
+    vibrato.stop(debut + duree + 0.05);
+    return [osc, vibrato];
+  }
+
+  // Coupe doucement les mouettes en cours (pour ne jamais les empiler)
+  function couperMouettes() {
+    clearTimeout(minuteurMouettes);
+    if (!mouettesEnCours || !contexte) return;
+    const t = contexte.currentTime;
+    const { gain, sources } = mouettesEnCours;
+    try {
+      gain.cancelScheduledValues(t);
+      gain.setValueAtTime(gain.value, t);
+      gain.linearRampToValueAtTime(0, t + 0.15);
+      sources.forEach((s) => s.stop(t + 0.2));
+    } catch (erreur) {
+      // déjà finies : pas grave
+    }
+    mouettesEnCours = null;
+  }
+
+  function jouerMouettes() {
+    if (!actif) return;          // bouton coquillage sur "muet" : rien
+    const ctx = obtenirContexte();
+    if (!ctx) return;
+    couperMouettes();            // si des mouettes jouent encore, on les fait taire d'abord
+
+    const t = ctx.currentTime + 0.02;
+    const duree = 1.5 + Math.random(); // entre 1,5 et 2,5 secondes
+    let sources;
+    let chemin;
+
+    if (tamponMouettes) {
+      // ----- Avec le vrai fichier -----
+      const source = ctx.createBufferSource();
+      source.buffer = tamponMouettes;
+      source.playbackRate.value = 0.92 + Math.random() * 0.16;   // hauteur légèrement différente
+      // On commence à un endroit au hasard du fichier (s'il est assez long) : jamais deux fois pareil
+      const longueurUtile = duree * source.playbackRate.value;
+      const depart = Math.max(0, tamponMouettes.duration - longueurUtile) * Math.random();
+      const volume = VOLUME_MOUETTES_FICHIER * (0.8 + Math.random() * 0.4);
+      chemin = cheminLointain(ctx, ctx.destination, volume, t, duree);
+      source.connect(chemin.entree);
+      source.start(t, depart, longueurUtile + 0.1);
+      sources = [source];
+    } else {
+      // ----- Cris fabriqués : 2 ou 3 cris, chacun un peu différent -----
+      const volume = VOLUME_MOUETTES_FABRIQUE * (0.8 + Math.random() * 0.4);
+      chemin = cheminLointain(ctx, sortieEffets, volume, t, duree);
+      const nombre = Math.random() < 0.5 ? 2 : 3;
+      const hauteurBase = 1500 + Math.random() * 400;          // chaque fois une mouette différente
+      sources = [];
+      let moment = t + 0.05;
+      for (let i = 0; i < nombre && moment < t + duree - 0.4; i++) {
+        const dureeCri = 0.3 + Math.random() * 0.2;
+        const hauteur = hauteurBase * (0.94 + Math.random() * 0.12);
+        const force = (1 - i * 0.15) * (0.7 + Math.random() * 0.3); // les derniers cris un peu plus loin
+        sources.push(...criMouette(ctx, chemin.entree, moment, Math.min(dureeCri, t + duree - moment), hauteur, force));
+        moment += dureeCri + 0.12 + Math.random() * 0.3;           // petit silence entre deux cris
+      }
+    }
+
+    const enCours = { gain: chemin.gain, sources };
+    mouettesEnCours = enCours;
+    // Quand c'est fini, on oublie ces mouettes (l'écho s'éteint tout seul)
+    setTimeout(() => {
+      if (mouettesEnCours === enCours) mouettesEnCours = null;
+    }, (duree + 0.3) * 1000);
+  }
+
+  // Programme les mouettes 0,3 s après l'ouverture (un seul programme à la fois)
+  function mouettesBientot() {
+    clearTimeout(minuteurMouettes);
+    minuteurMouettes = setTimeout(jouerMouettes, DELAI_MOUETTES);
+  }
+
+
   /* ---------- 6. LES VAGUES D'AMBIANCE (en boucle) ---------- */
 
   let vagues = null;
@@ -455,9 +632,11 @@
     majBouton();
     if (actif) {
       obtenirContexte();
+      chargerMouettes(); // on prépare le fichier des mouettes en avance
       demarrerVagues();
     } else {
       arreterVagues();
+      couperMouettes();  // le son est coupé : les mouettes se taisent aussi
     }
   });
 
@@ -466,6 +645,7 @@
   function auPremierGeste() {
     if (!actif) return;
     obtenirContexte();
+    chargerMouettes();
     demarrerVagues();
   }
   if (actif) {
@@ -544,7 +724,12 @@
   const scene = document.getElementById("carnet-scene");
   if (scene) {
     new MutationObserver(() => {
-      if (!scene.hidden) jouer("ouverture");
+      if (!scene.hidden) {
+        jouer("ouverture");
+        mouettesBientot();               // ★ les mouettes au loin, 0,3 s plus tard
+      } else {
+        clearTimeout(minuteurMouettes);  // carnet refermé tout de suite : pas de mouettes
+      }
     }).observe(scene, { attributes: true, attributeFilter: ["hidden"] });
   }
 
