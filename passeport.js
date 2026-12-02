@@ -22,12 +22,16 @@
 
   // Les titres à débloquer (triés du plus petit au plus grand)
   // "cle" = le nom du titre dans data/traductions.js
+  // On ne garde que les titres atteignables AVANT d'avoir tous les pays :
+  // « Légende des saveurs » (tous les pays) reste donc toujours le dernier,
+  // quel que soit le nombre de recettes (ex : avec 7 recettes, pas de « Grand explorateur » à 10).
   const TITRES = [
     { seuil: 1, cle: "titre.touriste" },
     { seuil: 5, cle: "titre.voyageur" },
-    { seuil: 10, cle: "titre.explorateur" },
-    { seuil: TOTAL_PAYS, cle: "titre.legende" }
-  ].sort((a, b) => a.seuil - b.seuil);
+    { seuil: 10, cle: "titre.explorateur" }
+  ]
+    .filter((titre) => titre.seuil < TOTAL_PAYS)
+    .concat({ seuil: TOTAL_PAYS, cle: "titre.legende" });
 
   // Les tampons spéciaux et leurs emplacements (noms et indices traduits)
   const SPECIAUX = [
