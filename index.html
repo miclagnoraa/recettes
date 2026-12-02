@@ -383,21 +383,232 @@
           <p class="objet__texte">Bientôt… entrée, plat, dessert.</p>
         </article>
 
-        <article class="objet objet--lettre" id="boite-aux-lettres">
-          <span class="scotch" aria-hidden="true"></span>
-          <h3 class="objet__titre">La boîte aux lettres</h3>
-          <p class="objet__texte">Bientôt… envoie-nous ta recette.</p>
-        </article>
+    
       </div>
     </section>
-  </main>
+
+    <!-- =========================================================
+         ★ ÉTAPE 6 : ENCART DU GUIDE PAPIER
+         ========================================================= -->
+    <section class="zone-guide" aria-labelledby="titre-guide">
+      <div class="guide">
+
+        <!-- Le petit livre posé sur la table -->
+        <figure class="livre-guide">
+          <!-- Couverture dessinée (affichée tant que tu n'as pas mis ta vraie image) -->
+          <div class="livre-guide__dessin" aria-hidden="true">
+            <span class="livre-guide__petit">Guide papier</span>
+            <svg class="livre-guide__embleme" viewBox="-50 -50 100 100">
+              <circle r="40" fill="none" stroke="#F7F3EA" stroke-width="2"/>
+              <polygon points="0,-32 6,-6 0,0 -6,-6" fill="#F7F3EA"/>
+              <polygon points="0,32 -6,6 0,0 6,6" fill="#E8B64A"/>
+              <polygon points="32,0 6,6 0,0 6,-6" fill="#E8B64A"/>
+              <polygon points="-32,0 -6,-6 0,0 -6,6" fill="#E8B64A"/>
+            </svg>
+            <span class="livre-guide__titre">Le Carnet des Saveurs du Monde</span>
+            <span class="livre-guide__petit">Recettes Erasmus</span>
+          </div>
+          <!-- TA VRAIE COUVERTURE : mets l'image dans images/ avec ce nom exact -->
+          <img class="livre-guide__image" src="images/couverture-guide.jpg" alt="Couverture du guide papier « Le Carnet des Saveurs du Monde »" data-cacher-si-absente>
+        </figure>
+
+        <!-- Le petit mot qui présente le guide (modifie le texte comme tu veux) -->
+        <div class="guide__note">
+          <span class="scotch" aria-hidden="true"></span>
+          <p class="guide__surtitre">Le guide papier</p>
+          <h2 class="guide__titre" id="titre-guide">Tu nous lis aussi sur papier ?</h2>
+          <p class="guide__texte">Ce site accompagne notre guide <em>Le Carnet des Saveurs du Monde</em> : des recettes traditionnelles confiées par des étudiant·es Erasmus, avec les petites histoires qui vont avec, les fêtes où on les cuisine et leurs meilleurs conseils de voyage.</p>
+          <p class="guide__texte">Le guide se feuillette à table ; le site, lui, continue le voyage : une carte à explorer, des carnets à lire, des tampons à collectionner… et une boîte aux lettres pour ajouter ta propre recette !</p>
+          <p class="guide__signature">— L'équipe du Carnet des Saveurs</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ★ ÉTAPE 6 : LA BOÎTE AUX LETTRES (le code est dans lettre.js)
+         ========================================================= -->
+    <section class="zone-lettres" id="boite-aux-lettres" aria-labelledby="titre-lettres">
+      <h2 class="titre-manuscrit" id="titre-lettres">La boîte aux lettres</h2>
+      <p class="zone-lettres__intro">Toi aussi, tu as une recette de ton pays ? Écris-nous une lettre, on l'ajoutera à la carte !</p>
+
+      <!-- La boîte aux lettres ancienne (on clique dessus pour écrire) -->
+      <button class="boite-aux-lettres" id="boite-bouton" type="button" aria-expanded="false" aria-controls="lettre">
+        <svg viewBox="0 0 200 230" aria-hidden="true">
+          <!-- Ombre au sol, poteau et herbe -->
+          <ellipse cx="100" cy="222" rx="60" ry="6" fill="rgba(30,20,10,0.35)"/>
+          <rect x="93" y="125" width="14" height="97" fill="#5A3D27" stroke="#3A2616" stroke-width="2"/>
+          <path d="M70 222 q4 -12 8 0 q3 -9 6 0 M118 222 q4 -12 8 0 q3 -9 6 0" stroke="#7A8B4A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Le corps de la boîte -->
+          <path d="M36 72 Q36 28 100 28 Q164 28 164 72 L164 128 Q164 132 160 132 L40 132 Q36 132 36 128 Z" fill="#1F5F8B" stroke="#1E2A3A" stroke-width="3"/>
+          <path d="M46 74 Q46 40 100 40 Q154 40 154 74" fill="none" stroke="#E8B64A" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- La fente où glisse la lettre -->
+          <rect id="boite-fente" x="70" y="60" width="60" height="8" rx="4" fill="#1E2A3A"/>
+          <text x="100" y="100" text-anchor="middle" font-family="Special Elite, monospace" font-size="14" fill="#E8B64A" letter-spacing="2">LETTRES</text>
+          <text x="100" y="118" text-anchor="middle" font-family="Kalam, cursive" font-size="11" fill="#F7F3EA">&amp; recettes</text>
+          <!-- Le petit drapeau (il se lève quand une lettre arrive) -->
+          <g class="boite__drapeau">
+            <rect x="164" y="66" width="5" height="48" rx="2" fill="#4A3424"/>
+            <path d="M169 66 L196 66 L190 75 L196 84 L169 84 Z" fill="#C8643B" stroke="#4A3424" stroke-width="1.5"/>
+          </g>
+        </svg>
+        <span class="boite-aux-lettres__etiquette">Clique pour écrire ta lettre</span>
+      </button>
+
+      <!-- Le message après l'envoi -->
+      <div class="lettre-envoyee" id="lettre-envoyee" role="status" hidden>
+        <p class="lettre-envoyee__titre">Ta recette est bien arrivée !</p>
+        <p class="lettre-envoyee__texte">Elle apparaîtra bientôt sur la carte. Merci, explorateur·rice ✦</p>
+        <button class="lien-manuscrit" id="lettre-nouvelle" type="button">✎ Écrire une autre recette</button>
+      </div>
+
+      <!-- La lettre (le formulaire) -->
+      <form class="lettre" id="lettre" hidden novalidate>
+        <span class="lettre__timbre" aria-hidden="true">✦<br>Poste<br>gourmande</span>
+        <p class="lettre__date" id="lettre-date"></p>
+        <p class="lettre__salutation">Chère équipe du Carnet des Saveurs,</p>
+
+        <div class="lettre__bloc">
+          <p class="lettre__phrase">
+            Je m'appelle
+            <input class="lettre__ligne lettre__ligne--courte" id="champ-prenom" name="prenom" type="text" autocomplete="given-name" placeholder="ton prénom" aria-label="Ton prénom" data-erreur="Il manque ton prénom, tout en haut de la lettre !">
+            et je viens de
+            <input class="lettre__ligne lettre__ligne--courte" name="pays" type="text" placeholder="ton pays" aria-label="Ton pays" data-erreur="De quel pays vient ta recette ?">.
+          </p>
+        </div>
+
+        <div class="lettre__bloc">
+          <p class="lettre__phrase">
+            Je voudrais vous faire goûter
+            <input class="lettre__ligne lettre__ligne--longue" name="plat" type="text" placeholder="le nom du plat" aria-label="Le nom du plat" data-erreur="Comment s'appelle ton plat ?">
+          </p>
+        </div>
+
+        <div class="lettre__bloc">
+          <fieldset class="lettre__choix" data-erreur="Dis-nous si c'est une entrée, un plat ou un dessert.">
+            <legend class="lettre__etiquette">C'est…</legend>
+            <label><input type="radio" name="categorie" value="entrée"> une entrée</label>
+            <label><input type="radio" name="categorie" value="plat"> un plat</label>
+            <label><input type="radio" name="categorie" value="dessert"> un dessert</label>
+          </fieldset>
+          <fieldset class="lettre__choix" data-erreur="C'est plutôt sucré ou salé ?">
+            <legend class="lettre__etiquette">Plutôt…</legend>
+            <label><input type="radio" name="gout" value="sucré"> sucré</label>
+            <label><input type="radio" name="gout" value="salé"> salé</label>
+          </fieldset>
+          <label class="lettre__case"><input type="checkbox" name="vegetarien" value="oui"> C'est un plat végétarien</label>
+        </div>
+
+        <div class="lettre__bloc">
+          <label class="lettre__etiquette" for="champ-ingredients">Les ingrédients (avec les quantités, et pour combien de personnes)</label>
+          <textarea class="lettre__zone" id="champ-ingredients" name="ingredients" rows="5" placeholder="Ex : 500 g de farine, 3 œufs, 1 pincée de sel… (pour 4 personnes)" data-erreur="Il manque la liste des ingrédients !"></textarea>
+        </div>
+
+        <div class="lettre__bloc">
+          <label class="lettre__etiquette" for="champ-etapes">Les étapes de la recette</label>
+          <textarea class="lettre__zone" id="champ-etapes" name="etapes" rows="6" placeholder="1. … 2. … 3. …" data-erreur="Il manque les étapes : comment est-ce qu'on le prépare ?"></textarea>
+        </div>
+
+        <div class="lettre__bloc">
+          <label class="lettre__etiquette" for="champ-occasion">Quand le mange-t-on ?</label>
+          <textarea class="lettre__zone" id="champ-occasion" name="occasion" rows="3" placeholder="Pour les fêtes, le dimanche en famille, au goûter…"></textarea>
+        </div>
+
+        <div class="lettre__bloc">
+          <label class="lettre__etiquette" for="champ-fun-fact">Un fun fact sur ce plat ou ton pays</label>
+          <textarea class="lettre__zone" id="champ-fun-fact" name="fun_fact" rows="3" placeholder="Le savais-tu ?…"></textarea>
+        </div>
+
+        <div class="lettre__bloc">
+          <fieldset class="lettre__conseils">
+            <legend class="lettre__etiquette">Tes 3 conseils pour voyager dans ton pays</legend>
+            <p class="lettre__phrase">1. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_1" type="text" aria-label="Conseil numéro 1"></p>
+            <p class="lettre__phrase">2. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_2" type="text" aria-label="Conseil numéro 2"></p>
+            <p class="lettre__phrase">3. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_3" type="text" aria-label="Conseil numéro 3"></p>
+          </fieldset>
+        </div>
+
+        <div class="lettre__bloc">
+          <label class="lettre__etiquette" for="champ-email">Ton e-mail (facultatif, pour te prévenir quand ta recette sera en ligne)</label>
+          <input class="lettre__ligne lettre__ligne--pleine" id="champ-email" name="email" type="email" autocomplete="email" placeholder="toi@exemple.com">
+        </div>
+
+        <div class="lettre__bloc">
+          <label class="lettre__case lettre__case--publication">
+            <input type="checkbox" name="publication" value="oui" data-erreur="Coche la petite case pour nous autoriser à publier ta recette.">
+            J'accepte que ma recette soit publiée sur le site.
+          </label>
+        </div>
+
+        <!-- Piège à robots (invisible pour les humains) -->
+        <input class="visuellement-cache" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p class="lettre__signature">Avec toute ma gourmandise,<br><span id="lettre-signature">…</span></p>
+
+        <p class="lettre__erreur" id="lettre-erreur" role="alert" hidden></p>
+
+        <button class="lettre__envoyer" id="lettre-envoyer" type="submit">
+          <span class="lettre__cachet" aria-hidden="true">✉</span>
+          <span class="lettre__envoyer-texte">Glisser dans la boîte</span>
+        </button>
+      </form>
+    </section> 
+</main>
 
   <!-- =========================================================
        PIED DE PAGE : le ciel du soir
        ========================================================= -->
-  <footer class="pied">
+   <footer class="pied">
+    <!-- Quelques étoiles qui scintillent -->
+    <div class="etoiles" aria-hidden="true">
+      <span style="--x: 6%;  --y: 14%; --d: 0s"></span>
+      <span style="--x: 18%; --y: 42%; --d: 1.2s"></span>
+      <span style="--x: 27%; --y: 10%; --d: 2.4s"></span>
+      <span style="--x: 38%; --y: 64%; --d: 0.6s"></span>
+      <span style="--x: 52%; --y: 8%;  --d: 3s"></span>
+      <span style="--x: 61%; --y: 48%; --d: 1.8s"></span>
+      <span style="--x: 72%; --y: 20%; --d: 0.3s"></span>
+      <span style="--x: 83%; --y: 58%; --d: 2.1s"></span>
+      <span style="--x: 91%; --y: 12%; --d: 1s"></span>
+      <span style="--x: 95%; --y: 76%; --d: 2.7s"></span>
+      <span style="--x: 12%; --y: 82%; --d: 1.5s"></span>
+      <span style="--x: 46%; --y: 86%; --d: 0.9s"></span>
+    </div>
+
+    <!-- La constellation du Navire gourmand -->
+    <figure class="constellation">
+      <svg viewBox="0 0 220 120" aria-hidden="true">
+        <path class="constellation__lignes" d="M20 80 L60 95 L150 95 L190 80 M105 95 L105 20 L88 28 M105 26 L160 74 L105 74" />
+        <circle cx="20" cy="80" r="2"/>
+        <circle cx="60" cy="95" r="2.4"/>
+        <circle cx="150" cy="95" r="2.2"/>
+        <circle cx="190" cy="80" r="2"/>
+        <circle cx="105" cy="95" r="1.8"/>
+        <circle cx="105" cy="20" r="2.8"/>
+        <circle cx="88" cy="28" r="1.6"/>
+        <circle cx="160" cy="74" r="2.4"/>
+        <circle cx="105" cy="74" r="1.8"/>
+      </svg>
+      <figcaption>Constellation du Navire gourmand</figcaption>
+    </figure>
+
     <p class="pied__message">Bon voyage, et bon appétit !</p>
-    <p class="pied__petit">Guide papier · Recettes Erasmus</p>
+    <!-- ✎ Mets vos noms à la place du texte entre crochets -->
+    <p class="pied__credits">Un projet de <span class="pied__noms">[vos prénoms et noms ici]</span></p>
+    <p class="pied__merci">Merci à tous les étudiant·es Erasmus qui nous ont confié leurs recettes, leurs souvenirs et leurs bonnes adresses ✦</p>
+    <p class="pied__petit">Guide papier · Recettes Erasmus · 2026</p>
+
+    <!-- Retour en haut en montgolfière (#top = tout en haut de la page) -->
+    <a class="montgolfiere" href="#top">
+      <svg viewBox="0 0 60 84" aria-hidden="true">
+        <path d="M30 2 C 48 2 58 16 56 30 C 54 44 40 52 36 60 L24 60 C20 52 6 44 4 30 C2 16 12 2 30 2 Z" fill="#C8643B" stroke="#4A3424" stroke-width="1.5"/>
+        <path d="M30 2 C 22 14 21 40 26 60 L34 60 C 39 40 38 14 30 2 Z" fill="#E8B64A"/>
+        <path d="M12 12 C 9 26 14 44 24 60 M48 12 C 51 26 46 44 36 60" fill="none" stroke="#F7F3EA" stroke-width="2"/>
+        <path d="M24 60 L23 70 M36 60 L37 70" stroke="#4A3424" stroke-width="1.2"/>
+        <rect x="21" y="70" width="18" height="11" rx="2" fill="#8A5A36" stroke="#4A3424" stroke-width="1.2"/>
+        <path d="M21 75 H39" stroke="#4A3424" stroke-width="1"/>
+      </svg>
+      <span class="montgolfiere__texte">Retour en haut</span>
+    </a>
   </footer>
 
   <!-- =========================================================
@@ -457,5 +668,6 @@
     <script src="jeu.js"></script>
       <script src="passeport.js"></script>
   <script src="surprise.js"></script>
+    <script src="lettre.js"></script>
 </body>
 </html>

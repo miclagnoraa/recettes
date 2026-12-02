@@ -3135,3 +3135,627 @@ body {
   font-size: 1rem;
   color: var(--encre-nuit);
 }
+
+/* =========================================================
+   16. ★ ÉTAPE 6 : GUIDE, BOÎTE AUX LETTRES ET PIED DE PAGE
+   ========================================================= */
+
+/* Pour cacher un élément à l'écran tout en le gardant pour les lecteurs d'écran */
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ---------- 16.1 L'encart du guide papier ---------- */
+.zone-guide {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 7% 2.5rem;
+}
+.guide {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+  align-items: center;
+  justify-items: center;
+}
+
+/* Le petit livre (avec la tranche des pages et l'ombre) */
+.livre-guide {
+  position: relative;
+  width: 190px;
+  aspect-ratio: 0.7;
+  margin: 0;
+  border-radius: 3px 8px 8px 3px;
+  rotate: -5deg;
+  box-shadow:
+    8px 10px 0 -2px #F3EAD6,
+    8px 10px 0 0 rgba(74, 52, 36, 0.3),
+    var(--ombre-objet),
+    0 20px 30px rgba(74, 52, 36, 0.25);
+}
+.livre-guide__dessin,
+.livre-guide__image {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.livre-guide__dessin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  overflow: hidden;
+  background:
+    var(--texture-grain),
+    linear-gradient(160deg, #D57A50, var(--terracotta) 55%, #9C4826);
+  box-shadow: inset 12px 0 12px -6px rgba(0, 0, 0, 0.3);   /* la reliure */
+  color: var(--blanc-chaux);
+  text-align: center;
+}
+.livre-guide__embleme {
+  width: 54px;
+}
+.livre-guide__titre {
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+.livre-guide__petit {
+  font-family: "Special Elite", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.livre-guide__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: inset 12px 0 12px -6px rgba(0, 0, 0, 0.3);
+}
+.livre-guide__image[hidden] {
+  display: none;
+}
+
+/* Le petit mot scotché qui présente le guide */
+.guide__note {
+  position: relative;
+  max-width: 34rem;
+  padding: 1.8rem 1.5rem 1.4rem;
+  background-color: #FBF6EA;
+  background-image: var(--texture-grain);
+  box-shadow: var(--ombre-objet);
+  rotate: 1.2deg;
+}
+.guide__surtitre {
+  margin: 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.guide__titre {
+  margin: 0.2rem 0 0.6rem;
+  font-family: "IM Fell English SC", serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--encre-nuit);
+}
+.guide__texte {
+  margin: 0 0 0.7rem;
+  font-size: 0.98rem;
+}
+.guide__signature {
+  margin: 0.6rem 0 0;
+  text-align: right;
+  font-family: "Homemade Apple", cursive;
+  font-size: 0.95rem;
+  color: var(--bleu-egeen);
+}
+
+@media (min-width: 760px) {
+  .guide {
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+  }
+}
+
+
+/* ---------- 16.2 La boîte aux lettres ---------- */
+.zone-lettres {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 5% 3rem;
+  text-align: center;
+}
+/* On est dans le "ciel du soir" : l'écriture devient claire */
+.zone-lettres .titre-manuscrit {
+  color: var(--blanc-chaux);
+  text-shadow: 0 2px 6px rgba(30, 20, 30, 0.4);
+}
+.zone-lettres__intro {
+  max-width: 30rem;
+  margin: 0.9rem auto 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  color: var(--blanc-chaux);
+  text-shadow: 0 1px 4px rgba(30, 20, 30, 0.45);
+}
+
+.boite-aux-lettres {
+  display: block;
+  width: clamp(150px, 40vw, 210px);
+  margin: 1.2rem auto 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 8px rgba(30, 20, 30, 0.35));
+}
+.boite-aux-lettres svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: 50% 95%;
+}
+.boite-aux-lettres:hover svg {
+  animation: boite-gigote 0.5s ease;
+}
+.boite-aux-lettres:focus-visible {
+  outline: 2px dashed var(--blanc-chaux);
+  outline-offset: 6px;
+}
+.boite-aux-lettres__etiquette {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  color: var(--blanc-chaux);
+  rotate: -3deg;
+  text-shadow: 0 1px 4px rgba(30, 20, 30, 0.5);
+}
+
+/* Le drapeau : baissé (couché) au départ, levé quand une lettre arrive */
+.boite__drapeau {
+  transform-box: view-box;
+  transform-origin: 166px 112px;
+  transform: rotate(90deg);
+  transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.boite-aux-lettres.drapeau-leve .boite__drapeau {
+  transform: rotate(0deg);
+}
+/* Petit sursaut de la boîte quand la lettre tombe dedans */
+.boite-aux-lettres.boite-recoit svg {
+  animation: boite-recoit 0.6s ease;
+}
+
+@keyframes boite-gigote {
+  25% { rotate: -3deg; }
+  75% { rotate: 3deg; }
+}
+@keyframes boite-recoit {
+  30% { scale: 1.06 0.94; }
+  60% { scale: 0.97 1.03; }
+}
+
+
+/* ---------- 16.3 La lettre (le formulaire) ---------- */
+.lettre {
+  position: relative;
+  max-width: 680px;
+  margin: 2rem auto 0;
+  padding: 2.4rem 1.2rem 2rem;
+  text-align: left;
+  background-color: #FBF4E4;
+  background-image:
+    var(--texture-grain),
+    radial-gradient(circle at 92% 6%, rgba(122, 80, 40, 0.12), transparent 16%);
+  border-radius: 2px;
+  box-shadow: var(--ombre-objet), 0 20px 40px rgba(0, 0, 0, 0.25);
+  rotate: -0.6deg;
+  transform-origin: center top;
+}
+.lettre[hidden] {
+  display: none;
+}
+/* La lettre se déplie quand elle apparaît */
+.lettre.deplie {
+  animation: lettre-deplie 0.7s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+@keyframes lettre-deplie {
+  from { transform: perspective(900px) rotateX(-75deg) scaleY(0.5); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.lettre__timbre {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 74px;
+  border: 3px dashed #FFFDF6;
+  outline: 1px solid rgba(74, 52, 36, 0.25);
+  background: linear-gradient(160deg, var(--bleu-clair), var(--bleu-egeen));
+  color: #FFFDF6;
+  font-family: "Special Elite", monospace;
+  font-size: 0.55rem;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: 6deg;
+}
+.lettre__date {
+  margin: 0 5rem 1rem 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8rem;
+  color: var(--encre-sepia);
+}
+.lettre__salutation {
+  margin: 0 0 1rem;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1.1rem;
+  color: var(--encre-nuit);
+}
+.lettre__bloc {
+  margin-bottom: 1.2rem;
+}
+.lettre__phrase {
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.2rem;
+  line-height: 2.3;
+  color: var(--encre-sepia);
+}
+.lettre__etiquette {
+  display: block;
+  padding: 0;
+  margin-bottom: 0.2rem;
+  font-family: "Special Elite", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bleu-egeen);
+}
+
+/* Les champs ressemblent à des lignes d'écriture */
+.lettre__ligne {
+  max-width: 100%;
+  padding: 0 0.2rem;
+  border: none;
+  border-bottom: 1.5px dotted var(--encre-sepia);
+  border-radius: 0;
+  background: transparent;
+  font-family: "Kalam", cursive;
+  font-size: 1.2rem;
+  color: var(--encre-nuit);   /* l'encre bleu nuit */
+}
+.lettre__ligne--courte { width: 9em; }
+.lettre__ligne--longue { width: 14em; }
+.lettre__ligne--pleine { width: calc(100% - 1.6rem); }
+
+.lettre__zone {
+  display: block;
+  width: 100%;
+  padding: 0 0.2rem;
+  border: none;
+  background-color: transparent;
+  /* Les lignes du papier, alignées avec le texte */
+  background-image: repeating-linear-gradient(transparent 0 calc(2rem - 1px), rgba(31, 95, 139, 0.25) calc(2rem - 1px) 2rem);
+  background-attachment: local;
+  font-family: "Kalam", cursive;
+  font-size: 1.15rem;
+  line-height: 2rem;
+  color: var(--encre-nuit);
+  resize: vertical;
+}
+
+.lettre__ligne::placeholder,
+.lettre__zone::placeholder {
+  color: rgba(74, 52, 36, 0.4);
+}
+.lettre__ligne:focus,
+.lettre__zone:focus {
+  outline: none;
+  background-color: rgba(232, 182, 74, 0.1);
+  border-bottom-color: var(--terracotta);
+}
+
+/* Choix (cases rondes et carrées dessinées à la main) */
+.lettre fieldset {
+  min-width: 0;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: none;
+}
+.lettre__choix label,
+.lettre__case {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.2rem 1rem 0.2rem 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.15rem;
+  color: var(--encre-nuit);
+  cursor: pointer;
+}
+.lettre input[type="radio"],
+.lettre input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--encre-sepia);
+  background: transparent center / 80% no-repeat;
+  cursor: pointer;
+}
+.lettre input[type="radio"] {
+  border-radius: 50% 45% 55% 50%;
+}
+.lettre input[type="checkbox"] {
+  border-radius: 3px 5px 4px 6px;
+}
+.lettre input[type="radio"]:checked {
+  background-image: radial-gradient(circle, var(--terracotta) 45%, transparent 50%);
+}
+.lettre input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10 L8 15 L17 4' fill='none' stroke='%23C8643B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.lettre input[type="radio"]:focus-visible,
+.lettre input[type="checkbox"]:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+.lettre__case--publication {
+  font-size: 1.05rem;
+}
+
+/* Champ oublié : on le souligne en terracotta */
+.champ-erreur {
+  border-bottom-color: var(--terracotta) !important;
+  background-color: rgba(200, 100, 59, 0.08) !important;
+  outline: 2px dashed rgba(200, 100, 59, 0.6);
+  outline-offset: 3px;
+}
+
+/* Le message d'erreur sympa */
+.lettre__erreur {
+  margin: 0.5rem 0 0;
+  padding: 0.4rem 0.8rem;
+  border-left: 3px solid var(--terracotta);
+  background: rgba(200, 100, 59, 0.08);
+  font-family: "Kalam", cursive;
+  font-size: 1.05rem;
+  color: var(--terracotta);
+  rotate: -0.5deg;
+}
+.lettre__erreur[hidden] {
+  display: none;
+}
+
+.lettre__signature {
+  margin: 1.4rem 0 0;
+  text-align: right;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--encre-nuit);
+}
+
+/* Le bouton d'envoi : un cachet de cire */
+.lettre__envoyer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+  padding: 0.2rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.lettre__cachet {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 48% 52% 45% 55% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 35% 30%, #D96A8F, var(--bougainvillier) 45%, #7A1F45);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 4px rgba(0, 0, 0, 0.12);
+  color: rgba(255, 230, 200, 0.85);
+  font-size: 1.4rem;
+  transition: rotate 0.3s ease;
+}
+.lettre__envoyer:hover .lettre__cachet {
+  rotate: -12deg;
+}
+.lettre__envoyer-texte {
+  font-family: "Homemade Apple", cursive;
+  font-size: 1.05rem;
+  color: var(--encre-nuit);
+}
+.lettre__envoyer:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.lettre__envoyer:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 4px;
+}
+
+/* Le petit mot "bien arrivée !" */
+.lettre-envoyee {
+  max-width: 26rem;
+  margin: 1.4rem auto 0;
+  padding: 1.2rem 1.4rem;
+  background-color: #FBF4E4;
+  background-image: var(--texture-grain);
+  box-shadow: var(--ombre-objet);
+  rotate: 1.5deg;
+  animation: lettre-deplie 0.6s ease;
+}
+.lettre-envoyee[hidden] {
+  display: none;
+}
+.lettre-envoyee p {
+  margin: 0;
+}
+.lettre-envoyee__titre {
+  font-family: "Homemade Apple", cursive;
+  font-size: 1.2rem;
+  color: var(--encre-nuit);
+}
+.lettre-envoyee__texte {
+  margin-top: 0.4rem !important;
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  color: var(--encre-sepia);
+}
+
+@media (min-width: 600px) {
+  .lettre {
+    padding: 2.6rem 2.4rem 2.2rem;
+  }
+}
+
+
+/* ---------- 16.4 Le pied de page : la nuit étoilée ---------- */
+.pied {
+  overflow: hidden;
+  padding: 3rem 1rem 3rem;
+}
+.pied p {
+  position: relative;
+}
+
+/* Les étoiles qui scintillent */
+.etoiles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.etoiles span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #FFF6D8;
+  box-shadow: 0 0 6px 1px rgba(255, 246, 216, 0.7);
+  animation: scintiller 3.5s ease-in-out var(--d) infinite;
+}
+@keyframes scintiller {
+  0%, 100% { opacity: 0.3; scale: 0.7; }
+  50%      { opacity: 1; scale: 1.2; }
+}
+
+/* La constellation du Navire gourmand */
+.constellation {
+  position: relative;
+  width: min(260px, 70vw);
+  margin: 0 auto 1.2rem;
+}
+.constellation svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.constellation__lignes {
+  fill: none;
+  stroke: rgba(255, 246, 216, 0.35);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 3;
+}
+.constellation circle {
+  fill: #FFF6D8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scintiller 4s ease-in-out infinite;
+}
+.constellation circle:nth-of-type(2n) { animation-delay: 1.3s; }
+.constellation circle:nth-of-type(3n) { animation-delay: 2.6s; }
+.constellation figcaption {
+  margin-top: 0.3rem;
+  font-family: "Kalam", cursive;
+  font-size: 0.85rem;
+  color: rgba(247, 243, 234, 0.7);
+  rotate: -2deg;
+}
+
+.pied__credits {
+  margin: 1.2rem 0 0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.85rem;
+}
+.pied__noms {
+  font-family: "Kalam", cursive;
+  font-size: 1.15rem;
+  color: var(--jaune-soleil);
+}
+.pied__merci {
+  max-width: 34rem;
+  margin: 0.8rem auto 0;
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* La montgolfière "Retour en haut" */
+.montgolfiere {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 2rem;
+  color: var(--blanc-chaux);
+  text-decoration: none;
+  animation: flotter 4s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+.montgolfiere svg {
+  width: 54px;
+  overflow: visible;
+}
+.montgolfiere:hover {
+  transform: translateY(-8px);
+}
+.montgolfiere:focus-visible {
+  outline: 2px dashed var(--blanc-chaux);
+  outline-offset: 4px;
+}
+.montgolfiere__texte {
+  font-family: "Kalam", cursive;
+  font-size: 0.9rem;
+}
+@keyframes flotter {
+  50% { translate: 0 -6px; }
+}
+
+/* Sur ordinateur : la montgolfière flotte dans le coin */
+@media (min-width: 760px) {
+  .montgolfiere {
+    position: absolute;
+    right: 6%;
+    bottom: 2.5rem;
+    margin: 0;
+  }
+}
