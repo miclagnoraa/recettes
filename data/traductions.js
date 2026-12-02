@@ -66,12 +66,13 @@ const TRADUCTIONS = {
   "carte.pasDeRecette": { fr: "Pas encore de recette ici… propose la tienne !", en: "No recipe here yet… send us yours!", es: "Aún no hay receta aquí… ¡propón la tuya!" },
   "carte.terreInconnue": { fr: "Terre inconnue", en: "Unknown land", es: "Tierra desconocida" },
   "carte.paysAria": { fr: "{pays} : {plat}. Ouvrir le carnet", en: "{pays}: {plat}. Open the notebook", es: "{pays}: {plat}. Abrir el cuaderno" },
-  // Les annotations manuscrites autour de la carte
-  "carte.annotation.1": { fr: "ici on mange bien !", en: "good food here!", es: "¡aquí se come bien!" },
-  "carte.annotation.2": { fr: "mer agitée…", en: "rough seas…", es: "mar agitada…" },
-  "carte.annotation.3": { fr: "goûter obligatoire", en: "snack time is a must", es: "merienda obligatoria" },
-  "carte.annotation.4": { fr: "hic sunt dracones", en: "hic sunt dracones", es: "hic sunt dracones" },
-  "carte.annotation.5": { fr: "terra incognita… pour l'instant !", en: "terra incognita… for now!", es: "terra incognita… ¡por ahora!" },
+  // Les noms des océans sur la carte : des jeux de mots gourmands (pas des traductions mot à mot)
+  "ocean.pacifique": { fr: "Océan Pacifiquement Gourmand", en: "Pacifically Peckish Ocean", es: "Océano Pacíficamente Glotón" },
+  "ocean.atlantique": { fr: "Océan des Saveurs", en: "Saltlantic Ocean", es: "Océano Atlantapas" },
+  "ocean.indien": { fr: "Océan des Épices", en: "Curry-ous Ocean", es: "Océano Índicurry" },
+  "ocean.arctique": { fr: "Océan Glacé à la Vanille", en: "Arctic Roll Ocean", es: "Océano Polo de Vainilla" },
+  "ocean.austral": { fr: "Océan des Sorbets", en: "Southern Slush Ocean", es: "Océano Granizado Austral" },
+  "ocean.mediterranee": { fr: "Mer de l'Huile d'Olive", en: "Olive-terranean Sea", es: "Mar Aceiterráneo" },
   // Les trois pays de la carte qui n'ont pas de code officiel
   "carte.pays.chypreNord": { fr: "Chypre du Nord", en: "Northern Cyprus", es: "Chipre del Norte" },
   "carte.pays.somaliland": { fr: "Somaliland", en: "Somaliland", es: "Somalilandia" },
@@ -121,6 +122,8 @@ const TRADUCTIONS = {
   "carnet.page.5": { fr: "Conseils de voyage", en: "Travel tips", es: "Consejos de viaje" },
   "carnet.photoAVenir": { fr: "photo à venir…", en: "photo coming soon…", es: "foto próximamente…" },
   "carnet.recetteDe": { fr: "Recette de {nom}", en: "Recipe from {nom}", es: "Receta de {nom}" },
+  // (le même, devant un prénom qui commence par une voyelle : « Recette d'Iselin »)
+  "carnet.recetteDeVoyelle": { fr: "Recette d'{nom}", en: "Recipe from {nom}", es: "Receta de {nom}" },
   "carnet.vegetarien": { fr: "végétarien", en: "vegetarian", es: "vegetariano" },
   "carnet.difficulte": { fr: "Difficulté : {niveau}", en: "Difficulty: {niveau}", es: "Dificultad: {niveau}" },
   "carnet.pour": { fr: "pour", en: "for", es: "para" },
@@ -150,6 +153,7 @@ const TRADUCTIONS = {
   "gout.salé": { fr: "salé", en: "savoury", es: "salado" },
   "difficulte.facile": { fr: "facile", en: "easy", es: "fácil" },
   "difficulte.moyen": { fr: "moyen", en: "medium", es: "media" },
+  "difficulte.intermédiaire": { fr: "intermédiaire", en: "intermediate", es: "intermedia" },
   "difficulte.difficile": { fr: "difficile", en: "hard", es: "difícil" },
   // Les unités des ingrédients (les valeurs de "unite" dans recettes.js)
   "unite.g": { fr: "g", en: "g", es: "g" },

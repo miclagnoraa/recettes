@@ -25,6 +25,10 @@
        "Cedarville Cursive" → très fine et penchée, façon lettre ancienne
      (les deux sont déjà chargées dans index.html ; ajuste alors un peu les tailles) */
   --police-manuscrite: "Playwrite FR Moderne", "Kalam", cursive;
+  /* ★ L'écriture de la phrase d'accroche « Clique sur un pays… » : on la réutilise
+     pour les titres des pages du carnet et les noms des océans sur la carte
+     (une seule variable : ils restent toujours identiques) */
+  --police-accroche: "Homemade Apple", cursive;
   /* Les grands titres "gravés" (nom du plat, nom du pays), en italique */
   --police-gravee: "IM Fell English", "IM Fell English SC", Georgia, serif;
   /* Les textes longs à suivre pendant qu'on cuisine (ingrédients, étapes) */
@@ -242,7 +246,7 @@ body {
 /* Phrase manuscrite de l'explorateur */
 .entete__phrase {
   margin: 1.4rem 0 0;
-  font-family: "Homemade Apple", cursive;
+  font-family: var(--police-accroche);
   font-size: clamp(0.95rem, 3.8vw, 1.25rem);
   color: var(--encre-nuit);
   rotate: -3deg;
@@ -1096,13 +1100,17 @@ body {
 /* Titre de chaque page */
 .page__titre {
   margin: 0;
-  /* À la plume. Playwrite est large : plus petit et interligne plus grand qu'avant */
-  font-family: var(--police-manuscrite);
+  /* ★ La même écriture que la phrase d'accroche « Clique sur un pays… » :
+     même police, même encre bleu nuit, même légère inclinaison.
+     Homemade Apple est très large et a de grandes boucles :
+     taille plus petite et grand interligne pour tenir dans la page. */
+  font-family: var(--police-accroche);
   font-weight: 400;
-  font-size: 1.3rem;
-  line-height: 1.6;
+  font-size: clamp(1.2rem, 5vw, 1.4rem);
+  line-height: 1.9;
   text-align: center;
   color: var(--encre-nuit);
+  rotate: -3deg;
 }
 
 /* -- PAGE 1 : la couverture intérieure -- */
@@ -1479,7 +1487,7 @@ body {
 }
 .page-fin__titre {
   margin: 0;
-  font-family: var(--police-manuscrite);
+  font-family: var(--police-accroche); /* comme les autres titres du carnet */
   font-size: 1.3rem;
   line-height: 1.6;
   color: var(--encre-nuit);
@@ -1670,8 +1678,8 @@ body {
 
 
 /* -- ★ L'encre de la plume : de très légères variations, comme une vraie encre -- */
-/* Une bavure presque invisible autour des lettres écrites à la plume */
-.page__titre,
+/* Une bavure presque invisible autour des lettres écrites à la plume
+   (pas sur les titres : ils copient exactement la phrase d'accroche) */
 .page-couv__bonjour,
 .page-couv__prononciation,
 .page-couv__etudiant,
@@ -1683,7 +1691,6 @@ body {
 .note--rose,
 .carte-postale__conseils,
 .carte-postale__signature,
-.page-fin__titre,
 .page-fin__texte {
   text-shadow: var(--bavure-encre);
 }
@@ -2024,11 +2031,15 @@ body {
   font-size: 17px;
 }
 .annotation--plume {
-  font-family: "Homemade Apple", cursive;
+  font-family: var(--police-accroche);
   font-size: 14px;
 }
 .annotation--sepia { fill: var(--encre-sepia); }
 .annotation--nuit  { fill: var(--encre-nuit); }
+/* ★ Les noms des océans : même écriture, encre un peu transparente (joli mais discret) */
+.nom-ocean {
+  fill-opacity: 0.55;
+}
 .annotation__trait {
   fill: none;
   stroke-width: 1.4;

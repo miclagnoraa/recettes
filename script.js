@@ -663,7 +663,9 @@ function pageCouverture(r) {
   }
   page.append(photo);
 
-  page.append(el("p", "page-couv__etudiant", trad("carnet.recetteDe", { nom: r.etudiant })));
+  // « Recette d'Iselin » mais « Recette de Javi » (en français, de → d' devant une voyelle)
+  const cleRecetteDe = /^[aeiouyhéèêàâîôûœ]/i.test(r.etudiant) ? "carnet.recetteDeVoyelle" : "carnet.recetteDe";
+  page.append(el("p", "page-couv__etudiant", trad(cleRecetteDe, { nom: r.etudiant })));
 
   // Les étiquettes : la valeur de recettes.js reste en français, on affiche sa traduction
   const traduireValeur = (prefixe, valeur) => {
@@ -1172,54 +1174,108 @@ ajouterBaleine(-25, -22, "baleine--1");   // Atlantique Sud (visible aussi sur t
 ajouterBaleine(-140, 5, "baleine--2");    // Pacifique
 
 
-/* 16.3 Annotations manuscrites de l'explorateur sur la carte */
-// Les textes sont dans data/traductions.js ("carte.annotation.1" à "carte.annotation.5")
-const ANNOTATIONS = [
-  { cle: "carte.annotation.1", position: [2, 27], cible: [12, 42], rotation: -8, encre: "sepia", plume: true },
-  { cle: "carte.annotation.2", position: [-42, 47], rotation: 6, encre: "nuit", vagues: true },
-  { cle: "carte.annotation.3", position: [152, 20], cible: [138, 35], rotation: -5, encre: "nuit" },
-  { cle: "carte.annotation.4", position: [75, -47], rotation: 4, encre: "sepia", plume: true },
-  { cle: "carte.annotation.5", position: [-150, -32], rotation: -4, encre: "nuit" }
+/* 16.3 ★ Les noms des océans : des jeux de mots gourmands */
+// Même écriture que l'ancienne annotation « ici on mange bien » (classe annotation--plume,
+// police --police-accroche), avec une encre un peu transparente (voir .nom-ocean dans style.css).
+// Les textes sont dans data/traductions.js ("ocean.pacifique", "ocean.atlantique"…).
+// position = [longitude, latitude] du milieu du nom : choisie pour qu'aucun nom,
+// dans aucune des 3 langues, ne touche un pays (à revérifier si on change un nom !)
+// rotation = inclinaison en degrés ; courbe = creux de l'arc (comme sur les vieilles cartes)
+// taille = taille de l'écriture (la Méditerranée est petite : on écrit plus petit)
+// deuxLignes = true : toujours sur deux lignes ; false : toujours sur une ligne ;
+//              (rien : une ligne sur ordinateur, deux sur téléphone)
+// telephone = réglages pour la carte du téléphone (plus haute, écriture plus grosse) :
+//             position et taille choisies pour qu'aucun nom ne touche un pays
+const OCEANS = [
+  { cle: "ocean.pacifique",    position: [-130, -14], rotation: -5, courbe: 10, taille: 14, encre: "sepia",
+    telephone: { position: [-130, -14], taille: 19 } },
+  { cle: "ocean.atlantique",   position: [-19, -37],  rotation: 6,  courbe: 8,  taille: 14, encre: "sepia",
+    telephone: { position: [-19, -36], taille: 19 } },
+  { cle: "ocean.indien",       position: [82, -22],   rotation: -4, courbe: 8,  taille: 14, encre: "sepia",
+    telephone: { position: [81, -22], taille: 19 } },
+  // L'Arctique est une bande de mer étroite en haut de la carte : petit, sur deux lignes (mer du Groenland)
+  { cle: "ocean.arctique",     position: [-4, 74],    rotation: 0,  courbe: 2,  taille: 9,  encre: "sepia", deuxLignes: true,
+    telephone: { taille: 8 } },
+  { cle: "ocean.austral",      position: [60, -58],   rotation: 2,  courbe: 10, taille: 15, encre: "sepia",
+    telephone: { position: [60, -58], taille: 19 } },
+  // La Méditerranée est minuscule à l'échelle du monde : son nom (sur une ligne) se lit en zoomant
+  { cle: "ocean.mediterranee", position: [21, 34],    rotation: -3, courbe: 2,  taille: 3,  encre: "sepia", deuxLignes: false }
 ];
 
-const groupeAnnotations = coucheZoom.append("g").attr("class", "annotations");
+// Sur téléphone (carte haute, même règle que le zoom de départ), on utilise les réglages
+// "telephone" (écriture plus grosse) et les noms passent sur deux lignes
+const carteDeTelephone = HAUTEUR > LARGEUR * 0.8;
+const groupeOceans = coucheZoom.append("g").attr("class", "annotations noms-oceans");
 
-ANNOTATIONS.forEach((a) => {
-  const [x, y] = projection(a.position);
+// Coupe un texte en deux lignes à peu près égales (à un espace)
+function couperEnDeux(texte) {
+  const mots = texte.split(" ");
+  if (mots.length < 2) return [texte];
+  let meilleur = 1;
+  mots.forEach((mot, i) => {
+    if (i === 0) return;
+    const ecart = Math.abs(mots.slice(0, i).join(" ").length - mots.slice(i).join(" ").length);
+    const ecartMeilleur = Math.abs(mots.slice(0, meilleur).join(" ").length - mots.slice(meilleur).join(" ").length);
+    if (ecart < ecartMeilleur) meilleur = i;
+  });
+  return [mots.slice(0, meilleur).join(" "), mots.slice(meilleur).join(" ")];
+}
 
-  // Le texte, légèrement penché
-  const groupe = groupeAnnotations.append("g")
-    .attr("transform", `translate(${x},${y}) rotate(${a.rotation})`);
-  groupe.append("text")
-    .attr("class", `annotation annotation--${a.encre}${a.plume ? " annotation--plume" : ""}`)
-    .attr("text-anchor", "middle")
-    .attr("data-i18n", a.cle) // ★ LANGUES : retraduit automatiquement par langue.js
-    .text(trad(a.cle));
+// Dessine (ou redessine) les noms : au départ, quand la police est chargée, et à chaque changement de langue
+function dessinerOceans() {
+  groupeOceans.selectAll("*").remove();
+  defs.selectAll(".chemin-ocean").remove();
 
-  // Des vagues dessinées sous le texte
-  if (a.vagues) {
-    groupe.append("path")
-      .attr("class", `annotation__trait annotation__trait--${a.encre}`)
-      .attr("d", "M-45,9 q5,-4 10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0");
-  }
+  OCEANS.forEach((reglageOrdinateur, i) => {
+    // Sur téléphone, les réglages "telephone" remplacent ceux de l'ordinateur
+    const ocean = carteDeTelephone && reglageOrdinateur.telephone
+      ? { ...reglageOrdinateur, ...reglageOrdinateur.telephone }
+      : reglageOrdinateur;
+    const [x, y] = projection(ocean.position);
+    const taille = ocean.taille;
+    const texte = trad(ocean.cle);
+    // Deux lignes sur téléphone (les noms restent étroits), sauf si deuxLignes dit autre chose
+    const surDeuxLignes = ocean.deuxLignes !== undefined ? ocean.deuxLignes : carteDeTelephone;
+    const lignes = surDeuxLignes ? couperEnDeux(texte) : [texte];
 
-  // Une flèche dessinée à la main vers un pays
-  if (a.cible) {
-    const [cx, cy] = projection(a.cible);
-    const depart = [x, y + (cy < y ? -18 : 8)];
-    const controle = [(depart[0] + cx) / 2 + (cx > x ? -20 : 20), (depart[1] + cy) / 2 - 10];
-    const fin = [cx, cy];
-    // La pointe de la flèche, dans la bonne direction
-    const angle = Math.atan2(fin[1] - controle[1], fin[0] - controle[0]);
-    const pointe = (decalage) => [
-      fin[0] - 8 * Math.cos(angle + decalage),
-      fin[1] - 8 * Math.sin(angle + decalage)
-    ];
-    groupeAnnotations.append("path")
-      .attr("class", `annotation__trait annotation__trait--${a.encre}`)
-      .attr("d", `M${depart} Q${controle} ${fin} M${pointe(0.45)} L${fin} L${pointe(-0.45)}`);
-  }
-});
+    const groupe = groupeOceans.append("g")
+      .attr("transform", `translate(${x},${y}) rotate(${ocean.rotation})`);
+
+    lignes.forEach((ligne, j) => {
+      const decalage = (j - (lignes.length - 1) / 2) * taille * 1.9; // l'interligne
+
+      // On mesure la ligne pour que l'arc ait juste la bonne longueur
+      const mesure = groupe.append("text")
+        .attr("class", "annotation annotation--plume nom-ocean")
+        .style("font-size", `${taille}px`)
+        .text(ligne);
+      const demiLargeur = mesure.node().getComputedTextLength() / 2 + taille;
+      mesure.remove();
+
+      // L'arc doux sur lequel le nom est écrit
+      const id = `chemin-ocean-${i}-${j}`;
+      defs.append("path")
+        .attr("class", "chemin-ocean")
+        .attr("id", id)
+        .attr("d", `M${-demiLargeur},${decalage} Q0,${decalage - ocean.courbe * 2} ${demiLargeur},${decalage}`);
+
+      groupe.append("text")
+        .attr("class", `annotation annotation--plume annotation--${ocean.encre} nom-ocean`)
+        .style("font-size", `${taille}px`)
+        .append("textPath")
+        .attr("href", `#${id}`)
+        .attr("startOffset", "50%")
+        .attr("text-anchor", "middle")
+        .text(ligne);
+    });
+  });
+}
+
+dessinerOceans();
+// La police arrive parfois après : on redessine pour que les arcs aient la bonne longueur
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(dessinerOceans);
+// ★ LANGUES : les noms changent avec la langue
+document.addEventListener("langue-changee", dessinerOceans);
 
 
 /* 16.4 L'aiguille de la boussole qui suit la souris (oscille sur téléphone) */

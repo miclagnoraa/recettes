@@ -28,7 +28,7 @@
    - phrase         : petite phrase au dos de la carte postale du mois
    - platTraduction : traduction du nom du plat, écrite en petit sous le nom original
    - temps          : temps de préparation (ex : "30 minutes")
-   - difficulte     : facile, moyen ou difficile
+   - difficulte     : facile, moyen, intermédiaire ou difficile
    - personnesAuDepart : nombre affiché à l'ouverture du carnet
                       (sinon c'est "personnes" ; les quantités s'ajustent toutes seules)
 
@@ -464,6 +464,115 @@ const RECETTES = [
         "Hazte con una tarjeta de transporte recargable (Suica o Pasmo): sirve en trenes, autobuses y algunas tiendas.",
         "No dejes propina: puede incomodar, el servicio ya está incluido.",
         "Hay muy pocas papeleras en la calle: lleva una bolsita para tu basura."
+      ]
+    }
+  },
+
+  /* ---------------------- NORVÈGE ---------------------- */
+  {
+    code: "578",
+    pays: { fr: "Norvège", en: "Norway", es: "Noruega" },
+    couleur: "bleu-egeen",
+    plat: "Skoleboller",
+    platTraduction: { fr: "petits pains de l'école", en: "school buns", es: "bollos de la escuela" },
+    categorie: "dessert",
+    gout: "sucré",
+    vegetarien: true,
+    temps: { fr: "1 h à 1 h 30", en: "1 hr to 1 hr 30 min", es: "De 1 h a 1 h 30 min" },
+    difficulte: "intermédiaire",
+    photo: "",                    // pas encore de photo du plat
+
+    etudiant: "Iselin",
+    ville: "",                    // pas de ville précisée (seulement la Norvège)
+    phrasePerso: "",
+    photoEtudiant: "",
+
+    motsCles: ["farine", "lait", "œuf"],
+
+    bonjour: "Hei!",
+    bonjourPrononciation: "",
+    personnes: 14,                // environ 14 petits pains
+    ingredients: [
+      // La pâte
+      { quantite: 100, unite: "g",       nom: { fr: "beurre doux", en: "unsalted butter", es: "mantequilla sin sal" } },
+      { quantite: 350, unite: "ml",      nom: { fr: "lait entier", en: "whole milk", es: "leche entera" } },
+      { quantite: 50,  unite: "g",       nom: { fr: "levure fraîche de boulanger", en: "fresh yeast", es: "levadura fresca de panadería" } },
+      { quantite: 0.5, unite: "c. à c.", nom: { fr: "levure chimique", en: "baking powder", es: "levadura química" } },
+      { quantite: 0.5, unite: "c. à c.", nom: { fr: "cardamome en poudre", en: "ground cardamom", es: "cardamomo molido" } },
+      { quantite: 0.5, unite: "c. à c.", nom: { fr: "sel", en: "salt", es: "sal" } },
+      { quantite: 75,  unite: "g",       nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+      { quantite: 600, unite: "g",       nom: { fr: "farine de blé (environ)", en: "wheat flour (roughly)", es: "harina de trigo (aproximadamente)" } },
+      // Pour dorer
+      { quantite: 1,   unite: "",        nom: { fr: "œuf battu (pour dorer)", en: "beaten egg (for glazing)", es: "huevo batido (para pintar)" } },
+      // La garniture
+      { quantite: 300, unite: "ml",      nom: { fr: "crème pâtissière à la vanille, pour la garniture", en: "vanilla custard, for the filling", es: "crema pastelera de vainilla, para el relleno" } },
+      // Le glaçage
+      { quantite: 200, unite: "ml",      nom: { fr: "sucre glace, pour le glaçage (environ 120 g)", en: "icing sugar, for the icing (about 120 g)", es: "azúcar glas, para el glaseado (unos 120 g)" } },
+      { quantite: 2,   unite: "c. à c.", nom: { fr: "blanc d'œuf, pour le glaçage (environ)", en: "egg white, for the icing (roughly)", es: "clara de huevo, para el glaseado (aproximadamente)" } },
+      { quantite: 2,   unite: "c. à c.", nom: { fr: "eau, pour le glaçage (environ)", en: "water, for the icing (roughly)", es: "agua, para el glaseado (aproximadamente)" } },
+      // Pour enrober
+      { quantite: 200, unite: "ml",      nom: { fr: "noix de coco râpée, pour enrober (environ 70 g)", en: "desiccated coconut, for coating (about 70 g)", es: "coco rallado, para rebozar (unos 70 g)" } }
+    ],
+    etapes: {
+      fr: [
+        "Faire fondre le beurre et ajouter le lait. Délayer la levure fraîche dans ce mélange tiède.",
+        "Ajouter le sucre, les 2/3 de la farine, la levure chimique, le sel et la cardamome. Bien mélanger jusqu'à obtenir une pâte lisse. Ajouter petit à petit le reste de la farine jusqu'à ce que la pâte soit souple et lisse. Laisser lever environ 30 minutes, jusqu'à ce qu'elle double de volume.",
+        "Rouler la pâte en un long boudin et le couper en 12 à 16 morceaux. Former une boule avec chaque morceau. Laisser lever à nouveau environ 15 minutes.",
+        "Préchauffer le four à 225 °C.",
+        "Faire un creux au centre de chaque petit pain et le remplir de crème pâtissière. Badigeonner d'œuf battu et cuire 12 à 15 minutes. Laisser refroidir sur une grille.",
+        "Préparer le glaçage en mélangeant le sucre glace avec un peu de blanc d'œuf jusqu'à obtenir une pâte épaisse (ajouter un peu d'eau froide si elle est trop épaisse). Étaler le glaçage sur les petits pains refroidis, puis les tremper dans la noix de coco râpée."
+      ],
+      en: [
+        "Melt the butter and add the milk. Dissolve the fresh yeast in this lukewarm mixture.",
+        "Add the sugar, two thirds of the flour, the baking powder, the salt and the cardamom. Mix well until you have a smooth dough. Gradually add the rest of the flour until the dough is soft and smooth. Leave to rise for about 30 minutes, until doubled in size.",
+        "Roll the dough into a long sausage and cut it into 12 to 16 pieces. Shape each piece into a ball. Leave to rise again for about 15 minutes.",
+        "Preheat the oven to 225 °C.",
+        "Make a hollow in the middle of each bun and fill it with custard. Brush with beaten egg and bake for 12 to 15 minutes. Leave to cool on a wire rack.",
+        "Make the icing by mixing the icing sugar with a little egg white until you get a thick paste (add a little cold water if it's too thick). Spread the icing over the cooled buns, then dip them in the desiccated coconut."
+      ],
+      es: [
+        "Derretir la mantequilla y añadir la leche. Disolver la levadura fresca en esta mezcla tibia.",
+        "Añadir el azúcar, 2/3 de la harina, la levadura química, la sal y el cardamomo. Mezclar bien hasta obtener una masa lisa. Añadir poco a poco el resto de la harina hasta que la masa quede suave y lisa. Dejar levar unos 30 minutos, hasta que doble su volumen.",
+        "Formar un cilindro largo con la masa y cortarlo en 12 a 16 trozos. Hacer una bola con cada trozo. Dejar levar de nuevo unos 15 minutos.",
+        "Precalentar el horno a 225 °C.",
+        "Hacer un hueco en el centro de cada bollo y rellenarlo con crema pastelera. Pintar con huevo batido y hornear de 12 a 15 minutos. Dejar enfriar sobre una rejilla.",
+        "Preparar el glaseado mezclando el azúcar glas con un poco de clara de huevo hasta obtener una pasta espesa (añadir un poco de agua fría si está demasiado espesa). Extender el glaseado sobre los bollos fríos y luego pasarlos por el coco rallado."
+      ]
+    },
+    occasions: {
+      fr: "C'est une petite douceur qu'on mange sans occasion particulière, juste pour se faire plaisir. On en trouve très facilement : en Norvège, il est courant de les acheter à la boulangerie.",
+      en: "It's a little treat people eat for no particular occasion, just because it's nice. They're very easy to find: in Norway, people often buy them at the bakery.",
+      es: "Es un pequeño capricho que se come sin ninguna ocasión especial, solo por darse un gusto. Se encuentran con mucha facilidad: en Noruega es habitual comprarlos en la panadería."
+    },
+    funFacts: {
+      fr: [
+        "« Skole » veut dire « école » en norvégien : les skoleboller sont donc littéralement des « petits pains de l'école » !",
+        "Ils sont apparus en Norvège dans les années 1950, juste après la Seconde Guerre mondiale. On voulait donner aux écoliers des aliments riches en énergie, et ces petits pains étaient à la fois bon marché et bien nourrissants."
+      ],
+      en: [
+        "“Skole” means “school” in Norwegian: so skoleboller are literally “school buns”!",
+        "They appeared in Norway in the 1950s, just after the Second World War. People wanted to give schoolchildren energy-rich food, and these buns were both cheap and filling."
+      ],
+      es: [
+        "«Skole» significa «escuela» en noruego: ¡así que los skoleboller son literalmente «bollos de la escuela»!",
+        "Aparecieron en Noruega en los años 50, justo después de la Segunda Guerra Mundial. Se quería dar a los escolares alimentos ricos en energía, y estos bollos eran a la vez baratos y muy nutritivos."
+      ]
+    },
+    conseils: {
+      fr: [
+        "Prends le train de Flåm (Flåmsbana) depuis Myrdal : en une petite heure, il descend entre montagnes et cascades jusqu'au fjord. Enchaîne avec une croisière sur le Nærøyfjord, classé à l'UNESCO !",
+        "Grâce à l'« allemannsretten » (le droit d'accès à la nature), tu peux planter ta tente gratuitement presque partout dans la nature, à au moins 150 m des maisons, pour deux nuits au même endroit.",
+        "La Norvège coûte cher : remplis ta gourde au robinet (l'eau est excellente) et fais tes courses chez Rema 1000 ou Kiwi. Et après un repas chez quelqu'un, dis « Takk for maten ! » (merci pour le repas) : ça fait toujours plaisir."
+      ],
+      en: [
+        "Take the Flåm Railway (Flåmsbana) from Myrdal: in just under an hour it winds down past mountains and waterfalls to the fjord. Then hop on a cruise along the Nærøyfjord, a UNESCO World Heritage site!",
+        "Thanks to “allemannsretten” (the right to roam), you can pitch your tent for free almost anywhere in the countryside, at least 150 m from houses, for two nights in the same spot.",
+        "Norway is expensive: fill your water bottle at the tap (the water is excellent) and do your shopping at Rema 1000 or Kiwi. And after a meal at someone's home, say “Takk for maten!” (thanks for the food): people love it."
+      ],
+      es: [
+        "Coge el tren de Flåm (Flåmsbana) desde Myrdal: en algo menos de una hora baja entre montañas y cascadas hasta el fiordo. ¡Sigue con un crucero por el Nærøyfjord, Patrimonio de la Humanidad de la UNESCO!",
+        "Gracias al «allemannsretten» (el derecho de acceso a la naturaleza), puedes plantar tu tienda gratis casi en cualquier lugar de la naturaleza, a al menos 150 m de las casas, durante dos noches en el mismo sitio.",
+        "Noruega es cara: llena tu cantimplora en el grifo (el agua es excelente) y haz la compra en Rema 1000 o Kiwi. Y después de comer en casa de alguien, di «Takk for maten!» (gracias por la comida): siempre gusta."
       ]
     }
   }
