@@ -502,7 +502,8 @@ function ouvrirCarnet(recette) {
   clearTimeout(minuteurFermeture);
   recetteOuverte = recette;
   pageActuelle = 0;
-  personnes = recette.personnes;
+  // On démarre sur "personnesAuDepart" s'il existe (ex : 5), sinon sur le nombre de la recette
+  personnes = recette.personnesAuDepart || recette.personnes;
   coches = new Set();
   animationEnCours = false;
 
@@ -624,6 +625,12 @@ function pageCouverture(r) {
   const tags = [r.categorie, r.gout];
   if (r.vegetarien) tags.push("végétarien");
   page.append(el("p", "page-couv__tags", tags.join(" · ")));
+
+  // Temps de préparation et difficulté (seulement s'ils sont renseignés)
+  const infos = [];
+  if (r.temps) infos.push(`⏱ ${r.temps}`);
+  if (r.difficulte) infos.push(`Difficulté : ${r.difficulte}`);
+  if (infos.length) page.append(el("p", "page-couv__infos", infos.join(" · ")));
   return page;
 }
 
