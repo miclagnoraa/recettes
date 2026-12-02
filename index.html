@@ -8,6 +8,22 @@
   <title>Le Carnet des Saveurs du Monde</title>
   <meta name="description" content="Une carte du monde interactive pour découvrir des recettes traditionnelles partagées par des étudiant·es Erasmus.">
 
+  <!-- ★ ÉTAPE 10 : icône de l'onglet, couleur du navigateur sur téléphone -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1F5F8B">
+  <!-- Prépare la connexion au site qui fournit D3 et la carte (plus rapide) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- Aperçu quand on partage le lien (WhatsApp, Instagram, Messenger…)
+       ✎ Après la mise en ligne : remplace TON-PSEUDO et TON-DEPOT -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le Carnet des Saveurs du Monde">
+  <meta property="og:description" content="Une carte du monde gourmande : des recettes traditionnelles partagées par des étudiant·es Erasmus.">
+  <meta property="og:url" content="https://TON-PSEUDO.github.io/TON-DEPOT/">
+  <meta property="og:image" content="https://TON-PSEUDO.github.io/TON-DEPOT/images/apercu.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- ===== Polices Google Fonts : nos trois « mains » + Lora pour les recettes ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +33,30 @@
   <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="mur.css">
       <link rel="stylesheet" href="valise-quiz.css">
+        <link rel="stylesheet" href="finitions.css">
 </head>
 <body>
+
+  <!-- ★ ÉTAPE 10 : écran de chargement (enlevé par finitions.js quand la carte est prête) -->
+  <div class="chargement" id="chargement" role="status" aria-live="polite">
+    <div class="chargement__contenu">
+      <svg class="chargement__boussole" viewBox="-60 -60 120 120" aria-hidden="true">
+        <circle r="52" fill="#F7F3EA" stroke="#4A3424" stroke-width="3"/>
+        <circle r="44" fill="none" stroke="#4A3424" stroke-width="3" stroke-dasharray="0.8 4.2"/>
+        <text y="-28" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="14" fill="#C8643B">N</text>
+        <g class="chargement__aiguille">
+          <polygon points="0,-38 6,0 -6,0" fill="#C8643B" stroke="#4A3424" stroke-width="0.8"/>
+          <polygon points="0,38 6,0 -6,0" fill="#1F5F8B" stroke="#4A3424" stroke-width="0.8"/>
+        </g>
+        <circle r="5" fill="#C9A45C" stroke="#4A3424"/>
+      </svg>
+      <svg class="chargement__trajet" viewBox="0 0 220 60" aria-hidden="true">
+        <path class="chargement__ligne" pathLength="1" d="M10 50 C 60 0, 150 0, 205 40"/>
+        <path class="chargement__pointilles" d="M10 50 C 60 0, 150 0, 205 40"/>
+      </svg>
+      <p class="chargement__texte">Je prépare la carte…</p>
+    </div>
+  </div>
 
   <!-- =========================================================
        FILTRES SVG INVISIBLES
@@ -96,7 +134,7 @@
       <svg class="soulignement" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="100" d="M5 13 C 50 6, 95 16, 150 10 S 245 5, 295 12" />
       </svg>
-      <p class="cartouche__sous-titre">Cartographie gourmande · Erasmus</p>
+      <p class="cartouche__sous-titre">Cartographie gourmande et jeux aux mille et une épices</p>
     </div>
     <p class="entete__phrase">Clique sur un pays… et goûte au voyage !</p>
         <!-- ★ ÉTAPE 3 : flèche dessinée vers la carte -->
@@ -688,7 +726,7 @@
     <!-- ✎ Mets vos noms à la place du texte entre crochets -->
     <p class="pied__credits">Un projet de <span class="pied__noms">Rinah, Selma, Youmna et Clara</span></p>
     <p class="pied__merci">Merci à tous les étudiant·es Erasmus et aux personnes aux origines du monde qui nous ont confié leurs recettes, leurs souvenirs et leurs bonnes adresses ✦</p>
-    <p class="pied__petit">Guide papier · Recettes Erasmus · 2026</p>
+    <p class="pied__petit">Le Carnet des Saveurs du Monde</p>
 
     <!-- Retour en haut en montgolfière (#top = tout en haut de la page) -->
     <a class="montgolfiere" href="#top">
@@ -766,5 +804,7 @@
         <script src="mur.js"></script>
           <script src="valise.js"></script>
   <script src="quiz.js"></script>
+    <script src="son.js"></script>
+  <script src="finitions.js"></script>
 </body>
 </html>

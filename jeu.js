@@ -1,6 +1,6 @@
 /* =========================================================
    jeu.js — « La course de l'explorateur »
-   Mini-jeu en pixel art (étape 4)
+   Mini-jeu en pixel art (étape 4, corrigé : obstacles plus lisibles)
 
    Tout le code est rangé dans une grande fonction (() => { … })();
    pour que ses noms ne se mélangent pas avec ceux de script.js.
@@ -46,6 +46,9 @@
   const CLE_RECORD = "carnet-saveurs-record-jeu";
   const CLE_TAMPONS = "carnet-saveurs-tampons-speciaux";
 
+  // ★ La brume posée sur le décor (0 = pas de brume, 1 = tout blanc)
+  const BRUME = 0.42;
+
 
   /* ---------- 3. LA PALETTE (une lettre = une couleur) ---------- */
 
@@ -63,7 +66,10 @@
     K: "#E8B28A",  // peau
     R: "#C2457A",  // bougainvillier
     W: "#FFFDF6",  // blanc
-    G: "#B8AE9C"   // gris pierre
+    G: "#B8AE9C",  // gris pierre
+    g: "#8F8574",  // ★ gris pierre foncé (colonnes)
+    V: "#3F8A2E",  // ★ vert cactus, foncé et vif
+    v: "#E8F2C8"   // ★ épines claires du cactus
   };
 
 
@@ -143,32 +149,34 @@
     "STTTTTTTTTTS",
     "SSSSSSSSSSSS"
   ];
+  // ★ Colonne en pierre grise (plus foncée que le ciel), avec contour sépia
   const COLONNE = [
     "SSSSSSSS",
-    "SPPPPPPS",
+    "SGGGGGGS",
     "SSSSSSSS",
-    ...Array(12).fill(".SCPCPS."),
+    ...Array(12).fill(".SgGgGS."),
     "SSSSSSSS",
-    "SPPPPPPS",
+    "SGGGGGGS",
     "SSSSSSSS"
   ];
+  // ★ Cactus vert vif, contour sépia d'1 pixel, épines claires, dans son pot
   const CACTUS = [
-    "....OO....",
-    "...OOOO...",
-    "...OoOO...",
-    ".O.OoOO...",
-    ".O.OOOO.O.",
-    ".OOOOOO.O.",
-    "...OOOOOO.",
-    "...OOOO...",
-    "...OoOO...",
-    "...OOOO...",
-    "...OOOO...",
-    "...OOOO...",
-    "..SSSSSS..",
-    "..STTTTS..",
-    "..STTTTS..",
-    "...SSSS..."
+    ".....SS.....",
+    "....SVVS....",
+    "....SvVS....",
+    ".SS.SVVS....",
+    "SVVSSVvS.SS.",
+    "SvVSSVVSSVVS",
+    "SVVVVVVSSVvS",
+    ".SSSSVVVVVVS",
+    "....SVvSSSS.",
+    "....SVVS....",
+    "....SVvS....",
+    "....SVVS....",
+    "...SSSSSS...",
+    "...STTTTS...",
+    "...STTTTS...",
+    "....SSSS...."
   ];
   const FLAQUE = [
     "...bbbbbbbbbb...",
@@ -177,17 +185,20 @@
   ];
 
   // --- Obstacles en hauteur (il faut se baisser) ---
+  // ★ Mouettes au corps gris et contour marqué : bien visibles sur le ciel
   const MOUETTE_1 = [
     "SS..........SS",
     "..SS......SS..",
-    "....SSWWSS....",
-    "......WWT....."
+    "....SSGGSS....",
+    ".....SGGTS....",
+    "......SS......"
   ];
   const MOUETTE_2 = [
     "..............",
-    "....SSWWSS....",
-    "..SS..WWT.SS..",
-    "SS..........SS"
+    "....SSGGSS....",
+    "..SS.SGGTS.S..",
+    "SS....SS....SS",
+    ".............."
   ];
   const CERF_VOLANT = [
     "....RR....",
@@ -478,7 +489,7 @@
   ];
 
 
-  /* ---------- 7. TAMPONS SPÉCIAUX (à relier au passeport à l'étape 5) ---------- */
+  /* ---------- 7. TAMPONS SPÉCIAUX (reliés au passeport) ---------- */
 
   // Lit la liste des tampons spéciaux déjà gagnés
   function lireTamponsSpeciaux() {
@@ -502,12 +513,12 @@
       // stockage impossible (navigation privée…) : tant pis, on continue
     }
 
-    // On prévient le reste du site (le passeport écoutera ce signal à l'étape 5)
+    // On prévient le reste du site (le passeport écoute ce signal)
     document.dispatchEvent(new CustomEvent("tampon-special-gagne", { detail: { id, nom } }));
     return true;
   }
 
-  // On rend ces fonctions accessibles aux autres fichiers (pour le passeport)
+  // On rend ces fonctions accessibles aux autres fichiers (passeport, quiz)
   window.TamponsSpeciaux = {
     gagner: gagnerTamponSpecial,
     liste: lireTamponsSpeciaux,
@@ -621,6 +632,7 @@
   }
 
   function finirPartie() {
+    if (window.Sons) window.Sons.jouer("fin"); // ★ son de fin de partie
     etat = "fin";
     dateFin = performance.now();
     baisserDemande = false;
@@ -683,7 +695,8 @@
       x: L + 4,
       l: sprite.width,
       h: sprite.height,
-      phase: Math.random() * 6
+      phase: Math.random() * 6,
+      enHauteur
     };
     // En hauteur : on peut passer dessous en se baissant. Au sol : il faut sauter.
     obstacle.y = enHauteur ? SOL - 8 - obstacle.h : SOL - obstacle.h;
@@ -714,6 +727,7 @@
 
   function sauter() {
     if (!joueur.auSol) return;
+    if (window.Sons) window.Sons.jouer("saut"); // ★ son du saut
     Object.assign(joueur, { baisse: false, l: 12, h: 14, y: SOL - 14, vy: -SAUT, auSol: false });
   }
 
@@ -790,6 +804,7 @@
     ingredients = ingredients.filter((ing) => {
       if (seTouchent(joueur, ing, 0)) {
         score += BONUS_INGREDIENT;
+        if (window.Sons) window.Sons.jouer("bling"); // ★ bling !
         particules.push({ x: ing.x, y: ing.y - 4, vie: 0.8 });
         return false;
       }
@@ -832,6 +847,8 @@
     calqueDefilant(calqueNuages, distance * 0.08);
     calqueDefilant(decor.loin, distance * 0.25);
     calqueDefilant(decor.proche, distance * 0.5);
+    // ★ La brume : le décor devient pâle et lointain, les obstacles ressortent
+    rect(ctx, `rgba(247, 243, 234, ${BRUME})`, 0, 0, L, SOL);
   }
 
   function dessiner() {
@@ -860,6 +877,13 @@
 
     // Les obstacles
     obstacles.forEach((o) => {
+      // ★ Une petite ombre au sol (plus légère sous les obstacles en hauteur)
+      if (o.enHauteur) {
+        rect(ctx, "rgba(74, 52, 36, 0.18)", o.x + o.l * 0.2, SOL + 1, o.l * 0.6, 2);
+      } else {
+        rect(ctx, "rgba(74, 52, 36, 0.32)", o.x - 1, SOL, o.l + 2, 2);
+      }
+
       const sprites = o.type.sprites;
       const image = sprites.length > 1
         ? sprites[Math.floor(tempsAnimation * 6 + o.phase) % sprites.length]
@@ -871,6 +895,11 @@
       }
       ctx.drawImage(image, Math.round(o.x), Math.round(o.y));
     });
+
+    // ★ L'ombre de l'explorateur (elle rétrécit quand il saute)
+    const hauteurSaut = SOL - (joueur.y + joueur.h);
+    const largeurOmbre = Math.max(4, joueur.l - hauteurSaut / 6);
+    rect(ctx, "rgba(74, 52, 36, 0.28)", joueur.x + (joueur.l - largeurOmbre) / 2, SOL, largeurOmbre, 2);
 
     // L'explorateur
     let image;
@@ -907,7 +936,7 @@
   // --- Clavier (ordinateur) ---
   window.addEventListener("keydown", (event) => {
     if (!jeuConcerne()) return;
-        // ★ ÉTAPE 5 : si on écrit dans un champ de texte, le jeu ne réagit pas au clavier
+    // Si on écrit dans un champ de texte, le jeu ne réagit pas au clavier
     if (event.target.closest && event.target.closest("input, textarea, select")) return;
     if (event.code === "Space" || event.key === "ArrowUp") {
       event.preventDefault(); // empêche la page de défiler

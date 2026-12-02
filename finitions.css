@@ -1,0 +1,430 @@
+/* =========================================================
+   finitions.css — Étape 10 : chargement, menu, son,
+   réglages pour téléphone, accessibilité et performance.
+   Chargé EN DERNIER : il peut corriger les fichiers d'avant.
+   ========================================================= */
+
+
+/* ---------- 1. L'écran de chargement ---------- */
+.chargement {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background-color: var(--parchemin);
+  background-image: var(--texture-grain), radial-gradient(ellipse at center, #F1E6C8, var(--parchemin) 70%);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  /* Sécurité : même si le JavaScript ne marche pas, l'écran disparaît au bout de 9 secondes */
+  animation: chargement-secours 0.6s ease 9s forwards;
+}
+.chargement.cache {
+  opacity: 0;
+  visibility: hidden;
+}
+@keyframes chargement-secours {
+  to { opacity: 0; visibility: hidden; }
+}
+.chargement__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+.chargement__boussole {
+  width: 120px;
+  filter: drop-shadow(0 6px 8px rgba(74, 52, 36, 0.3));
+}
+/* L'aiguille qui hésite, puis tourne */
+.chargement__aiguille {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: aiguille-cherche 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes aiguille-cherche {
+  0%   { transform: rotate(0deg); }
+  30%  { transform: rotate(-40deg); }
+  60%  { transform: rotate(200deg); }
+  100% { transform: rotate(360deg); }
+}
+/* Le trajet en pointillés qui se dessine */
+.chargement__trajet {
+  width: 220px;
+  height: 60px;
+  overflow: visible;
+}
+.chargement__ligne {
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trajet-dessine 2.4s ease-in-out infinite;
+}
+/* Astuce : une 2e ligne couleur papier "découpe" la 1re en pointillés */
+.chargement__pointilles {
+  fill: none;
+  stroke: var(--parchemin);
+  stroke-width: 4;
+  stroke-dasharray: 4 6;
+}
+@keyframes trajet-dessine {
+  0%   { stroke-dashoffset: 1; }
+  70%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; }
+}
+.chargement__texte {
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-size: 1.2rem;
+  color: var(--encre-sepia);
+}
+
+
+/* ---------- 2. Le lien "aller directement à la carte" (clavier) ---------- */
+.lien-evitement {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 90;
+  padding: 0.6rem 1rem;
+  background: var(--encre-nuit);
+  color: var(--blanc-chaux);
+  font-family: "Special Elite", monospace;
+  font-size: 0.9rem;
+  translate: 0 -200%;
+  transition: translate 0.2s ease;
+}
+.lien-evitement:focus {
+  translate: 0 0;
+  outline: 2px dashed var(--jaune-soleil);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 3. Le menu (onglets de carnet / bouton boussole) ---------- */
+.navigation {
+  position: fixed;
+  z-index: 57;
+}
+.navigation__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.navigation__lien {
+  text-decoration: none;
+}
+
+/* Ordinateur : des onglets de couleur sur le bord droit */
+@media (min-width: 1000px) {
+  .navigation {
+    top: 50%;
+    right: 0;
+    translate: 0 -50%;
+  }
+  .navigation__bouton {
+    display: none;
+  }
+  .navigation__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .navigation__lien {
+    display: block;
+    padding: 0.55rem 0.35rem 0.55rem 0.45rem;
+    border-radius: 8px 0 0 8px;
+    background: var(--couleur);
+    box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.2);
+    color: #FFFDF6;
+    font-family: "Special Elite", monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    opacity: 0.8;
+    translate: 8px 0;
+    transition: translate 0.25s ease, opacity 0.25s ease;
+  }
+  .navigation__lien:hover,
+  .navigation__lien:focus-visible,
+  .navigation__lien.actif {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .navigation__lien:focus-visible {
+    outline: 2px dashed var(--encre-nuit);
+    outline-offset: 2px;
+  }
+  .navigation__long {
+    display: none;
+  }
+}
+
+/* Téléphone et tablette : un bouton boussole qui ouvre le sommaire */
+@media (max-width: 999px) {
+  .navigation {
+    top: 12px;
+    right: 12px;
+  }
+  .navigation__bouton {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var(--encre-sepia);
+    border-radius: 50%;
+    background: var(--blanc-chaux);
+    box-shadow: 0 3px 8px rgba(30, 42, 58, 0.25);
+    cursor: pointer;
+  }
+  .navigation__bouton svg {
+    width: 30px;
+    height: 30px;
+  }
+  .navigation__bouton:focus-visible {
+    outline: 2px dashed var(--encre-nuit);
+    outline-offset: 3px;
+  }
+  .navigation__liste {
+    position: absolute;
+    top: 58px;
+    right: 0;
+    display: none;
+    width: min(250px, calc(100vw - 24px));
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    background-color: #FBF6EA;
+    background-image: var(--texture-grain);
+    box-shadow: var(--ombre-objet), 0 12px 24px rgba(30, 42, 58, 0.2);
+    rotate: 1deg;
+  }
+  .navigation.est-ouverte .navigation__liste {
+    display: block;
+    animation: menu-deplie 0.25s ease;
+  }
+  .navigation__lien {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    font-family: "Kalam", cursive;
+    font-size: 1.1rem;
+    color: var(--encre-nuit);
+  }
+  .navigation__lien::before {
+    content: "";
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--couleur);
+  }
+  .navigation__lien.actif {
+    color: var(--terracotta);
+    font-weight: 700;
+  }
+  .navigation__lien:focus-visible {
+    outline: 2px dashed var(--encre-nuit);
+  }
+  .navigation__court {
+    display: none;
+  }
+}
+@keyframes menu-deplie {
+  from { opacity: 0; translate: 0 -8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+
+/* ---------- 4. Le bouton son (coquillage) ---------- */
+.bouton-son {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 57;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 2px solid var(--encre-sepia);
+  border-radius: 50%;
+  background: var(--blanc-chaux);
+  box-shadow: 0 3px 8px rgba(30, 42, 58, 0.25);
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.bouton-son:hover {
+  transform: scale(1.06);
+}
+.bouton-son:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 3px;
+}
+.bouton-son svg {
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+}
+.bouton-son__coquille {
+  fill: #F1C7A0;
+  stroke: var(--encre-sepia);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.bouton-son__stries,
+.bouton-son__onde,
+.bouton-son__muet {
+  fill: none;
+  stroke-linecap: round;
+}
+.bouton-son__stries {
+  stroke: var(--encre-sepia);
+  stroke-width: 1;
+}
+.bouton-son__base {
+  fill: var(--terracotta);
+  stroke: var(--encre-sepia);
+  stroke-width: 1;
+}
+.bouton-son__onde {
+  stroke: var(--bleu-egeen);
+  stroke-width: 2;
+  opacity: 0;
+}
+.bouton-son__muet {
+  stroke: #B3262E;
+  stroke-width: 2.5;
+}
+/* Son activé : les petites ondes apparaissent, la barre rouge disparaît */
+.bouton-son.est-actif {
+  background: var(--bleu-clair);
+}
+.bouton-son.est-actif .bouton-son__onde {
+  animation: ondes-son 1.6s ease-in-out infinite;
+}
+.bouton-son.est-actif .bouton-son__muet {
+  display: none;
+}
+@keyframes ondes-son {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 1; }
+}
+
+/* Quand le carnet est ouvert, on cache le menu et le bouton son
+   (ils gêneraient le bouton fermer et les flèches du carnet) */
+body:has(.carnet-scene:not([hidden])) .navigation,
+body:has(.carnet-scene:not([hidden])) .bouton-son {
+  display: none;
+}
+
+
+/* ---------- 5. Accessibilité ---------- */
+/* Un contour visible pour tout ce qui se manipule au clavier
+   (:where = ne remplace pas les contours déjà prévus ailleurs) */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 3px;
+}
+/* Les pays avec recette, quand on les atteint au clavier */
+.pays--recette:focus {
+  outline: none;
+}
+.pays--recette:focus-visible {
+  stroke: var(--encre-nuit);
+  stroke-width: calc(2.5px / var(--k, 1));
+  fill-opacity: 1;
+}
+/* Quand on saute à une section avec le menu, elle ne colle pas au bord */
+[id] {
+  scroll-margin-top: 1.2rem;
+}
+/* Textes discrets un peu plus lisibles */
+.lien-discret {
+  opacity: 0.8;
+}
+
+
+/* ---------- 6. Réglages pour téléphone ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+h1, h2, h3, p {
+  overflow-wrap: break-word;
+}
+
+/* Des zones de toucher d'au moins 44 px, même pour les petits points */
+.passeport__point,
+.onglet {
+  position: relative;
+}
+.passeport__point::after,
+.onglet::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+.lien-discret,
+.cpm__retourner,
+.lien-manuscrit,
+.fenetre__fermer {
+  min-height: 44px;
+}
+
+@media (max-width: 699px) {
+  /* Le grain de papier coûte moins cher à afficher sans mélange de couleurs */
+  .grain {
+    mix-blend-mode: normal;
+    opacity: 0.2;
+  }
+  /* Taches d'aquarelle un peu moins floues : plus léger à dessiner */
+  .tache {
+    filter: blur(12px);
+  }
+  /* L'en-tête laisse de la place au bouton menu en haut à droite */
+  .entete {
+    padding-top: 3.6rem;
+  }
+  .jeu__tableau {
+    font-size: 0.75rem;
+  }
+  .jeu__tableau strong {
+    font-size: 0.85rem;
+  }
+  .ticket-jeu {
+    padding-left: 1.3rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .cartouche {
+    padding-left: 1.4rem;
+    padding-right: 1.4rem;
+  }
+  .valise__face--dedans {
+    font-size: 0.85rem;
+  }
+}
+
+
+/* ---------- 7. Animations réduites ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .chargement__aiguille,
+  .chargement__ligne {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
