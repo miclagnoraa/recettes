@@ -1182,7 +1182,7 @@ ajouterBaleine(-140, 5, "baleine--2");    // Pacifique
 // dans aucune des 3 langues, ne touche un pays (à revérifier si on change un nom !)
 // rotation = inclinaison en degrés ; courbe = creux de l'arc (comme sur les vieilles cartes)
 // taille = taille de l'écriture (la Méditerranée est petite : on écrit plus petit)
-// deuxLignes = true : toujours sur deux lignes ; false : toujours sur une ligne ;
+// deuxLignes = true : toujours sur deux lignes (utile pour une mer étroite) ; false : toujours sur une ligne ;
 //              (rien : une ligne sur ordinateur, deux sur téléphone)
 // telephone = réglages pour la carte du téléphone (plus haute, écriture plus grosse) :
 //             position et taille choisies pour qu'aucun nom ne touche un pays
@@ -1193,9 +1193,6 @@ const OCEANS = [
     telephone: { position: [-19, -36], taille: 19 } },
   { cle: "ocean.indien",       position: [82, -22],   rotation: -4, courbe: 8,  taille: 14, encre: "sepia",
     telephone: { position: [81, -22], taille: 19 } },
-  // L'Arctique est une bande de mer étroite en haut de la carte : petit, sur deux lignes (mer du Groenland)
-  { cle: "ocean.arctique",     position: [-4, 74],    rotation: 0,  courbe: 2,  taille: 9,  encre: "sepia", deuxLignes: true,
-    telephone: { taille: 8 } },
   { cle: "ocean.austral",      position: [60, -58],   rotation: 2,  courbe: 10, taille: 15, encre: "sepia",
     telephone: { position: [60, -58], taille: 19 } },
   // La Méditerranée est minuscule à l'échelle du monde : son nom (sur une ligne) se lit en zoomant

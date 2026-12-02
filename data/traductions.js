@@ -67,10 +67,9 @@ const TRADUCTIONS = {
   "carte.terreInconnue": { fr: "Terre inconnue", en: "Unknown land", es: "Tierra desconocida" },
   "carte.paysAria": { fr: "{pays} : {plat}. Ouvrir le carnet", en: "{pays}: {plat}. Open the notebook", es: "{pays}: {plat}. Abrir el cuaderno" },
   // Les noms des océans sur la carte : des jeux de mots gourmands (pas des traductions mot à mot)
-  "ocean.pacifique": { fr: "Océan Pacifiquement Gourmand", en: "Pacifically Peckish Ocean", es: "Océano Pacíficamente Glotón" },
+  "ocean.pacifique": { fr: "Océan Gourmand", en: "Foodie Ocean", es: "Océano Goloso" },
   "ocean.atlantique": { fr: "Océan des Saveurs", en: "Saltlantic Ocean", es: "Océano Atlantapas" },
   "ocean.indien": { fr: "Océan des Épices", en: "Curry-ous Ocean", es: "Océano Índicurry" },
-  "ocean.arctique": { fr: "Océan Glacé à la Vanille", en: "Arctic Roll Ocean", es: "Océano Polo de Vainilla" },
   "ocean.austral": { fr: "Océan des Sorbets", en: "Southern Slush Ocean", es: "Océano Granizado Austral" },
   "ocean.mediterranee": { fr: "Mer de l'Huile d'Olive", en: "Olive-terranean Sea", es: "Mar Aceiterráneo" },
   // Les trois pays de la carte qui n'ont pas de code officiel
