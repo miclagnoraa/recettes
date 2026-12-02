@@ -76,7 +76,12 @@
 
   /* ---------- 3. CRÉER UN POLAROID ---------- */
 
-  function creerPolaroid(recette, i) {
+  // ★ etudiant = un·e étudiant·e et TOUTES ses recettes d'un même pays
+  //   { etudiant: "Sümeyye", recettes: [ … ] } → un seul polaroid
+  function creerPolaroid(etudiant, i) {
+    const recette = etudiant.recettes[0];
+    // La photo : la première renseignée parmi ses recettes
+    const photoEtudiant = (etudiant.recettes.find((r) => r.photoEtudiant) || {}).photoEtudiant;
     const polaroid = el("article", reduit ? "polaroid posee" : "polaroid a-poser-mur");
 
     // Chaque polaroid a sa propre inclinaison (jamais parfaitement droit)
@@ -90,9 +95,9 @@
     // --- Recto : photo (ou avatar) + prénom ---
     const recto = el("span", "polaroid__face polaroid__face--recto");
     const photo = el("span", "polaroid__photo");
-    if (recette.photoEtudiant) {
+    if (photoEtudiant) {
       const image = el("img");
-      image.src = recette.photoEtudiant;
+      image.src = photoEtudiant;
       image.alt = "";
       image.loading = "lazy";
       // Si la photo est introuvable, on met l'avatar à la place
@@ -103,9 +108,9 @@
     }
     recto.append(photo, el("span", "polaroid__prenom", recette.etudiant));
 
-    // --- Verso : pays, ville, plat, phrase (écrits dans la langue choisie) ---
+    // --- Verso : pays, ville, plat(s), phrase (écrits dans la langue choisie) ---
     const verso = el("span", "polaroid__face polaroid__face--verso");
-    ecrireVerso(carte, verso, recette);
+    ecrireVerso(carte, verso, etudiant);
 
     carte.append(recto, verso);
     polaroid.append(carte);
@@ -127,34 +132,58 @@
       }
 
       carte.classList.remove("est-retourne");
-      if (typeof ouvrirCarnet === "function") ouvrirCarnet(recette);
+      if (typeof ouvrirCarnet !== "function") return;
+      // Une seule recette : le carnet s'ouvre sur elle ; plusieurs : sur le menu du pays
+      if (etudiant.recettes.length === 1) ouvrirCarnet(recette);
+      else ouvrirCarnet(recette.paysDonnees, { surSommaire: true });
     });
 
     return polaroid;
   }
 
   // ★ LANGUES : écrit (ou réécrit) le dos du polaroid et son nom pour les lecteurs d'écran
-  function ecrireVerso(carte, verso, recette) {
+  // Le dos affiche TOUS les plats de l'étudiant·e
+  function ecrireVerso(carte, verso, etudiant) {
+    const recette = etudiant.recettes[0];
     const pays = enLangue(recette.pays);
-    const plat = enLangue(recette.plat);
-    carte.setAttribute("aria-label", t("mur.aria", { etudiant: recette.etudiant, pays, plat }));
+    const plats = etudiant.recettes.map((r) => enLangue(r.plat));
+    carte.setAttribute("aria-label", t("mur.aria", { etudiant: etudiant.etudiant, pays, plat: plats.join(", ") }));
     verso.replaceChildren(el("span", "polaroid__pays", pays));
-    if (recette.ville) verso.append(el("span", "polaroid__ville", enLangue(recette.ville)));
-    verso.append(el("span", "polaroid__plat", plat));
-    const phrase = enLangue(recette.phrasePerso);
-    if (phrase) verso.append(el("span", "polaroid__phrase", `« ${phrase} »`));
+    const avecVille = etudiant.recettes.find((r) => enLangue(r.ville));
+    if (avecVille) verso.append(el("span", "polaroid__ville", enLangue(avecVille.ville)));
+    if (plats.length === 1) {
+      verso.append(el("span", "polaroid__plat", plats[0]));
+    } else {
+      // Plusieurs plats : une petite liste, un plat par ligne
+      const liste = el("span", "polaroid__plats");
+      plats.forEach((plat) => liste.append(el("span", "polaroid__plat polaroid__plat--petit", plat)));
+      verso.append(liste);
+    }
+    const avecPhrase = etudiant.recettes.find((r) => enLangue(r.phrasePerso));
+    if (avecPhrase) verso.append(el("span", "polaroid__phrase", `« ${enLangue(avecPhrase.phrasePerso)} »`));
     verso.append(el("span", "polaroid__ouvrir", t("mur.ouvrir")));
   }
 
-  // Une recette = un polaroid
-  const polaroids = RECETTES.map(creerPolaroid);
+  // ★ Un·e étudiant·e = UN polaroid : on regroupe ses recettes (même prénom, même pays)
+  const ETUDIANTS = [];
+  RECETTES.forEach((recette) => {
+    const cle = `${recette.code}|${recette.etudiant}`;
+    let etudiant = ETUDIANTS.find((e) => e.cle === cle);
+    if (!etudiant) {
+      etudiant = { cle, etudiant: recette.etudiant, recettes: [] };
+      ETUDIANTS.push(etudiant);
+    }
+    etudiant.recettes.push(recette);
+  });
+
+  const polaroids = ETUDIANTS.map(creerPolaroid);
   liste.append(...polaroids);
 
   // ★ LANGUES : quand la langue change, on réécrit le dos de chaque polaroid
   document.addEventListener("langue-changee", () => {
     polaroids.forEach((polaroid, i) => {
       const carte = polaroid.querySelector(".polaroid__carte");
-      ecrireVerso(carte, carte.querySelector(".polaroid__face--verso"), RECETTES[i]);
+      ecrireVerso(carte, carte.querySelector(".polaroid__face--verso"), ETUDIANTS[i]);
     });
   });
 

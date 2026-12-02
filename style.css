@@ -28,7 +28,8 @@
   /* ★ L'écriture de la phrase d'accroche « Clique sur un pays… » : on la réutilise
      pour les titres des pages du carnet et les noms des océans sur la carte
      (une seule variable : ils restent toujours identiques) */
-  --police-accroche: "Homemade Apple", cursive;
+  /* (Homemade Apple n'a pas les lettres turques Ğ, İ, Ş : Kalam les écrit à sa place) */
+  --police-accroche: "Homemade Apple", "Kalam", cursive;
   /* Les grands titres "gravés" (nom du plat, nom du pays), en italique */
   --police-gravee: "IM Fell English", "IM Fell English SC", Georgia, serif;
   /* Les textes longs à suivre pendant qu'on cuisine (ingrédients, étapes) */

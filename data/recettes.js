@@ -1,39 +1,73 @@
 /* =========================================================
    data/recettes.js — LES DONNÉES DU SITE
-   Ici, aucune "programmation" : juste une liste de recettes.
-   Chaque recette est un bloc entre accolades { ... }.
-   Les blocs sont séparés par une VIRGULE.
+   Ici, aucune "programmation" : juste une liste de PAYS.
+   Chaque pays est un bloc entre accolades { ... }, avec :
+   - ses informations communes : code, pays, couleur, bonjour, conseils
+   - une LISTE de recettes : recettes: [ { …recette 1… }, { …recette 2… } ]
+   Les blocs (pays ou recettes) sont séparés par une VIRGULE.
+
+   ✎ AJOUTER UNE RECETTE À UN PAYS QUI EXISTE DÉJÀ
+     1. Trouve le pays (ex : « TURQUIE ») et sa liste « recettes: [ … ] ».
+     2. Copie une recette entière, de son « { » à son « } ».
+     3. Colle-la juste après la dernière recette du pays, en ajoutant une
+        VIRGULE entre les deux « } , { ».
+     4. Change les textes (dans les 3 langues). C'est tout : le carnet du pays
+        affichera tout seul le sommaire et les marque-pages.
+
+   ✎ AJOUTER UN NOUVEAU PAYS
+     1. Copie un bloc pays entier (de la ligne de titre « --- NOM --- » jusqu'à
+        son « } » final), et colle-le à la fin de la liste, après une VIRGULE.
+     2. Change le code ISO numérique (3 chiffres, entre guillemets), le nom
+        dans les 3 langues, la couleur, le « bonjour » et les 3 conseils.
+     3. Garde une ou plusieurs recettes dans sa liste « recettes ».
 
    ★ LE SITE EST EN 3 LANGUES (français, anglais, espagnol)
-   Chaque texte de recette s'écrit dans les trois langues :
+   Chaque texte s'écrit dans les trois langues :
        pays: { fr: "Grèce", en: "Greece", es: "Grecia" },
    Pour les listes (étapes, fun facts, conseils), une liste par langue :
        etapes: { fr: [ "…", "…" ], en: [ "…", "…" ], es: [ "…", "…" ] },
    Si une langue manque, le site affiche le texte en français.
    Un texte vide "" veut dire « rien à afficher dans cette langue ».
 
-   Ce qui NE se traduit PAS :
-   - plat           : le nom ORIGINAL du plat, dans sa langue
+   AU NIVEAU DU PAYS :
+   - code           : code ISO numérique du pays (ex : "300" pour la Grèce)
+   - pays           : le nom du pays (3 langues)
+   - couleur        : terracotta, olive, jaune-soleil, bleu-egeen ou bougainvillier
+   - bonjour        : le « bonjour » dans la langue du pays (ne se traduit pas)
+   - bonjourPrononciation : comment le prononcer ("" si inutile)
+   - conseils       : les 3 conseils de voyage (3 langues) : UNE page à la fin du carnet
+
+   DANS CHAQUE RECETTE :
+   - plat           : le nom ORIGINAL du plat, dans sa langue (ne se traduit pas)
                       (+ platTraduction : la petite traduction écrite dessous)
-   - bonjour        : le « bonjour » dans la langue du pays
-   - etudiant       : le prénom
-   (ville peut rester un simple texte, ou s'écrire dans les 3 langues
-    quand son nom change : { fr: "Thessalonique", en: "Thessaloniki", es: "Tesalónica" })
+   - etudiant       : le prénom ; ville : la ville ("" si pas précisée)
+     (ville peut s'écrire dans les 3 langues quand son nom change :
+      { fr: "Thessalonique", en: "Thessaloniki", es: "Tesalónica" })
+   - categorie      : entrée, plat ou dessert
+   - gout           : sucré ou salé ; vegetarien : true (oui) ou false (non)
+   - difficulte     : facile, moyen, intermédiaire ou difficile
+                      (affichée avec 1, 2 ou 3 cuillères en bois)
+   - personnes      : pour combien de personnes est prévue la recette
+   - ingredients, etapes, occasions, funFacts (3 langues)
    - categorie, gout, difficulte, unite, motsCles : des "codes" en français
      (le site affiche leur traduction tout seul, grâce à data/traductions.js)
 
    Champs facultatifs (on peut les laisser vides "" ou les enlever) :
    - photo          : photo DU PLAT dans le carnet (ex : "images/grece.jpg")
    - photoEtudiant  : photo DE L'ÉTUDIANT·E sur le mur (ex : "images/etudiants/eleni.jpg")
+   - phrasePerso    : petite phrase de l'étudiant·e (au dos de son polaroid)
    - phrase         : petite phrase au dos de la carte postale du mois
    - platTraduction : traduction du nom du plat, écrite en petit sous le nom original
-   - temps          : temps de préparation (ex : "30 minutes")
-   - difficulte     : facile, moyen, intermédiaire ou difficile
+   - temps          : temps de préparation (3 langues)
    - personnesAuDepart : nombre affiché à l'ouverture du carnet
                       (sinon c'est "personnes" ; les quantités s'ajustent toutes seules)
 
-   unite (pour les ingrédients) : g, ml, cl, c. à s., c. à c., pincée
+   INGRÉDIENTS : { quantite: 500, unite: "g", nom: { fr: …, en: …, es: … } }
+   unite : g, ml, cl, l, c. à s., c. à c., pincée
    ou "" (rien) pour les choses qu'on compte (3 aubergines).
+   quantite: null quand il n'y a pas de quantité (« sel et poivre »).
+   Pour un petit titre dans la liste (« Pour la farce : »), on écrit :
+       { titre: { fr: "Pour la farce", en: "For the filling", es: "Para el relleno" } }
 
    motsCles (pour « Prépare ta valise ») : des ingrédients simples,
    écrits EXACTEMENT comme sur l'étagère (en français). Liste possible :
@@ -42,94 +76,15 @@
    chocolat, aubergine, pomme de terre, oignon, miel, lait, basilic
    ========================================================= */
 
-const RECETTES = [
+const PAYS = [
 
   /* ---------------------- GRÈCE ---------------------- */
   {
     code: "300",                  // code ISO numérique du pays (3 chiffres, entre guillemets)
     pays: { fr: "Grèce", en: "Greece", es: "Grecia" },
-    couleur: "terracotta",        // terracotta, olive, jaune-soleil ou bleu-egeen
-    plat: "Moussaka",             // le nom original du plat (il ne change pas)
-    categorie: "plat",            // entrée, plat ou dessert
-    gout: "salé",                 // sucré ou salé
-    vegetarien: false,            // true = oui, false = non
-
-    // L'étudiant·e (pour le carnet et le mur des étudiants)
-    etudiant: "Eleni",
-    ville: { fr: "Thessalonique", en: "Thessaloniki", es: "Tesalónica" },
-    phrasePerso: {
-      fr: "Le plat qui me rappelle les dimanches chez ma grand-mère.",
-      en: "The dish that reminds me of Sundays at my grandmother's.",
-      es: "El plato que me recuerda a los domingos en casa de mi abuela."
-    },
-    photoEtudiant: "",            // ex : "images/etudiants/eleni.jpg" (vide = petit avatar dessiné)
-
-    // Pour « Prépare ta valise »
-    motsCles: ["aubergine", "viande", "tomate", "oignon", "fromage", "lait", "œuf", "farine"],
-
+    couleur: "terracotta",        // terracotta, olive, jaune-soleil, bleu-egeen ou bougainvillier
     bonjour: "Γειά σου !",
     bonjourPrononciation: "Yiá sou",
-    personnes: 6,                 // la recette est prévue pour combien de personnes
-    ingredients: [
-      { quantite: 3,    unite: "",        nom: { fr: "aubergines", en: "aubergines", es: "berenjenas" } },
-      { quantite: 500,  unite: "g",       nom: { fr: "viande hachée (agneau ou bœuf)", en: "minced meat (lamb or beef)", es: "carne picada (de cordero o de ternera)" } },
-      { quantite: 1,    unite: "",        nom: { fr: "oignon", en: "onion", es: "cebolla" } },
-      { quantite: 2,    unite: "",        nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
-      { quantite: 400,  unite: "g",       nom: { fr: "tomates concassées", en: "chopped tomatoes", es: "tomate triturado" } },
-      { quantite: 1,    unite: "c. à c.", nom: { fr: "cannelle", en: "cinnamon", es: "canela" } },
-      { quantite: 4,    unite: "c. à s.", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
-      { quantite: 60,   unite: "g",       nom: { fr: "beurre", en: "butter", es: "mantequilla" } },
-      { quantite: 60,   unite: "g",       nom: { fr: "farine", en: "flour", es: "harina" } },
-      { quantite: 600,  unite: "ml",      nom: { fr: "lait", en: "milk", es: "leche" } },
-      { quantite: 1,    unite: "",        nom: { fr: "œuf", en: "egg", es: "huevo" } },
-      { quantite: 50,   unite: "g",       nom: { fr: "fromage râpé (kefalotyri ou parmesan)", en: "grated cheese (kefalotyri or Parmesan)", es: "queso rallado (kefalotyri o parmesano)" } },
-      { quantite: null, unite: "",        nom: { fr: "sel, poivre et muscade", en: "salt, pepper and nutmeg", es: "sal, pimienta y nuez moscada" } }
-    ],
-    etapes: {
-      fr: [
-        "Coupe les aubergines en tranches d'1 cm, sale-les et laisse-les dégorger 30 minutes, puis essuie-les.",
-        "Badigeonne-les d'huile d'olive et fais-les dorer au four (200 °C, 20 minutes).",
-        "Fais revenir l'oignon et l'ail, ajoute la viande, puis les tomates et la cannelle. Laisse mijoter 20 minutes.",
-        "Béchamel : fais fondre le beurre, ajoute la farine, puis le lait petit à petit en remuant. Hors du feu, ajoute l'œuf battu, la muscade et la moitié du fromage.",
-        "Dans un plat : une couche d'aubergines, la viande, encore des aubergines, puis la béchamel. Parsème du reste de fromage.",
-        "Enfourne 45 minutes à 180 °C et laisse reposer 15 minutes avant de couper."
-      ],
-      en: [
-        "Cut the aubergines into 1 cm slices, salt them and leave them to drain for 30 minutes, then pat them dry.",
-        "Brush them with olive oil and roast them until golden (200 °C, 20 minutes).",
-        "Fry the onion and garlic, add the meat, then the tomatoes and cinnamon. Leave to simmer for 20 minutes.",
-        "Béchamel: melt the butter, add the flour, then the milk little by little, stirring all the time. Off the heat, add the beaten egg, the nutmeg and half the cheese.",
-        "In a baking dish: a layer of aubergines, the meat, more aubergines, then the béchamel. Sprinkle with the rest of the cheese.",
-        "Bake for 45 minutes at 180 °C and leave to rest for 15 minutes before cutting."
-      ],
-      es: [
-        "Corta las berenjenas en rodajas de 1 cm, sálalas y déjalas reposar 30 minutos para que suelten el agua; luego sécalas.",
-        "Úntalas con aceite de oliva y dóralas en el horno (200 °C, 20 minutos).",
-        "Sofríe la cebolla y el ajo, añade la carne y después el tomate y la canela. Deja cocer a fuego lento 20 minutos.",
-        "Bechamel: derrite la mantequilla, añade la harina y luego la leche poco a poco sin dejar de remover. Fuera del fuego, añade el huevo batido, la nuez moscada y la mitad del queso.",
-        "En una fuente: una capa de berenjenas, la carne, otra capa de berenjenas y la bechamel. Espolvorea el resto del queso.",
-        "Hornea 45 minutos a 180 °C y deja reposar 15 minutos antes de cortar."
-      ]
-    },
-    occasions: {
-      fr: "Le repas du dimanche en famille, les fêtes et les grandes tablées : c'est un plat qu'on prépare en grande quantité pour le partager.",
-      en: "Sunday family lunch, celebrations and big gatherings around the table: it's a dish you make in large quantities to share.",
-      es: "La comida del domingo en familia, las fiestas y las grandes reuniones alrededor de la mesa: es un plato que se prepara en cantidad para compartir."
-    },
-    funFacts: {
-      fr: [
-        "La moussaka « moderne », avec sa couche de béchamel, a été popularisée dans les années 1920 par le chef grec Nikólaos Tselementés, inspiré par la cuisine française.",
-        "En Grèce, on célèbre souvent plus sa fête (le jour du saint dont on porte le prénom) que son anniversaire !"
-      ],
-      en: [
-        "The “modern” moussaka, with its layer of béchamel, was made popular in the 1920s by the Greek chef Nikólaos Tselementés, who was inspired by French cooking.",
-        "In Greece, people often celebrate their name day (the feast of the saint they're named after) more than their birthday!"
-      ],
-      es: [
-        "La musaka «moderna», con su capa de bechamel, la popularizó en los años 20 el chef griego Nikólaos Tselementés, inspirado por la cocina francesa.",
-        "En Grecia, a menudo se celebra más el santo (el día del santo cuyo nombre llevas) que el cumpleaños."
-      ]
-    },
     conseils: {
       fr: [
         "Pars en mai, juin ou septembre : il fait beau, la mer est bonne et il y a moins de monde qu'en août.",
@@ -146,7 +101,89 @@ const RECETTES = [
         "En verano, reserva los ferris con antelación, sobre todo para las islas más conocidas.",
         "En muchos sitios, el papel higiénico va a la papelera y no al váter: las tuberías son estrechas."
       ]
-    }
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+      {
+        plat: "Moussaka",             // le nom original du plat (il ne change pas)
+        categorie: "plat",            // entrée, plat ou dessert
+        gout: "salé",                 // sucré ou salé
+        vegetarien: false,            // true = oui, false = non
+        // L'étudiant·e (pour le carnet et le mur des étudiants)
+        etudiant: "Eleni",
+        ville: { fr: "Thessalonique", en: "Thessaloniki", es: "Tesalónica" },
+        phrasePerso: {
+          fr: "Le plat qui me rappelle les dimanches chez ma grand-mère.",
+          en: "The dish that reminds me of Sundays at my grandmother's.",
+          es: "El plato que me recuerda a los domingos en casa de mi abuela."
+        },
+        photoEtudiant: "",            // ex : "images/etudiants/eleni.jpg" (vide = petit avatar dessiné)
+        // Pour « Prépare ta valise »
+        motsCles: ["aubergine", "viande", "tomate", "oignon", "fromage", "lait", "œuf", "farine"],
+        personnes: 6,                 // la recette est prévue pour combien de personnes
+        ingredients: [
+          { quantite: 3,    unite: "",        nom: { fr: "aubergines", en: "aubergines", es: "berenjenas" } },
+          { quantite: 500,  unite: "g",       nom: { fr: "viande hachée (agneau ou bœuf)", en: "minced meat (lamb or beef)", es: "carne picada (de cordero o de ternera)" } },
+          { quantite: 1,    unite: "",        nom: { fr: "oignon", en: "onion", es: "cebolla" } },
+          { quantite: 2,    unite: "",        nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 400,  unite: "g",       nom: { fr: "tomates concassées", en: "chopped tomatoes", es: "tomate triturado" } },
+          { quantite: 1,    unite: "c. à c.", nom: { fr: "cannelle", en: "cinnamon", es: "canela" } },
+          { quantite: 4,    unite: "c. à s.", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
+          { quantite: 60,   unite: "g",       nom: { fr: "beurre", en: "butter", es: "mantequilla" } },
+          { quantite: 60,   unite: "g",       nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 600,  unite: "ml",      nom: { fr: "lait", en: "milk", es: "leche" } },
+          { quantite: 1,    unite: "",        nom: { fr: "œuf", en: "egg", es: "huevo" } },
+          { quantite: 50,   unite: "g",       nom: { fr: "fromage râpé (kefalotyri ou parmesan)", en: "grated cheese (kefalotyri or Parmesan)", es: "queso rallado (kefalotyri o parmesano)" } },
+          { quantite: null, unite: "",        nom: { fr: "sel, poivre et muscade", en: "salt, pepper and nutmeg", es: "sal, pimienta y nuez moscada" } }
+        ],
+        etapes: {
+          fr: [
+            "Coupe les aubergines en tranches d'1 cm, sale-les et laisse-les dégorger 30 minutes, puis essuie-les.",
+            "Badigeonne-les d'huile d'olive et fais-les dorer au four (200 °C, 20 minutes).",
+            "Fais revenir l'oignon et l'ail, ajoute la viande, puis les tomates et la cannelle. Laisse mijoter 20 minutes.",
+            "Béchamel : fais fondre le beurre, ajoute la farine, puis le lait petit à petit en remuant. Hors du feu, ajoute l'œuf battu, la muscade et la moitié du fromage.",
+            "Dans un plat : une couche d'aubergines, la viande, encore des aubergines, puis la béchamel. Parsème du reste de fromage.",
+            "Enfourne 45 minutes à 180 °C et laisse reposer 15 minutes avant de couper."
+          ],
+          en: [
+            "Cut the aubergines into 1 cm slices, salt them and leave them to drain for 30 minutes, then pat them dry.",
+            "Brush them with olive oil and roast them until golden (200 °C, 20 minutes).",
+            "Fry the onion and garlic, add the meat, then the tomatoes and cinnamon. Leave to simmer for 20 minutes.",
+            "Béchamel: melt the butter, add the flour, then the milk little by little, stirring all the time. Off the heat, add the beaten egg, the nutmeg and half the cheese.",
+            "In a baking dish: a layer of aubergines, the meat, more aubergines, then the béchamel. Sprinkle with the rest of the cheese.",
+            "Bake for 45 minutes at 180 °C and leave to rest for 15 minutes before cutting."
+          ],
+          es: [
+            "Corta las berenjenas en rodajas de 1 cm, sálalas y déjalas reposar 30 minutos para que suelten el agua; luego sécalas.",
+            "Úntalas con aceite de oliva y dóralas en el horno (200 °C, 20 minutos).",
+            "Sofríe la cebolla y el ajo, añade la carne y después el tomate y la canela. Deja cocer a fuego lento 20 minutos.",
+            "Bechamel: derrite la mantequilla, añade la harina y luego la leche poco a poco sin dejar de remover. Fuera del fuego, añade el huevo batido, la nuez moscada y la mitad del queso.",
+            "En una fuente: una capa de berenjenas, la carne, otra capa de berenjenas y la bechamel. Espolvorea el resto del queso.",
+            "Hornea 45 minutos a 180 °C y deja reposar 15 minutos antes de cortar."
+          ]
+        },
+        occasions: {
+          fr: "Le repas du dimanche en famille, les fêtes et les grandes tablées : c'est un plat qu'on prépare en grande quantité pour le partager.",
+          en: "Sunday family lunch, celebrations and big gatherings around the table: it's a dish you make in large quantities to share.",
+          es: "La comida del domingo en familia, las fiestas y las grandes reuniones alrededor de la mesa: es un plato que se prepara en cantidad para compartir."
+        },
+        funFacts: {
+          fr: [
+            "La moussaka « moderne », avec sa couche de béchamel, a été popularisée dans les années 1920 par le chef grec Nikólaos Tselementés, inspiré par la cuisine française.",
+            "En Grèce, on célèbre souvent plus sa fête (le jour du saint dont on porte le prénom) que son anniversaire !"
+          ],
+          en: [
+            "The “modern” moussaka, with its layer of béchamel, was made popular in the 1920s by the Greek chef Nikólaos Tselementés, who was inspired by French cooking.",
+            "In Greece, people often celebrate their name day (the feast of the saint they're named after) more than their birthday!"
+          ],
+          es: [
+            "La musaka «moderna», con su capa de bechamel, la popularizó en los años 20 el chef griego Nikólaos Tselementés, inspirado por la cocina francesa.",
+            "En Grecia, a menudo se celebra más el santo (el día del santo cuyo nombre llevas) que el cumpleaños."
+          ]
+        }
+      }
+    ]
   },
 
   /* ---------------------- ITALIE ---------------------- */
@@ -154,78 +191,8 @@ const RECETTES = [
     code: "380",
     pays: { fr: "Italie", en: "Italy", es: "Italia" },
     couleur: "olive",
-    plat: "Pasta alla Norma",
-    platTraduction: { fr: "pâtes à la Norma", en: "pasta Norma-style", es: "pasta a la Norma" },
-    categorie: "plat",
-    gout: "salé",
-    vegetarien: true,
-
-    etudiant: "Giulia",
-    ville: { fr: "Catane", en: "Catania", es: "Catania" },
-    phrasePerso: {
-      fr: "Chez nous, l'été sent l'aubergine frite et le basilic !",
-      en: "Back home, summer smells of fried aubergine and basil!",
-      es: "¡En mi tierra, el verano huele a berenjena frita y a albahaca!"
-    },
-    photoEtudiant: "",
-
-    motsCles: ["aubergine", "pâtes", "tomate", "fromage", "basilic"],
-
     bonjour: "Ciao !",
     bonjourPrononciation: "",
-    personnes: 4,
-    ingredients: [
-      { quantite: 2,    unite: "",   nom: { fr: "aubergines", en: "aubergines", es: "berenjenas" } },
-      { quantite: 350,  unite: "g",  nom: { fr: "pâtes courtes (maccheroni ou rigatoni)", en: "short pasta (maccheroni or rigatoni)", es: "pasta corta (macarrones o rigatoni)" } },
-      { quantite: 700,  unite: "g",  nom: { fr: "coulis de tomate", en: "tomato passata", es: "salsa de tomate natural" } },
-      { quantite: 2,    unite: "",   nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
-      { quantite: 1,    unite: "",   nom: { fr: "bouquet de basilic", en: "bunch of basil", es: "manojo de albahaca" } },
-      { quantite: 80,   unite: "g",  nom: { fr: "ricotta salata", en: "ricotta salata", es: "ricotta salata" } },
-      { quantite: 10,   unite: "cl", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
-      { quantite: null, unite: "",   nom: { fr: "sel", en: "salt", es: "sal" } }
-    ],
-    etapes: {
-      fr: [
-        "Coupe les aubergines en dés, sale-les et laisse-les dégorger 30 minutes.",
-        "Fais-les frire dans l'huile d'olive jusqu'à ce qu'elles soient dorées, puis pose-les sur du papier absorbant.",
-        "Fais revenir l'ail, ajoute le coulis de tomate et quelques feuilles de basilic. Laisse mijoter 15 minutes.",
-        "Cuis les pâtes al dente et mélange-les avec la sauce et la moitié des aubergines.",
-        "Sers avec le reste des aubergines, la ricotta salata râpée et du basilic frais."
-      ],
-      en: [
-        "Dice the aubergines, salt them and leave them to drain for 30 minutes.",
-        "Fry them in olive oil until golden, then put them on kitchen paper.",
-        "Fry the garlic, add the tomato passata and a few basil leaves. Leave to simmer for 15 minutes.",
-        "Cook the pasta al dente and mix it with the sauce and half the aubergines.",
-        "Serve with the rest of the aubergines, grated ricotta salata and fresh basil."
-      ],
-      es: [
-        "Corta las berenjenas en dados, sálalas y déjalas reposar 30 minutos para que suelten el agua.",
-        "Fríelas en aceite de oliva hasta que estén doradas y ponlas sobre papel absorbente.",
-        "Sofríe el ajo, añade la salsa de tomate y unas hojas de albahaca. Deja cocer a fuego lento 15 minutos.",
-        "Cuece la pasta al dente y mézclala con la salsa y la mitad de las berenjenas.",
-        "Sirve con el resto de las berenjenas, la ricotta salata rallada y albahaca fresca."
-      ]
-    },
-    occasions: {
-      fr: "Un plat d'été en Sicile, quand les aubergines sont de saison ; on le partage au déjeuner, souvent le dimanche en famille.",
-      en: "A summer dish in Sicily, when aubergines are in season; people share it at lunchtime, often on Sundays with the family.",
-      es: "Un plato de verano en Sicilia, cuando es temporada de berenjenas; se comparte a mediodía, a menudo el domingo en familia."
-    },
-    funFacts: {
-      fr: [
-        "Le plat porterait le nom de « Norma », l'opéra de Vincenzo Bellini, compositeur né à Catane : dire qu'une chose était « une vraie Norma » voulait dire qu'elle était parfaite.",
-        "Les Italiens mangent plus de 20 kg de pâtes par personne et par an."
-      ],
-      en: [
-        "The dish is said to be named after “Norma”, the opera by Vincenzo Bellini, a composer born in Catania: saying something was “a real Norma” meant it was perfect.",
-        "Italians eat more than 20 kg of pasta per person every year."
-      ],
-      es: [
-        "El plato debería su nombre a «Norma», la ópera de Vincenzo Bellini, compositor nacido en Catania: decir que algo era «una verdadera Norma» significaba que era perfecto.",
-        "Los italianos comen más de 20 kg de pasta por persona al año."
-      ]
-    },
     conseils: {
       fr: [
         "Bois ton café au comptoir (« al banco ») : c'est moins cher qu'assis en terrasse.",
@@ -242,7 +209,80 @@ const RECETTES = [
         "Acuérdate de validar tu billete de tren regional antes de subir, o te pueden multar.",
         "El capuchino se toma por la mañana; después de comer, se pide más bien un espresso."
       ]
-    }
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+      {
+        plat: "Pasta alla Norma",
+        platTraduction: { fr: "pâtes à la Norma", en: "pasta Norma-style", es: "pasta a la Norma" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: true,
+        etudiant: "Giulia",
+        ville: { fr: "Catane", en: "Catania", es: "Catania" },
+        phrasePerso: {
+          fr: "Chez nous, l'été sent l'aubergine frite et le basilic !",
+          en: "Back home, summer smells of fried aubergine and basil!",
+          es: "¡En mi tierra, el verano huele a berenjena frita y a albahaca!"
+        },
+        photoEtudiant: "",
+        motsCles: ["aubergine", "pâtes", "tomate", "fromage", "basilic"],
+        personnes: 4,
+        ingredients: [
+          { quantite: 2,    unite: "",   nom: { fr: "aubergines", en: "aubergines", es: "berenjenas" } },
+          { quantite: 350,  unite: "g",  nom: { fr: "pâtes courtes (maccheroni ou rigatoni)", en: "short pasta (maccheroni or rigatoni)", es: "pasta corta (macarrones o rigatoni)" } },
+          { quantite: 700,  unite: "g",  nom: { fr: "coulis de tomate", en: "tomato passata", es: "salsa de tomate natural" } },
+          { quantite: 2,    unite: "",   nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 1,    unite: "",   nom: { fr: "bouquet de basilic", en: "bunch of basil", es: "manojo de albahaca" } },
+          { quantite: 80,   unite: "g",  nom: { fr: "ricotta salata", en: "ricotta salata", es: "ricotta salata" } },
+          { quantite: 10,   unite: "cl", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
+          { quantite: null, unite: "",   nom: { fr: "sel", en: "salt", es: "sal" } }
+        ],
+        etapes: {
+          fr: [
+            "Coupe les aubergines en dés, sale-les et laisse-les dégorger 30 minutes.",
+            "Fais-les frire dans l'huile d'olive jusqu'à ce qu'elles soient dorées, puis pose-les sur du papier absorbant.",
+            "Fais revenir l'ail, ajoute le coulis de tomate et quelques feuilles de basilic. Laisse mijoter 15 minutes.",
+            "Cuis les pâtes al dente et mélange-les avec la sauce et la moitié des aubergines.",
+            "Sers avec le reste des aubergines, la ricotta salata râpée et du basilic frais."
+          ],
+          en: [
+            "Dice the aubergines, salt them and leave them to drain for 30 minutes.",
+            "Fry them in olive oil until golden, then put them on kitchen paper.",
+            "Fry the garlic, add the tomato passata and a few basil leaves. Leave to simmer for 15 minutes.",
+            "Cook the pasta al dente and mix it with the sauce and half the aubergines.",
+            "Serve with the rest of the aubergines, grated ricotta salata and fresh basil."
+          ],
+          es: [
+            "Corta las berenjenas en dados, sálalas y déjalas reposar 30 minutos para que suelten el agua.",
+            "Fríelas en aceite de oliva hasta que estén doradas y ponlas sobre papel absorbente.",
+            "Sofríe el ajo, añade la salsa de tomate y unas hojas de albahaca. Deja cocer a fuego lento 15 minutos.",
+            "Cuece la pasta al dente y mézclala con la salsa y la mitad de las berenjenas.",
+            "Sirve con el resto de las berenjenas, la ricotta salata rallada y albahaca fresca."
+          ]
+        },
+        occasions: {
+          fr: "Un plat d'été en Sicile, quand les aubergines sont de saison ; on le partage au déjeuner, souvent le dimanche en famille.",
+          en: "A summer dish in Sicily, when aubergines are in season; people share it at lunchtime, often on Sundays with the family.",
+          es: "Un plato de verano en Sicilia, cuando es temporada de berenjenas; se comparte a mediodía, a menudo el domingo en familia."
+        },
+        funFacts: {
+          fr: [
+            "Le plat porterait le nom de « Norma », l'opéra de Vincenzo Bellini, compositeur né à Catane : dire qu'une chose était « une vraie Norma » voulait dire qu'elle était parfaite.",
+            "Les Italiens mangent plus de 20 kg de pâtes par personne et par an."
+          ],
+          en: [
+            "The dish is said to be named after “Norma”, the opera by Vincenzo Bellini, a composer born in Catania: saying something was “a real Norma” meant it was perfect.",
+            "Italians eat more than 20 kg of pasta per person every year."
+          ],
+          es: [
+            "El plato debería su nombre a «Norma», la ópera de Vincenzo Bellini, compositor nacido en Catania: decir que algo era «una verdadera Norma» significaba que era perfecto.",
+            "Los italianos comen más de 20 kg de pasta por persona al año."
+          ]
+        }
+      }
+    ]
   },
 
   /* ---------------------- ESPAGNE ---------------------- */
@@ -250,106 +290,8 @@ const RECETTES = [
     code: "724",
     pays: { fr: "Espagne", en: "Spain", es: "España" },
     couleur: "jaune-soleil",
-    plat: "Tortas de Algarrobo",
-    // En espagnol, le nom original suffit : pas de traduction dessous
-    platTraduction: { fr: "galettes d'Algarrobo", en: "Algarrobo biscuits", es: "" },
-    categorie: "dessert",
-    gout: "sucré",
-    vegetarien: true,             // sans œufs ni produits laitiers
-    temps: {
-      fr: "30 à 45 minutes (+ 30 minutes de repos de la pâte)",
-      en: "30 to 45 minutes (+ 30 minutes' resting time for the dough)",
-      es: "De 30 a 45 minutos (+ 30 minutos de reposo de la masa)"
-    },
-    difficulte: "facile",
-    photo: "",                    // pas encore de photo du plat
-
-    etudiant: "Javi",
-    ville: "Colmenar (Málaga)",
-    phrasePerso: "",
-    photoEtudiant: "",
-
-    motsCles: ["farine", "olive", "citron"],
-
     bonjour: "¡Hola!",
     bonjourPrononciation: "",
-    personnes: 18,                // environ 18 tortas
-    personnesAuDepart: 5,         // le carnet s'ouvre sur 5 personnes
-    ingredients: [
-      { quantite: 500, unite: "g",       nom: { fr: "farine de blé", en: "wheat flour", es: "harina de trigo" } },
-      { quantite: 175, unite: "ml",      nom: {
-        fr: "huile d'olive vierge extra (infusée avec un zeste de citron ou des graines d'anis, puis refroidie)",
-        en: "extra virgin olive oil (infused with lemon zest or aniseed, then cooled)",
-        es: "aceite de oliva virgen extra (infusionado con piel de limón o matalahúva, y luego enfriado)"
-      } },
-      { quantite: 175, unite: "g",       nom: { fr: "sucre en poudre (+ un peu pour saupoudrer)", en: "caster sugar (+ a little for sprinkling)", es: "azúcar (+ un poco para espolvorear)" } },
-      { quantite: 100, unite: "g",       nom: { fr: "amandes crues (entières ou grossièrement hachées)", en: "raw almonds (whole or roughly chopped)", es: "almendras crudas (enteras o troceadas)" } },
-      { quantite: 75,  unite: "ml",      nom: {
-        fr: "vin doux de Málaga (type Moscatel), ou d'eau, ou de liqueur d'anis",
-        en: "Málaga sweet wine (Moscatel type), or water, or aniseed liqueur",
-        es: "vino dulce de Málaga (tipo moscatel), o agua, o licor de anís"
-      } },
-      { quantite: 1,   unite: "c. à s.", nom: { fr: "graines d'anis (matalahúva)", en: "aniseed (matalahúva)", es: "matalahúva (anís en grano)" } },
-      { quantite: 1,   unite: "c. à s.", nom: { fr: "graines de sésame (ajonjolí)", en: "sesame seeds (ajonjolí)", es: "ajonjolí (semillas de sésamo)" } },
-      { quantite: 1,   unite: "c. à c.", nom: { fr: "cannelle en poudre", en: "ground cinnamon", es: "canela molida" } },
-      { quantite: 1,   unite: "pincée",  nom: { fr: "sel", en: "salt", es: "sal" } },
-      { quantite: 7,   unite: "g",       nom: {
-        fr: "levure chimique, facultatif (½ sachet) : certaines recettes traditionnelles n'en mettent pas, pour un biscuit plus dense et plus croustillant",
-        en: "baking powder, optional (½ sachet): some traditional recipes leave it out, for a denser, crunchier biscuit",
-        es: "levadura química, opcional (½ sobre): algunas recetas tradicionales no la llevan, para una torta más densa y crujiente"
-      } }
-    ],
-    etapes: {
-      fr: [
-        "Infuser l'huile : chauffer l'huile d'olive à feu doux quelques minutes avec un zeste de citron (et la moitié des graines d'anis si on veut), sans la faire fumer. Retirer du feu, enlever le zeste et laisser refroidir complètement.",
-        "Griller les graines : dans une poêle sans matière grasse, à feu moyen-doux, faire griller le sésame et le reste de l'anis 1 à 2 minutes en remuant sans arrêt pour ne pas les brûler.",
-        "Mélanger les ingrédients secs : dans un grand saladier, mélanger la farine, le sucre, la cannelle, le sel et la levure (si on en met). Ajouter les graines grillées et les amandes.",
-        "Former la pâte : verser l'huile refroidie et le vin doux. Mélanger à la cuillère en bois puis pétrir doucement à la main jusqu'à obtenir une pâte lisse, souple, un peu huileuse, qui ne colle pas aux mains.",
-        "Laisser reposer : couvrir d'un torchon propre et laisser reposer 30 minutes à température ambiante.",
-        "Façonner les tortas : préchauffer le four à 180 °C et couvrir une plaque de papier cuisson. Faire des boules de la taille d'une balle de golf (50 à 60 g), les poser sur la plaque et les aplatir en disques fins d'environ 5 mm.",
-        "Saupoudrer et cuire : mettre une bonne pincée de sucre sur chaque disque. Cuire 15 à 20 minutes, jusqu'à ce que les bords soient dorés.",
-        "Laisser refroidir : sur une grille, complètement. Les tortas durcissent et deviennent croustillantes en refroidissant."
-      ],
-      en: [
-        "Infuse the oil: warm the olive oil over a low heat for a few minutes with some lemon zest (and half the aniseed if you like), without letting it smoke. Take it off the heat, remove the zest and leave it to cool completely.",
-        "Toast the seeds: in a dry frying pan over a medium-low heat, toast the sesame seeds and the rest of the aniseed for 1 to 2 minutes, stirring all the time so they don't burn.",
-        "Mix the dry ingredients: in a large bowl, mix the flour, sugar, cinnamon, salt and baking powder (if using). Add the toasted seeds and the almonds.",
-        "Make the dough: pour in the cooled oil and the sweet wine. Mix with a wooden spoon, then knead gently by hand until you have a smooth, soft, slightly oily dough that doesn't stick to your hands.",
-        "Leave to rest: cover with a clean tea towel and leave to rest for 30 minutes at room temperature.",
-        "Shape the tortas: preheat the oven to 180 °C and line a baking tray with baking paper. Roll balls the size of a golf ball (50 to 60 g), place them on the tray and flatten them into thin discs about 5 mm thick.",
-        "Sprinkle and bake: put a good pinch of sugar on each disc. Bake for 15 to 20 minutes, until the edges are golden.",
-        "Leave to cool: completely, on a wire rack. The tortas harden and become crunchy as they cool."
-      ],
-      es: [
-        "Aromatizar el aceite: calentar el aceite de oliva a fuego suave unos minutos con una piel de limón (y la mitad de la matalahúva, si se quiere), sin que llegue a humear. Retirar del fuego, quitar la piel y dejar enfriar del todo.",
-        "Tostar las semillas: en una sartén sin grasa, a fuego medio-bajo, tostar el ajonjolí y el resto de la matalahúva de 1 a 2 minutos, removiendo sin parar para que no se quemen.",
-        "Mezclar los ingredientes secos: en un bol grande, mezclar la harina, el azúcar, la canela, la sal y la levadura (si se usa). Añadir las semillas tostadas y las almendras.",
-        "Hacer la masa: verter el aceite frío y el vino dulce. Mezclar con una cuchara de madera y después amasar suavemente a mano hasta obtener una masa lisa, elástica, algo aceitosa, que no se pegue a las manos.",
-        "Dejar reposar: tapar con un paño limpio y dejar reposar 30 minutos a temperatura ambiente.",
-        "Formar las tortas: precalentar el horno a 180 °C y cubrir una bandeja con papel de horno. Hacer bolas del tamaño de una pelota de golf (de 50 a 60 g), colocarlas en la bandeja y aplastarlas en discos finos de unos 5 mm.",
-        "Espolvorear y hornear: poner una buena pizca de azúcar sobre cada disco. Hornear de 15 a 20 minutos, hasta que los bordes estén dorados.",
-        "Dejar enfriar: sobre una rejilla, del todo. Las tortas se endurecen y se vuelven crujientes al enfriarse."
-      ]
-    },
-    occasions: {
-      fr: "On les mange toute l'année au petit-déjeuner ou au goûter (la « merienda »), avec un café, un chocolat chaud ou un verre de vin doux de Málaga. Mais ce sont surtout des biscuits d'automne et d'hiver : autrefois, on les préparait après la récolte des olives, avec l'huile toute fraîche. On les retrouve aussi sur les tables à Noël, pendant la Semaine sainte (Semana Santa), et lors des fêtes du village d'Algarrobo, en août et en septembre.",
-      en: "People eat them all year round for breakfast or as an afternoon snack (the “merienda”), with a coffee, a hot chocolate or a glass of Málaga sweet wine. But above all they're autumn and winter biscuits: in the old days, they were made after the olive harvest, with the freshly pressed oil. You also find them on the table at Christmas, during Holy Week (Semana Santa), and at the Algarrobo village festivals in August and September.",
-      es: "Se comen todo el año en el desayuno o en la merienda, con un café, un chocolate caliente o una copa de vino dulce de Málaga. Pero sobre todo son dulces de otoño e invierno: antiguamente se hacían después de la recogida de la aceituna, con el aceite recién hecho. También aparecen en la mesa en Navidad, en Semana Santa y en las fiestas del pueblo de Algarrobo, en agosto y septiembre."
-    },
-    funFacts: {
-      fr: [
-        "« Algarroba » veut dire « caroube » en espagnol… mais il n'y a pas du tout de caroube dans ces biscuits ! Ils tiennent leur nom d'Algarrobo, un joli village blanc de la région de l'Axarquía, près de Málaga.",
-        "La recette remonte à l'époque d'Al-Andalus, quand le sud de l'Espagne était sous influence arabo-musulmane : c'est pour ça qu'on y trouve de l'huile d'olive, des amandes, du sésame, de l'anis et de la cannelle. Sans œufs ni lait, les tortas restent croustillantes pendant des semaines : c'était le casse-croûte idéal des paysans et des marchands en voyage."
-      ],
-      en: [
-        "“Algarroba” means “carob” in Spanish… but there's no carob at all in these biscuits! They're named after Algarrobo, a pretty white village in the Axarquía area, near Málaga.",
-        "The recipe goes back to the time of Al-Andalus, when southern Spain was under Arab and Muslim influence: that's why it has olive oil, almonds, sesame, aniseed and cinnamon. With no eggs or milk, the tortas stay crunchy for weeks: they were the perfect snack for farmers and travelling merchants."
-      ],
-      es: [
-        "«Algarroba» es el fruto del algarrobo… ¡pero estas tortas no llevan nada de algarroba! Deben su nombre a Algarrobo, un bonito pueblo blanco de la Axarquía, cerca de Málaga.",
-        "La receta se remonta a la época de Al-Ándalus, cuando el sur de España estaba bajo influencia árabe y musulmana: por eso lleva aceite de oliva, almendras, ajonjolí, matalahúva y canela. Sin huevo ni leche, las tortas se mantienen crujientes durante semanas: eran el tentempié ideal de los campesinos y de los comerciantes de viaje."
-      ]
-    },
     conseils: {
       fr: [
         "Monte jusqu'à Frigiliana, à 10 minutes en voiture de Nerja : ses ruelles blanches pavées de galets et couvertes de fleurs sont parmi les plus belles d'Andalousie. Profites-en pour visiter les grottes de Nerja, juste à côté !",
@@ -366,7 +308,108 @@ const RECETTES = [
         "Adáptate al horario andaluz: se come hacia las 14:00 o las 15:00 y rara vez se cena antes de las 21:00. Entre medias, hacia las 18:00, llega la merienda: el momento perfecto para probar unas tortas con un café.",
         "En Málaga, pide el café como un malagueño: un «solo», un «mitad» (mitad café, mitad leche) o una «nube» (casi todo leche). Para recorrer los pueblos de la Axarquía, alquila un coche y ven mejor en primavera o en otoño, cuando el tiempo es suave."
       ]
-    }
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+      {
+        plat: "Tortas de Algarrobo",
+        // En espagnol, le nom original suffit : pas de traduction dessous
+        platTraduction: { fr: "galettes d'Algarrobo", en: "Algarrobo biscuits", es: "" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,             // sans œufs ni produits laitiers
+        temps: {
+          fr: "30 à 45 minutes (+ 30 minutes de repos de la pâte)",
+          en: "30 to 45 minutes (+ 30 minutes' resting time for the dough)",
+          es: "De 30 a 45 minutos (+ 30 minutos de reposo de la masa)"
+        },
+        difficulte: "facile",
+        photo: "",                    // pas encore de photo du plat
+        etudiant: "Javi",
+        ville: "Colmenar (Málaga)",
+        phrasePerso: "",
+        photoEtudiant: "",
+        motsCles: ["farine", "olive", "citron"],
+        personnes: 18,                // environ 18 tortas
+        personnesAuDepart: 5,         // le carnet s'ouvre sur 5 personnes
+        ingredients: [
+          { quantite: 500, unite: "g",       nom: { fr: "farine de blé", en: "wheat flour", es: "harina de trigo" } },
+          { quantite: 175, unite: "ml",      nom: {
+            fr: "huile d'olive vierge extra (infusée avec un zeste de citron ou des graines d'anis, puis refroidie)",
+            en: "extra virgin olive oil (infused with lemon zest or aniseed, then cooled)",
+            es: "aceite de oliva virgen extra (infusionado con piel de limón o matalahúva, y luego enfriado)"
+          } },
+          { quantite: 175, unite: "g",       nom: { fr: "sucre en poudre (+ un peu pour saupoudrer)", en: "caster sugar (+ a little for sprinkling)", es: "azúcar (+ un poco para espolvorear)" } },
+          { quantite: 100, unite: "g",       nom: { fr: "amandes crues (entières ou grossièrement hachées)", en: "raw almonds (whole or roughly chopped)", es: "almendras crudas (enteras o troceadas)" } },
+          { quantite: 75,  unite: "ml",      nom: {
+            fr: "vin doux de Málaga (type Moscatel), ou d'eau, ou de liqueur d'anis",
+            en: "Málaga sweet wine (Moscatel type), or water, or aniseed liqueur",
+            es: "vino dulce de Málaga (tipo moscatel), o agua, o licor de anís"
+          } },
+          { quantite: 1,   unite: "c. à s.", nom: { fr: "graines d'anis (matalahúva)", en: "aniseed (matalahúva)", es: "matalahúva (anís en grano)" } },
+          { quantite: 1,   unite: "c. à s.", nom: { fr: "graines de sésame (ajonjolí)", en: "sesame seeds (ajonjolí)", es: "ajonjolí (semillas de sésamo)" } },
+          { quantite: 1,   unite: "c. à c.", nom: { fr: "cannelle en poudre", en: "ground cinnamon", es: "canela molida" } },
+          { quantite: 1,   unite: "pincée",  nom: { fr: "sel", en: "salt", es: "sal" } },
+          { quantite: 7,   unite: "g",       nom: {
+            fr: "levure chimique, facultatif (½ sachet) : certaines recettes traditionnelles n'en mettent pas, pour un biscuit plus dense et plus croustillant",
+            en: "baking powder, optional (½ sachet): some traditional recipes leave it out, for a denser, crunchier biscuit",
+            es: "levadura química, opcional (½ sobre): algunas recetas tradicionales no la llevan, para una torta más densa y crujiente"
+          } }
+        ],
+        etapes: {
+          fr: [
+            "Infuser l'huile : chauffer l'huile d'olive à feu doux quelques minutes avec un zeste de citron (et la moitié des graines d'anis si on veut), sans la faire fumer. Retirer du feu, enlever le zeste et laisser refroidir complètement.",
+            "Griller les graines : dans une poêle sans matière grasse, à feu moyen-doux, faire griller le sésame et le reste de l'anis 1 à 2 minutes en remuant sans arrêt pour ne pas les brûler.",
+            "Mélanger les ingrédients secs : dans un grand saladier, mélanger la farine, le sucre, la cannelle, le sel et la levure (si on en met). Ajouter les graines grillées et les amandes.",
+            "Former la pâte : verser l'huile refroidie et le vin doux. Mélanger à la cuillère en bois puis pétrir doucement à la main jusqu'à obtenir une pâte lisse, souple, un peu huileuse, qui ne colle pas aux mains.",
+            "Laisser reposer : couvrir d'un torchon propre et laisser reposer 30 minutes à température ambiante.",
+            "Façonner les tortas : préchauffer le four à 180 °C et couvrir une plaque de papier cuisson. Faire des boules de la taille d'une balle de golf (50 à 60 g), les poser sur la plaque et les aplatir en disques fins d'environ 5 mm.",
+            "Saupoudrer et cuire : mettre une bonne pincée de sucre sur chaque disque. Cuire 15 à 20 minutes, jusqu'à ce que les bords soient dorés.",
+            "Laisser refroidir : sur une grille, complètement. Les tortas durcissent et deviennent croustillantes en refroidissant."
+          ],
+          en: [
+            "Infuse the oil: warm the olive oil over a low heat for a few minutes with some lemon zest (and half the aniseed if you like), without letting it smoke. Take it off the heat, remove the zest and leave it to cool completely.",
+            "Toast the seeds: in a dry frying pan over a medium-low heat, toast the sesame seeds and the rest of the aniseed for 1 to 2 minutes, stirring all the time so they don't burn.",
+            "Mix the dry ingredients: in a large bowl, mix the flour, sugar, cinnamon, salt and baking powder (if using). Add the toasted seeds and the almonds.",
+            "Make the dough: pour in the cooled oil and the sweet wine. Mix with a wooden spoon, then knead gently by hand until you have a smooth, soft, slightly oily dough that doesn't stick to your hands.",
+            "Leave to rest: cover with a clean tea towel and leave to rest for 30 minutes at room temperature.",
+            "Shape the tortas: preheat the oven to 180 °C and line a baking tray with baking paper. Roll balls the size of a golf ball (50 to 60 g), place them on the tray and flatten them into thin discs about 5 mm thick.",
+            "Sprinkle and bake: put a good pinch of sugar on each disc. Bake for 15 to 20 minutes, until the edges are golden.",
+            "Leave to cool: completely, on a wire rack. The tortas harden and become crunchy as they cool."
+          ],
+          es: [
+            "Aromatizar el aceite: calentar el aceite de oliva a fuego suave unos minutos con una piel de limón (y la mitad de la matalahúva, si se quiere), sin que llegue a humear. Retirar del fuego, quitar la piel y dejar enfriar del todo.",
+            "Tostar las semillas: en una sartén sin grasa, a fuego medio-bajo, tostar el ajonjolí y el resto de la matalahúva de 1 a 2 minutos, removiendo sin parar para que no se quemen.",
+            "Mezclar los ingredientes secos: en un bol grande, mezclar la harina, el azúcar, la canela, la sal y la levadura (si se usa). Añadir las semillas tostadas y las almendras.",
+            "Hacer la masa: verter el aceite frío y el vino dulce. Mezclar con una cuchara de madera y después amasar suavemente a mano hasta obtener una masa lisa, elástica, algo aceitosa, que no se pegue a las manos.",
+            "Dejar reposar: tapar con un paño limpio y dejar reposar 30 minutos a temperatura ambiente.",
+            "Formar las tortas: precalentar el horno a 180 °C y cubrir una bandeja con papel de horno. Hacer bolas del tamaño de una pelota de golf (de 50 a 60 g), colocarlas en la bandeja y aplastarlas en discos finos de unos 5 mm.",
+            "Espolvorear y hornear: poner una buena pizca de azúcar sobre cada disco. Hornear de 15 a 20 minutos, hasta que los bordes estén dorados.",
+            "Dejar enfriar: sobre una rejilla, del todo. Las tortas se endurecen y se vuelven crujientes al enfriarse."
+          ]
+        },
+        occasions: {
+          fr: "On les mange toute l'année au petit-déjeuner ou au goûter (la « merienda »), avec un café, un chocolat chaud ou un verre de vin doux de Málaga. Mais ce sont surtout des biscuits d'automne et d'hiver : autrefois, on les préparait après la récolte des olives, avec l'huile toute fraîche. On les retrouve aussi sur les tables à Noël, pendant la Semaine sainte (Semana Santa), et lors des fêtes du village d'Algarrobo, en août et en septembre.",
+          en: "People eat them all year round for breakfast or as an afternoon snack (the “merienda”), with a coffee, a hot chocolate or a glass of Málaga sweet wine. But above all they're autumn and winter biscuits: in the old days, they were made after the olive harvest, with the freshly pressed oil. You also find them on the table at Christmas, during Holy Week (Semana Santa), and at the Algarrobo village festivals in August and September.",
+          es: "Se comen todo el año en el desayuno o en la merienda, con un café, un chocolate caliente o una copa de vino dulce de Málaga. Pero sobre todo son dulces de otoño e invierno: antiguamente se hacían después de la recogida de la aceituna, con el aceite recién hecho. También aparecen en la mesa en Navidad, en Semana Santa y en las fiestas del pueblo de Algarrobo, en agosto y septiembre."
+        },
+        funFacts: {
+          fr: [
+            "« Algarroba » veut dire « caroube » en espagnol… mais il n'y a pas du tout de caroube dans ces biscuits ! Ils tiennent leur nom d'Algarrobo, un joli village blanc de la région de l'Axarquía, près de Málaga.",
+            "La recette remonte à l'époque d'Al-Andalus, quand le sud de l'Espagne était sous influence arabo-musulmane : c'est pour ça qu'on y trouve de l'huile d'olive, des amandes, du sésame, de l'anis et de la cannelle. Sans œufs ni lait, les tortas restent croustillantes pendant des semaines : c'était le casse-croûte idéal des paysans et des marchands en voyage."
+          ],
+          en: [
+            "“Algarroba” means “carob” in Spanish… but there's no carob at all in these biscuits! They're named after Algarrobo, a pretty white village in the Axarquía area, near Málaga.",
+            "The recipe goes back to the time of Al-Andalus, when southern Spain was under Arab and Muslim influence: that's why it has olive oil, almonds, sesame, aniseed and cinnamon. With no eggs or milk, the tortas stay crunchy for weeks: they were the perfect snack for farmers and travelling merchants."
+          ],
+          es: [
+            "«Algarroba» es el fruto del algarrobo… ¡pero estas tortas no llevan nada de algarroba! Deben su nombre a Algarrobo, un bonito pueblo blanco de la Axarquía, cerca de Málaga.",
+            "La receta se remonta a la época de Al-Ándalus, cuando el sur de España estaba bajo influencia árabe y musulmana: por eso lleva aceite de oliva, almendras, ajonjolí, matalahúva y canela. Sin huevo ni leche, las tortas se mantienen crujientes durante semanas: eran el tentempié ideal de los campesinos y de los comerciantes de viaje."
+          ]
+        }
+      }
+    ]
   },
 
   /* ---------------------- JAPON ---------------------- */
@@ -374,81 +417,8 @@ const RECETTES = [
     code: "392",
     pays: { fr: "Japon", en: "Japan", es: "Japón" },
     couleur: "bleu-egeen",
-    plat: "Dorayaki",
-    platTraduction: {
-      fr: "pancakes fourrés aux haricots rouges",
-      en: "red bean pancakes",
-      es: "tortitas rellenas de judías rojas"
-    },
-    categorie: "dessert",
-    gout: "sucré",
-    vegetarien: true,
-
-    etudiant: "Haruto",
-    ville: "Osaka",
-    phrasePerso: {
-      fr: "Mon goûter préféré en rentrant de l'école, avec un grand verre de thé glacé.",
-      en: "My favourite after-school snack, with a big glass of iced tea.",
-      es: "Mi merienda favorita al volver del colegio, con un buen vaso de té helado."
-    },
-    photoEtudiant: "",
-
-    motsCles: ["œuf", "farine", "miel", "haricots rouges"],
-
     bonjour: "こんにちは",
     bonjourPrononciation: "Konnichiwa",
-    personnes: 6,
-    ingredients: [
-      { quantite: 2,   unite: "",        nom: { fr: "œufs", en: "eggs", es: "huevos" } },
-      { quantite: 70,  unite: "g",       nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
-      { quantite: 1,   unite: "c. à s.", nom: { fr: "miel", en: "honey", es: "miel" } },
-      { quantite: 120, unite: "g",       nom: { fr: "farine", en: "flour", es: "harina" } },
-      { quantite: 0.5, unite: "c. à c.", nom: { fr: "levure chimique", en: "baking powder", es: "levadura química" } },
-      { quantite: 60,  unite: "ml",      nom: { fr: "eau", en: "water", es: "agua" } },
-      { quantite: 250, unite: "g",       nom: { fr: "pâte de haricots rouges sucrée (anko)", en: "sweet red bean paste (anko)", es: "pasta dulce de judías rojas (anko)" } }
-    ],
-    etapes: {
-      fr: [
-        "Fouette les œufs, le sucre et le miel jusqu'à ce que le mélange mousse.",
-        "Ajoute la farine et la levure tamisées, puis l'eau petit à petit : la pâte doit être lisse et épaisse.",
-        "Laisse reposer 15 minutes.",
-        "Dans une poêle légèrement huilée, à feu doux, verse une petite louche de pâte. Retourne quand des bulles apparaissent.",
-        "Garnis une crêpe d'anko et recouvre-la d'une deuxième crêpe."
-      ],
-      en: [
-        "Whisk the eggs, sugar and honey until the mixture is frothy.",
-        "Add the sifted flour and baking powder, then the water little by little: the batter should be smooth and thick.",
-        "Leave to rest for 15 minutes.",
-        "In a lightly oiled frying pan over a low heat, pour in a small ladle of batter. Flip it when bubbles appear.",
-        "Spread anko on one pancake and cover it with a second pancake."
-      ],
-      es: [
-        "Bate los huevos, el azúcar y la miel hasta que la mezcla esté espumosa.",
-        "Añade la harina y la levadura tamizadas y luego el agua poco a poco: la masa debe quedar lisa y espesa.",
-        "Deja reposar 15 minutos.",
-        "En una sartén ligeramente engrasada, a fuego suave, vierte un cucharón pequeño de masa. Dale la vuelta cuando aparezcan burbujas.",
-        "Unta una tortita con anko y tápala con otra tortita."
-      ]
-    },
-    occasions: {
-      fr: "Au goûter avec un thé vert, ou à emporter en balade : on en trouve dans les pâtisseries traditionnelles et même dans les supérettes.",
-      en: "As an afternoon snack with green tea, or to take on a walk: you can find them in traditional sweet shops and even in convenience stores.",
-      es: "En la merienda con un té verde, o para llevar de paseo: se encuentran en las pastelerías tradicionales e incluso en las tiendas de barrio."
-    },
-    funFacts: {
-      fr: [
-        "« Dora » veut dire « gong » en japonais : le dorayaki doit son nom à sa forme ronde.",
-        "Au Japon, aspirer bruyamment ses nouilles n'est pas impoli : ça montre qu'on apprécie le plat !"
-      ],
-      en: [
-        "“Dora” means “gong” in Japanese: the dorayaki is named after its round shape.",
-        "In Japan, slurping your noodles noisily isn't rude: it shows you're enjoying the dish!"
-      ],
-      es: [
-        "«Dora» significa «gong» en japonés: el dorayaki debe su nombre a su forma redonda.",
-        "En Japón, sorber los fideos haciendo ruido no es de mala educación: ¡demuestra que te gusta el plato!"
-      ]
-    },
     conseils: {
       fr: [
         "Prends une carte de transport rechargeable (Suica ou Pasmo) : elle marche dans les trains, les bus et certaines boutiques.",
@@ -465,7 +435,83 @@ const RECETTES = [
         "No dejes propina: puede incomodar, el servicio ya está incluido.",
         "Hay muy pocas papeleras en la calle: lleva una bolsita para tu basura."
       ]
-    }
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+      {
+        plat: "Dorayaki",
+        platTraduction: {
+          fr: "pancakes fourrés aux haricots rouges",
+          en: "red bean pancakes",
+          es: "tortitas rellenas de judías rojas"
+        },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        etudiant: "Haruto",
+        ville: "Osaka",
+        phrasePerso: {
+          fr: "Mon goûter préféré en rentrant de l'école, avec un grand verre de thé glacé.",
+          en: "My favourite after-school snack, with a big glass of iced tea.",
+          es: "Mi merienda favorita al volver del colegio, con un buen vaso de té helado."
+        },
+        photoEtudiant: "",
+        motsCles: ["œuf", "farine", "miel", "haricots rouges"],
+        personnes: 6,
+        ingredients: [
+          { quantite: 2,   unite: "",        nom: { fr: "œufs", en: "eggs", es: "huevos" } },
+          { quantite: 70,  unite: "g",       nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 1,   unite: "c. à s.", nom: { fr: "miel", en: "honey", es: "miel" } },
+          { quantite: 120, unite: "g",       nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 0.5, unite: "c. à c.", nom: { fr: "levure chimique", en: "baking powder", es: "levadura química" } },
+          { quantite: 60,  unite: "ml",      nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 250, unite: "g",       nom: { fr: "pâte de haricots rouges sucrée (anko)", en: "sweet red bean paste (anko)", es: "pasta dulce de judías rojas (anko)" } }
+        ],
+        etapes: {
+          fr: [
+            "Fouette les œufs, le sucre et le miel jusqu'à ce que le mélange mousse.",
+            "Ajoute la farine et la levure tamisées, puis l'eau petit à petit : la pâte doit être lisse et épaisse.",
+            "Laisse reposer 15 minutes.",
+            "Dans une poêle légèrement huilée, à feu doux, verse une petite louche de pâte. Retourne quand des bulles apparaissent.",
+            "Garnis une crêpe d'anko et recouvre-la d'une deuxième crêpe."
+          ],
+          en: [
+            "Whisk the eggs, sugar and honey until the mixture is frothy.",
+            "Add the sifted flour and baking powder, then the water little by little: the batter should be smooth and thick.",
+            "Leave to rest for 15 minutes.",
+            "In a lightly oiled frying pan over a low heat, pour in a small ladle of batter. Flip it when bubbles appear.",
+            "Spread anko on one pancake and cover it with a second pancake."
+          ],
+          es: [
+            "Bate los huevos, el azúcar y la miel hasta que la mezcla esté espumosa.",
+            "Añade la harina y la levadura tamizadas y luego el agua poco a poco: la masa debe quedar lisa y espesa.",
+            "Deja reposar 15 minutos.",
+            "En una sartén ligeramente engrasada, a fuego suave, vierte un cucharón pequeño de masa. Dale la vuelta cuando aparezcan burbujas.",
+            "Unta una tortita con anko y tápala con otra tortita."
+          ]
+        },
+        occasions: {
+          fr: "Au goûter avec un thé vert, ou à emporter en balade : on en trouve dans les pâtisseries traditionnelles et même dans les supérettes.",
+          en: "As an afternoon snack with green tea, or to take on a walk: you can find them in traditional sweet shops and even in convenience stores.",
+          es: "En la merienda con un té verde, o para llevar de paseo: se encuentran en las pastelerías tradicionales e incluso en las tiendas de barrio."
+        },
+        funFacts: {
+          fr: [
+            "« Dora » veut dire « gong » en japonais : le dorayaki doit son nom à sa forme ronde.",
+            "Au Japon, aspirer bruyamment ses nouilles n'est pas impoli : ça montre qu'on apprécie le plat !"
+          ],
+          en: [
+            "“Dora” means “gong” in Japanese: the dorayaki is named after its round shape.",
+            "In Japan, slurping your noodles noisily isn't rude: it shows you're enjoying the dish!"
+          ],
+          es: [
+            "«Dora» significa «gong» en japonés: el dorayaki debe su nombre a su forma redonda.",
+            "En Japón, sorber los fideos haciendo ruido no es de mala educación: ¡demuestra que te gusta el plato!"
+          ]
+        }
+      }
+    ]
   },
 
   /* ---------------------- NORVÈGE ---------------------- */
@@ -473,91 +519,8 @@ const RECETTES = [
     code: "578",
     pays: { fr: "Norvège", en: "Norway", es: "Noruega" },
     couleur: "bleu-egeen",
-    plat: "Skoleboller",
-    platTraduction: { fr: "petits pains de l'école", en: "school buns", es: "bollos de la escuela" },
-    categorie: "dessert",
-    gout: "sucré",
-    vegetarien: true,
-    temps: { fr: "1 h à 1 h 30", en: "1 hr to 1 hr 30 min", es: "De 1 h a 1 h 30 min" },
-    difficulte: "intermédiaire",
-    photo: "",                    // pas encore de photo du plat
-
-    etudiant: "Iselin",
-    ville: "",                    // pas de ville précisée (seulement la Norvège)
-    phrasePerso: "",
-    photoEtudiant: "",
-
-    motsCles: ["farine", "lait", "œuf"],
-
     bonjour: "Hei!",
     bonjourPrononciation: "",
-    personnes: 14,                // environ 14 petits pains
-    ingredients: [
-      // La pâte
-      { quantite: 100, unite: "g",       nom: { fr: "beurre doux", en: "unsalted butter", es: "mantequilla sin sal" } },
-      { quantite: 350, unite: "ml",      nom: { fr: "lait entier", en: "whole milk", es: "leche entera" } },
-      { quantite: 50,  unite: "g",       nom: { fr: "levure fraîche de boulanger", en: "fresh yeast", es: "levadura fresca de panadería" } },
-      { quantite: 0.5, unite: "c. à c.", nom: { fr: "levure chimique", en: "baking powder", es: "levadura química" } },
-      { quantite: 0.5, unite: "c. à c.", nom: { fr: "cardamome en poudre", en: "ground cardamom", es: "cardamomo molido" } },
-      { quantite: 0.5, unite: "c. à c.", nom: { fr: "sel", en: "salt", es: "sal" } },
-      { quantite: 75,  unite: "g",       nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
-      { quantite: 600, unite: "g",       nom: { fr: "farine de blé (environ)", en: "wheat flour (roughly)", es: "harina de trigo (aproximadamente)" } },
-      // Pour dorer
-      { quantite: 1,   unite: "",        nom: { fr: "œuf battu (pour dorer)", en: "beaten egg (for glazing)", es: "huevo batido (para pintar)" } },
-      // La garniture
-      { quantite: 300, unite: "ml",      nom: { fr: "crème pâtissière à la vanille, pour la garniture", en: "vanilla custard, for the filling", es: "crema pastelera de vainilla, para el relleno" } },
-      // Le glaçage
-      { quantite: 200, unite: "ml",      nom: { fr: "sucre glace, pour le glaçage (environ 120 g)", en: "icing sugar, for the icing (about 120 g)", es: "azúcar glas, para el glaseado (unos 120 g)" } },
-      { quantite: 2,   unite: "c. à c.", nom: { fr: "blanc d'œuf, pour le glaçage (environ)", en: "egg white, for the icing (roughly)", es: "clara de huevo, para el glaseado (aproximadamente)" } },
-      { quantite: 2,   unite: "c. à c.", nom: { fr: "eau, pour le glaçage (environ)", en: "water, for the icing (roughly)", es: "agua, para el glaseado (aproximadamente)" } },
-      // Pour enrober
-      { quantite: 200, unite: "ml",      nom: { fr: "noix de coco râpée, pour enrober (environ 70 g)", en: "desiccated coconut, for coating (about 70 g)", es: "coco rallado, para rebozar (unos 70 g)" } }
-    ],
-    etapes: {
-      fr: [
-        "Faire fondre le beurre et ajouter le lait. Délayer la levure fraîche dans ce mélange tiède.",
-        "Ajouter le sucre, les 2/3 de la farine, la levure chimique, le sel et la cardamome. Bien mélanger jusqu'à obtenir une pâte lisse. Ajouter petit à petit le reste de la farine jusqu'à ce que la pâte soit souple et lisse. Laisser lever environ 30 minutes, jusqu'à ce qu'elle double de volume.",
-        "Rouler la pâte en un long boudin et le couper en 12 à 16 morceaux. Former une boule avec chaque morceau. Laisser lever à nouveau environ 15 minutes.",
-        "Préchauffer le four à 225 °C.",
-        "Faire un creux au centre de chaque petit pain et le remplir de crème pâtissière. Badigeonner d'œuf battu et cuire 12 à 15 minutes. Laisser refroidir sur une grille.",
-        "Préparer le glaçage en mélangeant le sucre glace avec un peu de blanc d'œuf jusqu'à obtenir une pâte épaisse (ajouter un peu d'eau froide si elle est trop épaisse). Étaler le glaçage sur les petits pains refroidis, puis les tremper dans la noix de coco râpée."
-      ],
-      en: [
-        "Melt the butter and add the milk. Dissolve the fresh yeast in this lukewarm mixture.",
-        "Add the sugar, two thirds of the flour, the baking powder, the salt and the cardamom. Mix well until you have a smooth dough. Gradually add the rest of the flour until the dough is soft and smooth. Leave to rise for about 30 minutes, until doubled in size.",
-        "Roll the dough into a long sausage and cut it into 12 to 16 pieces. Shape each piece into a ball. Leave to rise again for about 15 minutes.",
-        "Preheat the oven to 225 °C.",
-        "Make a hollow in the middle of each bun and fill it with custard. Brush with beaten egg and bake for 12 to 15 minutes. Leave to cool on a wire rack.",
-        "Make the icing by mixing the icing sugar with a little egg white until you get a thick paste (add a little cold water if it's too thick). Spread the icing over the cooled buns, then dip them in the desiccated coconut."
-      ],
-      es: [
-        "Derretir la mantequilla y añadir la leche. Disolver la levadura fresca en esta mezcla tibia.",
-        "Añadir el azúcar, 2/3 de la harina, la levadura química, la sal y el cardamomo. Mezclar bien hasta obtener una masa lisa. Añadir poco a poco el resto de la harina hasta que la masa quede suave y lisa. Dejar levar unos 30 minutos, hasta que doble su volumen.",
-        "Formar un cilindro largo con la masa y cortarlo en 12 a 16 trozos. Hacer una bola con cada trozo. Dejar levar de nuevo unos 15 minutos.",
-        "Precalentar el horno a 225 °C.",
-        "Hacer un hueco en el centro de cada bollo y rellenarlo con crema pastelera. Pintar con huevo batido y hornear de 12 a 15 minutos. Dejar enfriar sobre una rejilla.",
-        "Preparar el glaseado mezclando el azúcar glas con un poco de clara de huevo hasta obtener una pasta espesa (añadir un poco de agua fría si está demasiado espesa). Extender el glaseado sobre los bollos fríos y luego pasarlos por el coco rallado."
-      ]
-    },
-    occasions: {
-      fr: "C'est une petite douceur qu'on mange sans occasion particulière, juste pour se faire plaisir. On en trouve très facilement : en Norvège, il est courant de les acheter à la boulangerie.",
-      en: "It's a little treat people eat for no particular occasion, just because it's nice. They're very easy to find: in Norway, people often buy them at the bakery.",
-      es: "Es un pequeño capricho que se come sin ninguna ocasión especial, solo por darse un gusto. Se encuentran con mucha facilidad: en Noruega es habitual comprarlos en la panadería."
-    },
-    funFacts: {
-      fr: [
-        "« Skole » veut dire « école » en norvégien : les skoleboller sont donc littéralement des « petits pains de l'école » !",
-        "Ils sont apparus en Norvège dans les années 1950, juste après la Seconde Guerre mondiale. On voulait donner aux écoliers des aliments riches en énergie, et ces petits pains étaient à la fois bon marché et bien nourrissants."
-      ],
-      en: [
-        "“Skole” means “school” in Norwegian: so skoleboller are literally “school buns”!",
-        "They appeared in Norway in the 1950s, just after the Second World War. People wanted to give schoolchildren energy-rich food, and these buns were both cheap and filling."
-      ],
-      es: [
-        "«Skole» significa «escuela» en noruego: ¡así que los skoleboller son literalmente «bollos de la escuela»!",
-        "Aparecieron en Noruega en los años 50, justo después de la Segunda Guerra Mundial. Se quería dar a los escolares alimentos ricos en energía, y estos bollos eran a la vez baratos y muy nutritivos."
-      ]
-    },
     conseils: {
       fr: [
         "Prends le train de Flåm (Flåmsbana) depuis Myrdal : en une petite heure, il descend entre montagnes et cascades jusqu'au fjord. Enchaîne avec une croisière sur le Nærøyfjord, classé à l'UNESCO !",
@@ -574,7 +537,514 @@ const RECETTES = [
         "Gracias al «allemannsretten» (el derecho de acceso a la naturaleza), puedes plantar tu tienda gratis casi en cualquier lugar de la naturaleza, a al menos 150 m de las casas, durante dos noches en el mismo sitio.",
         "Noruega es cara: llena tu cantimplora en el grifo (el agua es excelente) y haz la compra en Rema 1000 o Kiwi. Y después de comer en casa de alguien, di «Takk for maten!» (gracias por la comida): siempre gusta."
       ]
-    }
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+      {
+        plat: "Skoleboller",
+        platTraduction: { fr: "petits pains de l'école", en: "school buns", es: "bollos de la escuela" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "1 h à 1 h 30", en: "1 hr to 1 hr 30 min", es: "De 1 h a 1 h 30 min" },
+        difficulte: "facile",
+        photo: "",                    // pas encore de photo du plat
+        etudiant: "Iselin",
+        ville: "",                    // pas de ville précisée (seulement la Norvège)
+        phrasePerso: "",
+        photoEtudiant: "",
+        motsCles: ["farine", "lait", "œuf"],
+        personnes: 14,                // environ 14 petits pains
+        ingredients: [
+          // La pâte
+          { quantite: 100, unite: "g",       nom: { fr: "beurre doux", en: "unsalted butter", es: "mantequilla sin sal" } },
+          { quantite: 350, unite: "ml",      nom: { fr: "lait entier", en: "whole milk", es: "leche entera" } },
+          { quantite: 50,  unite: "g",       nom: { fr: "levure fraîche de boulanger", en: "fresh yeast", es: "levadura fresca de panadería" } },
+          { quantite: 0.5, unite: "c. à c.", nom: { fr: "levure chimique", en: "baking powder", es: "levadura química" } },
+          { quantite: 0.5, unite: "c. à c.", nom: { fr: "cardamome en poudre", en: "ground cardamom", es: "cardamomo molido" } },
+          { quantite: 0.5, unite: "c. à c.", nom: { fr: "sel", en: "salt", es: "sal" } },
+          { quantite: 75,  unite: "g",       nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 600, unite: "g",       nom: { fr: "farine de blé (environ)", en: "wheat flour (roughly)", es: "harina de trigo (aproximadamente)" } },
+          // Pour dorer
+          { quantite: 1,   unite: "",        nom: { fr: "œuf battu (pour dorer)", en: "beaten egg (for glazing)", es: "huevo batido (para pintar)" } },
+          // La garniture
+          { quantite: 300, unite: "ml",      nom: { fr: "crème pâtissière à la vanille, pour la garniture", en: "vanilla custard, for the filling", es: "crema pastelera de vainilla, para el relleno" } },
+          // Le glaçage
+          { quantite: 200, unite: "ml",      nom: { fr: "sucre glace, pour le glaçage (environ 120 g)", en: "icing sugar, for the icing (about 120 g)", es: "azúcar glas, para el glaseado (unos 120 g)" } },
+          { quantite: 2,   unite: "c. à c.", nom: { fr: "blanc d'œuf, pour le glaçage (environ)", en: "egg white, for the icing (roughly)", es: "clara de huevo, para el glaseado (aproximadamente)" } },
+          { quantite: 2,   unite: "c. à c.", nom: { fr: "eau, pour le glaçage (environ)", en: "water, for the icing (roughly)", es: "agua, para el glaseado (aproximadamente)" } },
+          // Pour enrober
+          { quantite: 200, unite: "ml",      nom: { fr: "noix de coco râpée, pour enrober (environ 70 g)", en: "desiccated coconut, for coating (about 70 g)", es: "coco rallado, para rebozar (unos 70 g)" } }
+        ],
+        etapes: {
+          fr: [
+            "Faire fondre le beurre et ajouter le lait. Délayer la levure fraîche dans ce mélange tiède.",
+            "Ajouter le sucre, les 2/3 de la farine, la levure chimique, le sel et la cardamome. Bien mélanger jusqu'à obtenir une pâte lisse. Ajouter petit à petit le reste de la farine jusqu'à ce que la pâte soit souple et lisse. Laisser lever environ 30 minutes, jusqu'à ce qu'elle double de volume.",
+            "Rouler la pâte en un long boudin et le couper en 12 à 16 morceaux. Former une boule avec chaque morceau. Laisser lever à nouveau environ 15 minutes.",
+            "Préchauffer le four à 225 °C.",
+            "Faire un creux au centre de chaque petit pain et le remplir de crème pâtissière. Badigeonner d'œuf battu et cuire 12 à 15 minutes. Laisser refroidir sur une grille.",
+            "Préparer le glaçage en mélangeant le sucre glace avec un peu de blanc d'œuf jusqu'à obtenir une pâte épaisse (ajouter un peu d'eau froide si elle est trop épaisse). Étaler le glaçage sur les petits pains refroidis, puis les tremper dans la noix de coco râpée."
+          ],
+          en: [
+            "Melt the butter and add the milk. Dissolve the fresh yeast in this lukewarm mixture.",
+            "Add the sugar, two thirds of the flour, the baking powder, the salt and the cardamom. Mix well until you have a smooth dough. Gradually add the rest of the flour until the dough is soft and smooth. Leave to rise for about 30 minutes, until doubled in size.",
+            "Roll the dough into a long sausage and cut it into 12 to 16 pieces. Shape each piece into a ball. Leave to rise again for about 15 minutes.",
+            "Preheat the oven to 225 °C.",
+            "Make a hollow in the middle of each bun and fill it with custard. Brush with beaten egg and bake for 12 to 15 minutes. Leave to cool on a wire rack.",
+            "Make the icing by mixing the icing sugar with a little egg white until you get a thick paste (add a little cold water if it's too thick). Spread the icing over the cooled buns, then dip them in the desiccated coconut."
+          ],
+          es: [
+            "Derretir la mantequilla y añadir la leche. Disolver la levadura fresca en esta mezcla tibia.",
+            "Añadir el azúcar, 2/3 de la harina, la levadura química, la sal y el cardamomo. Mezclar bien hasta obtener una masa lisa. Añadir poco a poco el resto de la harina hasta que la masa quede suave y lisa. Dejar levar unos 30 minutos, hasta que doble su volumen.",
+            "Formar un cilindro largo con la masa y cortarlo en 12 a 16 trozos. Hacer una bola con cada trozo. Dejar levar de nuevo unos 15 minutos.",
+            "Precalentar el horno a 225 °C.",
+            "Hacer un hueco en el centro de cada bollo y rellenarlo con crema pastelera. Pintar con huevo batido y hornear de 12 a 15 minutos. Dejar enfriar sobre una rejilla.",
+            "Preparar el glaseado mezclando el azúcar glas con un poco de clara de huevo hasta obtener una pasta espesa (añadir un poco de agua fría si está demasiado espesa). Extender el glaseado sobre los bollos fríos y luego pasarlos por el coco rallado."
+          ]
+        },
+        occasions: {
+          fr: "C'est une petite douceur qu'on mange sans occasion particulière, juste pour se faire plaisir. On en trouve très facilement : en Norvège, il est courant de les acheter à la boulangerie.",
+          en: "It's a little treat people eat for no particular occasion, just because it's nice. They're very easy to find: in Norway, people often buy them at the bakery.",
+          es: "Es un pequeño capricho que se come sin ninguna ocasión especial, solo por darse un gusto. Se encuentran con mucha facilidad: en Noruega es habitual comprarlos en la panadería."
+        },
+        funFacts: {
+          fr: [
+            "« Skole » veut dire « école » en norvégien : les skoleboller sont donc littéralement des « petits pains de l'école » !",
+            "Ils sont apparus en Norvège dans les années 1950, juste après la Seconde Guerre mondiale. On voulait donner aux écoliers des aliments riches en énergie, et ces petits pains étaient à la fois bon marché et bien nourrissants."
+          ],
+          en: [
+            "“Skole” means “school” in Norwegian: so skoleboller are literally “school buns”!",
+            "They appeared in Norway in the 1950s, just after the Second World War. People wanted to give schoolchildren energy-rich food, and these buns were both cheap and filling."
+          ],
+          es: [
+            "«Skole» significa «escuela» en noruego: ¡así que los skoleboller son literalmente «bollos de la escuela»!",
+            "Aparecieron en Noruega en los años 50, justo después de la Segunda Guerra Mundial. Se quería dar a los escolares alimentos ricos en energía, y estos bollos eran a la vez baratos y muy nutritivos."
+          ]
+        }
+      }
+    ]
+  },
+
+  /* ---------------------- TURQUIE ---------------------- */
+  {
+    code: "792",
+    pays: { fr: "Turquie", en: "Turkey", es: "Turquía" },
+    couleur: "bougainvillier",
+    bonjour: "Merhaba!",
+    bonjourPrononciation: "",
+    conseils: {
+      fr: [
+        "Lève-toi avant l'aube à Göreme, en Cappadoce (au cœur de l'Anatolie) : des dizaines de montgolfières s'élèvent au-dessus des cheminées de fées. Même sans monter dedans, le spectacle est gratuit depuis les collines !",
+        "On t'offrira du « çay » (thé) partout, servi dans de petits verres en forme de tulipe : accepte-le, c'est une marque d'hospitalité, et réponds « Teşekkür ederim » (merci).",
+        "À Istanbul, prends une carte Istanbulkart aux distributeurs des stations : elle marche dans le métro, le tram, les bus et même les ferrys pour traverser le Bosphore. Et viens plutôt au printemps ou en automne, quand il fait doux."
+      ],
+      en: [
+        "Get up before dawn in Göreme, in Cappadocia (in the heart of Anatolia): dozens of hot-air balloons rise above the fairy chimneys. Even without going up in one, the show is free from the hills!",
+        "You'll be offered “çay” (tea) everywhere, served in small tulip-shaped glasses: accept it, it's a sign of hospitality, and reply “Teşekkür ederim” (thank you).",
+        "In Istanbul, get an Istanbulkart from the machines in the stations: it works on the metro, trams, buses and even the ferries across the Bosphorus. And come in spring or autumn, when it's mild."
+      ],
+      es: [
+        "Madruga en Göreme, en Capadocia (en el corazón de Anatolia): decenas de globos se elevan sobre las chimeneas de hadas. ¡Aunque no subas a uno, el espectáculo es gratis desde las colinas!",
+        "Te ofrecerán «çay» (té) en todas partes, servido en vasitos con forma de tulipán: acéptalo, es una muestra de hospitalidad, y responde «Teşekkür ederim» (gracias).",
+        "En Estambul, saca una Istanbulkart en las máquinas de las estaciones: sirve en el metro, el tranvía, los autobuses e incluso los ferris para cruzar el Bósforo. Y ven mejor en primavera o en otoño, cuando el tiempo es suave."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Recette 1 : Hünkâr Beğendi ----- */
+      {
+        plat: "Hünkâr Beğendi",
+        platTraduction: { fr: "le délice du sultan", en: "the sultan's delight", es: "el deleite del sultán" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: { fr: "1 h 10 à 1 h 25", en: "1 hr 10 to 1 hr 25 min", es: "De 1 h 10 a 1 h 25 min" },
+        difficulte: "intermédiaire",
+        photo: "",
+
+        etudiant: "Sümeyye",
+        ville: "",                    // pas de ville précisée
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["viande", "aubergine", "oignon", "tomate", "lait", "fromage", "farine"],
+
+        personnes: 4,
+        ingredients: [
+          { titre: { fr: "Pour la viande", en: "For the meat", es: "Para la carne" } },
+          { quantite: 500,  unite: "g",       nom: { fr: "agneau ou bœuf coupé en dés", en: "diced lamb or beef", es: "cordero o ternera en dados" } },
+          { quantite: 1,    unite: "",        nom: { fr: "oignon", en: "onion", es: "cebolla" } },
+          { quantite: 2,    unite: "",        nom: { fr: "tomates", en: "tomatoes", es: "tomates" } },
+          { quantite: 1,    unite: "c. à s.", nom: { fr: "concentré de tomate", en: "tomato paste", es: "concentrado de tomate" } },
+          { quantite: 2,    unite: "c. à s.", nom: { fr: "huile végétale", en: "vegetable oil", es: "aceite vegetal" } },
+          { quantite: null, unite: "",        nom: { fr: "sel, poivre noir et thym", en: "salt, black pepper and thyme", es: "sal, pimienta negra y tomillo" } },
+          { quantite: 250,  unite: "ml",      nom: { fr: "eau chaude (jusqu'au double si besoin)", en: "hot water (up to twice as much if needed)", es: "agua caliente (hasta el doble si hace falta)" } },
+          { titre: { fr: "Pour la purée d'aubergines", en: "For the aubergine purée", es: "Para el puré de berenjena" } },
+          { quantite: 3,    unite: "",        nom: { fr: "grosses aubergines", en: "large aubergines", es: "berenjenas grandes" } },
+          { quantite: 2,    unite: "c. à s.", nom: { fr: "beurre", en: "butter", es: "mantequilla" } },
+          { quantite: 2,    unite: "c. à s.", nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 360,  unite: "ml",      nom: { fr: "lait", en: "milk", es: "leche" } },
+          { quantite: 100,  unite: "g",       nom: {
+            fr: "fromage râpé (de préférence du kaşar, un fromage turc ; sinon un fromage doux à pâte pressée)",
+            en: "grated cheese (ideally kaşar, a Turkish cheese; otherwise a mild semi-hard cheese)",
+            es: "queso rallado (mejor kaşar, un queso turco; si no, un queso suave de pasta prensada)"
+          } },
+          { quantite: null, unite: "",        nom: { fr: "sel et poivre noir", en: "salt and black pepper", es: "sal y pimienta negra" } }
+        ],
+        etapes: {
+          fr: [
+            "Faire griller les aubergines jusqu'à ce que la peau soit noircie et la chair bien fondante.",
+            "Peler les aubergines et hacher finement la chair.",
+            "Faire fondre le beurre dans une casserole, ajouter la farine et cuire quelques minutes.",
+            "Verser le lait petit à petit sans arrêter de remuer. Ajouter les aubergines grillées.",
+            "Incorporer le fromage râpé, le sel et le poivre jusqu'à obtenir une purée crémeuse.",
+            "Dans une autre poêle, faire cuire la viande avec les oignons hachés.",
+            "Ajouter le concentré de tomate, les tomates, les épices et l'eau chaude.",
+            "Laisser mijoter jusqu'à ce que la viande soit bien tendre.",
+            "Servir la viande sur la purée d'aubergines chaude."
+          ],
+          en: [
+            "Grill the aubergines until the skin is charred and the flesh is very soft.",
+            "Peel the aubergines and finely chop the flesh.",
+            "Melt the butter in a saucepan, add the flour and cook for a few minutes.",
+            "Pour in the milk little by little, stirring all the time. Add the grilled aubergines.",
+            "Stir in the grated cheese, salt and pepper until you have a creamy purée.",
+            "In another pan, cook the meat with the chopped onions.",
+            "Add the tomato paste, the tomatoes, the spices and the hot water.",
+            "Leave to simmer until the meat is very tender.",
+            "Serve the meat on top of the hot aubergine purée."
+          ],
+          es: [
+            "Asar las berenjenas hasta que la piel esté negra y la carne bien tierna.",
+            "Pelar las berenjenas y picar finamente la carne.",
+            "Derretir la mantequilla en un cazo, añadir la harina y cocinar unos minutos.",
+            "Verter la leche poco a poco sin dejar de remover. Añadir las berenjenas asadas.",
+            "Incorporar el queso rallado, la sal y la pimienta hasta obtener un puré cremoso.",
+            "En otra sartén, cocinar la carne con las cebollas picadas.",
+            "Añadir el concentrado de tomate, los tomates, las especias y el agua caliente.",
+            "Dejar cocer a fuego lento hasta que la carne esté muy tierna.",
+            "Servir la carne sobre el puré de berenjena caliente."
+          ]
+        },
+        occasions: {
+          fr: "On le sert traditionnellement lors des dîners de fête, des célébrations et pour accueillir des invités importants. C'est un plat associé à la cuisine des palais ottomans.",
+          en: "It's traditionally served at festive dinners, celebrations and to welcome important guests. It's a dish associated with the cuisine of the Ottoman palaces.",
+          es: "Se sirve tradicionalmente en cenas de fiesta, celebraciones y para recibir a invitados importantes. Es un plato asociado a la cocina de los palacios otomanos."
+        },
+        funFacts: {
+          fr: [
+            "Son nom signifie littéralement « le sultan l'a aimé » : c'est l'un des plats les plus célèbres de la cuisine ottomane.",
+            "Selon une histoire populaire, il aurait été préparé pour un sultan ottoman et serait devenu l'un de ses plats préférés. Une autre version le relie à la visite de l'impératrice française Eugénie à la cour ottomane… mais aucune des deux n'est vraiment confirmée par les documents historiques !"
+          ],
+          en: [
+            "Its name literally means “the sultan liked it”: it's one of the most famous dishes of Ottoman cuisine.",
+            "According to a popular story, it was made for an Ottoman sultan and became one of his favourite dishes. Another version links it to the French Empress Eugénie's visit to the Ottoman court… but neither story is really confirmed by historical documents!"
+          ],
+          es: [
+            "Su nombre significa literalmente «al sultán le gustó»: es uno de los platos más famosos de la cocina otomana.",
+            "Según una historia popular, se preparó para un sultán otomano y se convirtió en uno de sus platos favoritos. Otra versión lo relaciona con la visita de la emperatriz francesa Eugenia a la corte otomana… ¡pero ninguna de las dos está realmente confirmada por los documentos históricos!"
+          ]
+        }
+      },
+
+      /* ----- Recette 2 : Keşkek ----- */
+      {
+        plat: "Keşkek",
+        platTraduction: { fr: "blé et viande mijotés d'Anatolie", en: "Anatolian slow-cooked wheat and meat", es: "trigo y carne guisados de Anatolia" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: {
+          fr: "2 h 15 à 3 h (+ trempage du blé la veille)",
+          en: "2 hr 15 to 3 hr (+ soaking the wheat the day before)",
+          es: "De 2 h 15 a 3 h (+ remojo del trigo la víspera)"
+        },
+        difficulte: "difficile",
+        photo: "",
+
+        etudiant: "Sümeyye",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["viande", "poulet", "oignon", "piment"],
+
+        personnes: 5,                 // de 4 à 6 personnes
+        ingredients: [
+          { quantite: 380,  unite: "g",       nom: { fr: "blé, de préférence décortiqué", en: "wheat, ideally hulled", es: "trigo, mejor pelado" } },
+          { quantite: 450,  unite: "g",       nom: { fr: "agneau ou poulet", en: "lamb or chicken", es: "cordero o pollo" } },
+          { quantite: 1,    unite: "",        nom: { fr: "oignon", en: "onion", es: "cebolla" } },
+          { quantite: 1.2,  unite: "l",       nom: { fr: "eau chaude (un peu plus si besoin)", en: "hot water (a little more if needed)", es: "agua caliente (un poco más si hace falta)" } },
+          { quantite: null, unite: "",        nom: { fr: "sel et poivre noir", en: "salt and black pepper", es: "sal y pimienta negra" } },
+          { titre: { fr: "Pour la finition", en: "To finish", es: "Para terminar" } },
+          { quantite: 3,    unite: "c. à s.", nom: { fr: "beurre", en: "butter", es: "mantequilla" } },
+          { quantite: 1,    unite: "c. à c.", nom: { fr: "piment en flocons ou paprika", en: "chilli flakes or paprika", es: "guindilla en copos o pimentón" } }
+        ],
+        etapes: {
+          fr: [
+            "La veille : laver le blé et le laisser tremper dans l'eau toute la nuit.",
+            "Mettre le blé et la viande dans une grande marmite.",
+            "Ajouter l'oignon haché, le sel et l'eau chaude.",
+            "Laisser cuire doucement jusqu'à ce que le blé et la viande soient très tendres.",
+            "Retirer les os et effilocher la viande.",
+            "Mélanger et écraser ensemble le blé et la viande jusqu'à obtenir une texture épaisse et crémeuse.",
+            "Faire fondre le beurre dans une petite poêle et ajouter le piment.",
+            "Verser le beurre fondu sur le keşkek juste avant de servir."
+          ],
+          en: [
+            "The day before: wash the wheat and leave it to soak in water overnight.",
+            "Put the wheat and the meat in a large pot.",
+            "Add the chopped onion, the salt and the hot water.",
+            "Cook gently until the wheat and the meat are very tender.",
+            "Remove the bones and shred the meat.",
+            "Mix and mash the wheat and meat together until thick and creamy.",
+            "Melt the butter in a small pan and add the chilli.",
+            "Pour the melted butter over the keşkek just before serving."
+          ],
+          es: [
+            "La víspera: lavar el trigo y dejarlo en remojo en agua toda la noche.",
+            "Poner el trigo y la carne en una olla grande.",
+            "Añadir la cebolla picada, la sal y el agua caliente.",
+            "Dejar cocer a fuego suave hasta que el trigo y la carne estén muy tiernos.",
+            "Quitar los huesos y deshilachar la carne.",
+            "Mezclar y machacar juntos el trigo y la carne hasta obtener una textura espesa y cremosa.",
+            "Derretir la mantequilla en una sartén pequeña y añadir la guindilla.",
+            "Verter la mantequilla derretida sobre el keşkek justo antes de servir."
+          ]
+        },
+        occasions: {
+          fr: "On le prépare pour les mariages, les fêtes religieuses, les festivals et les grandes réunions de famille. Dans la culture turque, il symbolise la solidarité, l'entraide et le partage : lors des mariages traditionnels en Anatolie, voisins, familles et amis se réunissent pour le préparer tous ensemble.",
+          en: "It's made for weddings, religious holidays, festivals and big family gatherings. In Turkish culture, it stands for solidarity, mutual help and sharing: at traditional weddings in Anatolia, neighbours, families and friends get together to make it all at once.",
+          es: "Se prepara para las bodas, las fiestas religiosas, los festivales y las grandes reuniones familiares. En la cultura turca simboliza la solidaridad, la ayuda mutua y el compartir: en las bodas tradicionales de Anatolia, vecinos, familias y amigos se reúnen para prepararlo todos juntos."
+        },
+        funFacts: {
+          fr: [
+            "C'est l'un des plus anciens plats d'Anatolie, surtout dans les régions de l'Égée, de l'Anatolie centrale et de la mer Noire. Dans les villages, on le cuisine dans d'énormes chaudrons, puis on bat le blé et la viande avec des outils en bois jusqu'à ce qu'ils deviennent crémeux.",
+            "En 2011, la tradition cérémonielle du keşkek a été inscrite par l'UNESCO au patrimoine culturel immatériel de l'humanité, pour la façon dont elle rassemble les gens."
+          ],
+          en: [
+            "It's one of the oldest dishes in Anatolia, especially in the Aegean, Central Anatolia and Black Sea regions. In villages, it's cooked in huge cauldrons, then the wheat and meat are pounded with wooden tools until they turn creamy.",
+            "In 2011, the ceremonial keşkek tradition was added by UNESCO to the Intangible Cultural Heritage of Humanity, for the way it brings people together."
+          ],
+          es: [
+            "Es uno de los platos más antiguos de Anatolia, sobre todo en las regiones del Egeo, Anatolia central y el mar Negro. En los pueblos se cocina en enormes calderos y luego se golpean el trigo y la carne con utensilios de madera hasta que quedan cremosos.",
+            "En 2011, la tradición ceremonial del keşkek fue inscrita por la UNESCO en el Patrimonio Cultural Inmaterial de la Humanidad, por la forma en que reúne a la gente."
+          ]
+        }
+      },
+
+      /* ----- Recette 3 : İçli köfte ----- */
+      {
+        plat: "İçli köfte",
+        platTraduction: { fr: "croquettes de boulgour farcies", en: "stuffed bulgur croquettes", es: "croquetas de bulgur rellenas" },
+        categorie: "entrée",
+        gout: "salé",
+        vegetarien: false,
+        temps: { fr: "1 h à 1 h 20", en: "1 hr to 1 hr 20 min", es: "De 1 h a 1 h 20 min" },
+        difficulte: "difficile",
+        photo: "",
+
+        etudiant: "Sümeyye",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["viande", "oignon", "œuf", "farine", "piment"],
+
+        personnes: 5,                 // de 4 à 6 personnes
+        ingredients: [
+          { titre: { fr: "Pour l'enveloppe", en: "For the shell", es: "Para la masa" } },
+          { quantite: 350,  unite: "g",       nom: { fr: "boulgour fin", en: "fine bulgur", es: "bulgur fino" } },
+          { quantite: 170,  unite: "g",       nom: { fr: "semoule", en: "semolina", es: "sémola" } },
+          { quantite: 1,    unite: "",        nom: { fr: "œuf", en: "egg", es: "huevo" } },
+          { quantite: 2,    unite: "c. à s.", nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 1,    unite: "c. à s.", nom: { fr: "pâte de piment rouge (biber salçası)", en: "red pepper paste (biber salçası)", es: "pasta de pimiento rojo (biber salçası)" } },
+          { quantite: null, unite: "",        nom: { fr: "sel, cumin et poivre noir", en: "salt, cumin and black pepper", es: "sal, comino y pimienta negra" } },
+          { quantite: null, unite: "",        nom: { fr: "eau tiède", en: "lukewarm water", es: "agua tibia" } },
+          { titre: { fr: "Pour la farce", en: "For the filling", es: "Para el relleno" } },
+          { quantite: 300,  unite: "g",       nom: { fr: "bœuf ou agneau haché", en: "minced beef or lamb", es: "carne picada de ternera o cordero" } },
+          { quantite: 2,    unite: "",        nom: { fr: "oignons", en: "onions", es: "cebollas" } },
+          { quantite: 50,   unite: "g",       nom: { fr: "noix concassées", en: "crushed walnuts", es: "nueces troceadas" } },
+          { quantite: 2,    unite: "c. à s.", nom: { fr: "beurre", en: "butter", es: "mantequilla" } },
+          { quantite: null, unite: "",        nom: { fr: "sel, poivre noir et piment en flocons", en: "salt, black pepper and chilli flakes", es: "sal, pimienta negra y guindilla en copos" } },
+          { quantite: null, unite: "",        nom: { fr: "persil frais (facultatif)", en: "fresh parsley (optional)", es: "perejil fresco (opcional)" } }
+        ],
+        etapes: {
+          fr: [
+            "Mettre le boulgour et la semoule dans un grand saladier.",
+            "Ajouter de l'eau tiède et laisser gonfler.",
+            "Hacher finement les oignons et les faire revenir dans le beurre.",
+            "Ajouter la viande hachée et bien la cuire.",
+            "Ajouter les noix et les épices, puis laisser refroidir la farce.",
+            "Ajouter au boulgour l'œuf, la farine, la pâte de piment et les épices.",
+            "Pétrir jusqu'à obtenir une pâte souple et facile à travailler.",
+            "Prendre de petites portions de pâte et les creuser avec les doigts pour former des coques ovales.",
+            "Remplir chaque coque de farce et refermer délicatement l'ouverture.",
+            "Faire frire les köfte jusqu'à ce qu'elles soient bien dorées. Autre possibilité : les cuire dans de l'eau salée bouillante."
+          ],
+          en: [
+            "Put the bulgur and semolina in a large bowl.",
+            "Add lukewarm water and leave to swell.",
+            "Finely chop the onions and fry them in the butter.",
+            "Add the minced meat and cook it through.",
+            "Add the walnuts and spices, then leave the filling to cool.",
+            "Add the egg, flour, pepper paste and spices to the bulgur.",
+            "Knead until you have a soft dough that's easy to work with.",
+            "Take small pieces of dough and hollow them out with your fingers to make oval shells.",
+            "Fill each shell with stuffing and carefully close the opening.",
+            "Fry the köfte until golden brown. Or, if you prefer, cook them in boiling salted water."
+          ],
+          es: [
+            "Poner el bulgur y la sémola en un bol grande.",
+            "Añadir agua tibia y dejar que se hinche.",
+            "Picar finamente las cebollas y sofreírlas en la mantequilla.",
+            "Añadir la carne picada y cocinarla bien.",
+            "Añadir las nueces y las especias, y dejar enfriar el relleno.",
+            "Añadir al bulgur el huevo, la harina, la pasta de pimiento y las especias.",
+            "Amasar hasta obtener una masa suave y fácil de trabajar.",
+            "Tomar pequeñas porciones de masa y ahuecarlas con los dedos para formar cáscaras ovaladas.",
+            "Rellenar cada cáscara y cerrar con cuidado la abertura.",
+            "Freír las köfte hasta que estén bien doradas. Otra opción: cocerlas en agua hirviendo con sal."
+          ]
+        },
+        occasions: {
+          fr: "On les prépare souvent en famille, surtout pendant les fêtes et les célébrations : chacun a son rôle, préparer la pâte, cuire la farce ou façonner les croquettes. La recette se transmet souvent de mère en fille et de grand-mère en petite-fille.",
+          en: "They're often made as a family, especially during holidays and celebrations: everyone has a job, making the dough, cooking the filling or shaping the croquettes. The recipe is often passed down from mother to daughter and from grandmother to granddaughter.",
+          es: "Se suelen preparar en familia, sobre todo en las fiestas y celebraciones: cada uno tiene su tarea, hacer la masa, cocinar el relleno o dar forma a las croquetas. La receta suele pasar de madre a hija y de abuela a nieta."
+        },
+        funFacts: {
+          fr: [
+            "« İçli köfte » veut dire littéralement « boulette farcie ». Elles sont surtout populaires dans le sud-est et l'est de l'Anatolie.",
+            "Les réussir demande de la patience et de l'adresse : il faut former une coque de boulgour très fine, la remplir et la refermer sans la casser ! Selon les régions, on les fait frire jusqu'à ce qu'elles soient dorées et croustillantes, ou on les fait bouillir."
+          ],
+          en: [
+            "“İçli köfte” literally means “stuffed meatball”. They're especially popular in south-eastern and eastern Anatolia.",
+            "Getting them right takes patience and skill: you have to shape a very thin bulgur shell, fill it and close it without breaking it! Depending on the region, they're fried until golden and crispy, or boiled."
+          ],
+          es: [
+            "«İçli köfte» significa literalmente «albóndiga rellena». Son muy populares sobre todo en el sureste y el este de Anatolia.",
+            "Que salgan bien requiere paciencia y habilidad: ¡hay que formar una cáscara de bulgur muy fina, rellenarla y cerrarla sin que se rompa! Según la región, se fríen hasta que quedan doradas y crujientes, o se hierven."
+          ]
+        }
+      },
+
+      /* ----- Recette 4 : Yaprak sarma ----- */
+      {
+        plat: "Yaprak sarma",
+        platTraduction: { fr: "feuilles de vigne farcies", en: "stuffed vine leaves", es: "hojas de parra rellenas" },
+        categorie: "entrée",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "1 h 25 à 1 h 50", en: "1 hr 25 to 1 hr 50 min", es: "De 1 h 25 a 1 h 50 min" },
+        difficulte: "difficile",
+        photo: "",
+
+        etudiant: "Sümeyye",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["riz", "oignon", "olive", "citron", "tomate"],
+
+        personnes: 5,                 // de 4 à 6 personnes
+        ingredients: [
+          { quantite: 350,  unite: "g",       nom: { fr: "feuilles de vigne en saumure", en: "vine leaves in brine", es: "hojas de parra en salmuera" } },
+          { quantite: 300,  unite: "g",       nom: { fr: "riz", en: "rice", es: "arroz" } },
+          { quantite: 2,    unite: "",        nom: { fr: "oignons", en: "onions", es: "cebollas" } },
+          { quantite: 120,  unite: "ml",      nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
+          { quantite: 1,    unite: "c. à s.", nom: { fr: "concentré de tomate", en: "tomato paste", es: "concentrado de tomate" } },
+          { quantite: null, unite: "",        nom: { fr: "persil et aneth frais", en: "fresh parsley and dill", es: "perejil y eneldo frescos" } },
+          { quantite: null, unite: "",        nom: { fr: "menthe séchée", en: "dried mint", es: "hierbabuena seca" } },
+          { quantite: null, unite: "",        nom: { fr: "sel, poivre noir et piment en flocons", en: "salt, black pepper and chilli flakes", es: "sal, pimienta negra y guindilla en copos" } },
+          { quantite: 1,    unite: "",        nom: { fr: "citron", en: "lemon", es: "limón" } },
+          { quantite: 500,  unite: "ml",      nom: { fr: "eau chaude", en: "hot water", es: "agua caliente" } }
+        ],
+        etapes: {
+          fr: [
+            "Rincer les feuilles de vigne et les faire tremper dans de l'eau chaude pour enlever l'excès de sel.",
+            "Hacher finement les oignons et les faire revenir dans l'huile d'olive.",
+            "Ajouter le riz, le concentré de tomate et les épices.",
+            "Incorporer le persil, l'aneth et la menthe hachés.",
+            "Poser chaque feuille de vigne à plat, nervures vers le haut.",
+            "Mettre un peu de farce au centre de chaque feuille.",
+            "Rabattre les côtés vers l'intérieur et rouler la feuille bien serrée.",
+            "Ranger les rouleaux bien serrés dans une marmite.",
+            "Ajouter des rondelles de citron et l'eau chaude.",
+            "Laisser cuire à feu doux jusqu'à ce que le riz soit tendre."
+          ],
+          en: [
+            "Rinse the vine leaves and soak them in hot water to remove the excess salt.",
+            "Finely chop the onions and fry them in the olive oil.",
+            "Add the rice, the tomato paste and the spices.",
+            "Stir in the chopped parsley, dill and mint.",
+            "Lay each vine leaf flat, veins facing up.",
+            "Put a little filling in the middle of each leaf.",
+            "Fold the sides inwards and roll the leaf up tightly.",
+            "Pack the rolls tightly into a pot.",
+            "Add slices of lemon and the hot water.",
+            "Cook over a low heat until the rice is tender."
+          ],
+          es: [
+            "Enjuagar las hojas de parra y ponerlas en remojo en agua caliente para quitarles el exceso de sal.",
+            "Picar finamente las cebollas y sofreírlas en el aceite de oliva.",
+            "Añadir el arroz, el concentrado de tomate y las especias.",
+            "Incorporar el perejil, el eneldo y la hierbabuena picados.",
+            "Extender cada hoja de parra, con las nervaduras hacia arriba.",
+            "Poner un poco de relleno en el centro de cada hoja.",
+            "Doblar los lados hacia dentro y enrollar la hoja bien apretada.",
+            "Colocar los rollitos bien apretados en una olla.",
+            "Añadir rodajas de limón y el agua caliente.",
+            "Dejar cocer a fuego suave hasta que el arroz esté tierno."
+          ]
+        },
+        occasions: {
+          fr: "On en prépare souvent pour les fêtes religieuses, les réunions de famille et les grandes occasions. C'est un symbole d'hospitalité et de partage : on s'assoit tous ensemble pour préparer la farce et rouler chaque feuille à la main, ce qui demande beaucoup de patience.",
+          en: "They're often made for religious holidays, family gatherings and special occasions. They're a symbol of hospitality and sharing: everyone sits down together to make the filling and roll each leaf by hand, which takes a lot of patience.",
+          es: "Se suelen preparar para las fiestas religiosas, las reuniones familiares y las grandes ocasiones. Son un símbolo de hospitalidad y de compartir: todos se sientan juntos a preparar el relleno y a enrollar cada hoja a mano, lo que requiere mucha paciencia."
+        },
+        funFacts: {
+          fr: [
+            "« Sarma » vient du verbe turc « sarmak », qui veut dire « envelopper ». On trouve des plats très proches dans les Balkans, au Moyen-Orient et autour de la Méditerranée : la trace de siècles d'échanges entre les cultures de l'ancien Empire ottoman.",
+            "En Turquie, il en existe deux versions très populaires : la « zeytinyağlı sarma », au riz, aux herbes et à l'huile d'olive, servie froide (c'est celle de cette recette) ; et l'« etli sarma », avec de la viande hachée et du riz, servie chaude."
+          ],
+          en: [
+            "“Sarma” comes from the Turkish verb “sarmak”, which means “to wrap”. Very similar dishes are found in the Balkans, the Middle East and around the Mediterranean: the trace of centuries of exchanges between the cultures of the former Ottoman Empire.",
+            "In Turkey, there are two very popular versions: “zeytinyağlı sarma”, with rice, herbs and olive oil, served cold (the one in this recipe); and “etli sarma”, with minced meat and rice, served hot."
+          ],
+          es: [
+            "«Sarma» viene del verbo turco «sarmak», que significa «envolver». Hay platos muy parecidos en los Balcanes, en Oriente Próximo y alrededor del Mediterráneo: la huella de siglos de intercambios entre las culturas del antiguo Imperio otomano.",
+            "En Turquía hay dos versiones muy populares: la «zeytinyağlı sarma», con arroz, hierbas y aceite de oliva, que se sirve fría (la de esta receta); y la «etli sarma», con carne picada y arroz, que se sirve caliente."
+          ]
+        }
+      }
+
+    ]
   }
 
 ];
+
+
+/* =========================================================
+   ⚙ PARTIE TECHNIQUE (pas besoin de la modifier)
+   Les autres parties du site (recette du mois, menu, valise, quiz…)
+   ont besoin d'une liste « à plat » de toutes les recettes.
+   On la fabrique ici automatiquement à partir de PAYS : chaque recette
+   reçoit les informations de son pays (code, nom, couleur, bonjour,
+   conseils) et un identifiant unique (ex : "792-2" = 2e recette de la Turquie).
+   ========================================================= */
+const RECETTES = PAYS.flatMap((pays) =>
+  pays.recettes.map((recette, i) => ({
+    ...recette,
+    id: `${pays.code}-${i + 1}`,
+    code: pays.code,
+    pays: pays.pays,
+    couleur: pays.couleur,
+    bonjour: pays.bonjour,
+    bonjourPrononciation: pays.bonjourPrononciation,
+    conseils: pays.conseils,
+    paysDonnees: pays           // le pays complet (pour ouvrir son carnet)
+  }))
+);

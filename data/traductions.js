@@ -119,6 +119,24 @@ const TRADUCTIONS = {
   "carnet.page.3": { fr: "Préparation", en: "Method", es: "Preparación" },
   "carnet.page.4": { fr: "Autour du plat", en: "About the dish", es: "Alrededor del plato" },
   "carnet.page.5": { fr: "Conseils de voyage", en: "Travel tips", es: "Consejos de viaje" },
+  // ★ Plusieurs recettes par pays : sommaire, marque-pages, couverture du pays
+  "carnet.ariaPays": { fr: "Carnet de voyage : {pays} ({n} recettes)", en: "Travel notebook: {pays} ({n} recipes)", es: "Cuaderno de viaje: {pays} ({n} recetas)" },
+  "carnet.allerRecette": { fr: "Aller à la recette : {plat}", en: "Go to the recipe: {plat}", es: "Ir a la receta: {plat}" },
+  "carnet.marquePages": { fr: "Les recettes du carnet", en: "The recipes in this notebook", es: "Las recetas del cuaderno" },
+  "carnet.nbRecettes": {
+    fr: { un: "1 recette", autres: "{n} recettes" },
+    en: { un: "1 recipe", autres: "{n} recipes" },
+    es: { un: "1 receta", autres: "{n} recetas" }
+  },
+  "carnet.recettesDe": { fr: "Recettes de {nom}", en: "Recipes from {nom}", es: "Recetas de {nom}" },
+  "carnet.recettesDeVoyelle": { fr: "Recettes d'{nom}", en: "Recipes from {nom}", es: "Recetas de {nom}" },
+  "carnet.voirMenu": { fr: "Le menu est sur la page suivante →", en: "The menu is on the next page →", es: "El menú está en la página siguiente →" },
+  "carnet.sommaire": { fr: "Sommaire", en: "Contents", es: "Índice" },
+  "menuCarnet.titre": { fr: "Menu de {pays}", en: "A Menu from {pays}", es: "Menú de {pays}" },
+  "menuCarnet.titreVoyelle": { fr: "Menu d'{pays}", en: "A Menu from {pays}", es: "Menú de {pays}" },
+  "menuCarnet.entree": { fr: "Entrées", en: "Starters", es: "Entrantes" },
+  "menuCarnet.plat": { fr: "Plats", en: "Main courses", es: "Platos principales" },
+  "menuCarnet.dessert": { fr: "Desserts", en: "Desserts", es: "Postres" },
   "carnet.photoAVenir": { fr: "photo à venir…", en: "photo coming soon…", es: "foto próximamente…" },
   "carnet.recetteDe": { fr: "Recette de {nom}", en: "Recipe from {nom}", es: "Receta de {nom}" },
   // (le même, devant un prénom qui commence par une voyelle : « Recette d'Iselin »)
@@ -160,6 +178,7 @@ const TRADUCTIONS = {
   "unite.cl": { fr: "cl", en: "cl", es: "cl" },
   "unite.c. à s.": { fr: "c. à s.", en: "tbsp", es: "cda." },
   "unite.c. à c.": { fr: "c. à c.", en: "tsp", es: "cdta." },
+  "unite.l": { fr: "l", en: "l", es: "l" },
   "unite.pincée": { fr: "pincée", en: "pinch", es: "pizca" },
 
   /* ---------------------- LE PASSEPORT ---------------------- */
@@ -193,10 +212,13 @@ const TRADUCTIONS = {
   "passeport.pageTampons": { fr: "Tampons des pays", en: "Country stamps", es: "Sellos de los países" },
   "passeport.pageTamponsNumero": { fr: "Tampons des pays ({n}/{total})", en: "Country stamps ({n}/{total})", es: "Sellos de los países ({n}/{total})" },
   "passeport.aucunTampon": {
-    fr: "Aucun tampon pour l'instant… Lis le carnet d'un pays jusqu'à ses conseils de voyage pour obtenir ton premier tampon !",
-    en: "No stamps yet… Read a country's notebook all the way to its travel tips to get your first stamp!",
-    es: "Aún no tienes sellos… ¡Lee el cuaderno de un país hasta sus consejos de viaje para conseguir tu primer sello!"
+    fr: "Aucun tampon pour l'instant… Lis une recette d'un pays jusqu'au bout pour obtenir ton premier tampon !",
+    en: "No stamps yet… Read one of a country's recipes all the way through to get your first stamp!",
+    es: "Aún no tienes sellos… ¡Lee una receta de un país hasta el final para conseguir tu primer sello!"
   },
+  // ★ Le tampon doré : toutes les recettes d'un pays lues
+  "passeport.menuComplet": { fr: "✦ Menu complet ✦", en: "✦ Full menu ✦", es: "✦ Menú completo ✦" },
+  "passeport.menuAria": { fr: "Tampon doré Menu complet : {pays}, {date}", en: "Golden Full menu stamp: {pays}, {date}", es: "Sello dorado Menú completo: {pays}, {date}" },
   "passeport.encore": {
     fr: { un: "Encore 1 pays à découvrir…", autres: "Encore {n} pays à découvrir…" },
     en: { un: "1 more country to discover…", autres: "{n} more countries to discover…" },
@@ -227,6 +249,7 @@ const TRADUCTIONS = {
   "notif.nouveauTampon": { fr: "Nouveau tampon : {pays} !", en: "New stamp: {pays}!", es: "¡Nuevo sello: {pays}!" },
   "notif.tamponAttend": { fr: "Il t'attend dans ton passeport.", en: "It's waiting for you in your passport.", es: "Te espera en tu pasaporte." },
   "notif.nouveauTitre": { fr: "Nouveau titre : {titre} !", en: "New title: {titre}!", es: "¡Nuevo título: {titre}!" },
+  "notif.menuComplet": { fr: "Menu complet : {pays} !", en: "Full menu: {pays}!", es: "¡Menú completo: {pays}!" },
   "notif.felicitations": { fr: "Félicitations, explorateur·rice !", en: "Congratulations, explorer!", es: "¡Enhorabuena, explorador!" },
   "notif.nouveauDepart": { fr: "Nouveau départ !", en: "A fresh start!", es: "¡Nuevo comienzo!" },
   "notif.passeportNeuf": { fr: "Ton passeport est tout neuf.", en: "Your passport is brand new.", es: "Tu pasaporte está como nuevo." },

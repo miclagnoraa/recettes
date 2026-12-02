@@ -159,9 +159,10 @@
         type: "occasion",
         recette: r,
         texte: () => t("quiz.question.occasion", { plat: enLangue(r.plat), pays: enLangue(r.pays) }),
-        choix: melanger([r.code, ...autres.map((x) => x.code)]),
-        bonne: r.code,
-        libelle: (code) => occasion(recettes.find((x) => x.code === code))
+        // (des identifiants de recettes : un pays peut avoir plusieurs recettes)
+        choix: melanger([r.id, ...autres.map((x) => x.id)]),
+        bonne: r.id,
+        libelle: (id) => occasion(recettes.find((x) => x.id === id))
       };
     },
 

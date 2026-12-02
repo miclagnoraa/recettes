@@ -15,7 +15,8 @@
   const CLE = "carnet-saveurs-passeport";
   const CLE_SPECIAUX = "carnet-saveurs-tampons-speciaux";
   const TAMPONS_PAR_PAGE = 6;
-  const TOTAL_PAYS = RECETTES.length;
+  // ★ On compte les PAYS (un pays peut avoir plusieurs recettes)
+  const TOTAL_PAYS = typeof PAYS !== "undefined" ? PAYS.length : RECETTES.length;
 
   // ★ LANGUES : raccourcis vers les traductions (data/traductions.js)
   const t = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
@@ -47,6 +48,7 @@
   // Les formes et couleurs possibles pour les tampons des pays
   const FORMES = ["rond", "ovale", "rect"];
   const COULEURS = ["#C8643B", "#1F5F8B", "#7A8B4A", "#C2457A", "#1E2A3A", "#8A5A36"];
+  const COULEUR_OR = "#B07D1E"; // ★ l'encre dorée des tampons « Menu complet »
 
 
   /* ---------- 2. PETITS OUTILS ---------- */
@@ -94,7 +96,9 @@
   /* ---------- 3. LA SAUVEGARDE (localStorage) ---------- */
 
   function donneesVides() {
-    return { prenom: "", tampons: [], nouveaux: [], speciauxVus: [], delivre: new Date().toISOString() };
+    // recettesLues = les identifiants des recettes lues jusqu'au bout ;
+    // menus = les tampons dorés « Menu complet » (toutes les recettes d'un pays lues)
+    return { prenom: "", tampons: [], nouveaux: [], speciauxVus: [], recettesLues: [], menus: [], delivre: new Date().toISOString() };
   }
 
   function charger() {
@@ -183,7 +187,9 @@
   /* ---------- 5. GAGNER UN TAMPON DE PAYS ---------- */
 
   function gagnerTamponPays(recette) {
-    if (!recette || possede(recette.code)) return false; // un seul tampon par pays
+    if (!recette) return false;
+    noterRecetteLue(recette);               // ★ pour le tampon doré « Menu complet »
+    if (possede(recette.code)) return false; // un seul tampon par pays
 
     const titreAvant = titreActuel(donnees.tampons.length);
     // On garde le nom français dans la sauvegarde (il sert à choisir la forme du tampon) ;
@@ -205,6 +211,30 @@
     if (racine.classList.contains("est-ouvert")) construirePages(false);
     majCouverture();
     return true;
+  }
+
+
+  // ★ Une recette lue jusqu'au bout : si TOUTES les recettes du pays sont lues
+  // (et qu'il y en a plusieurs), on gagne le tampon doré « Menu complet : [pays] »
+  function noterRecetteLue(recette) {
+    if (!recette.id || donnees.recettesLues.includes(recette.id)) return;
+    donnees.recettesLues.push(recette.id);
+    sauver();
+
+    const recettesDuPays = RECETTES.filter((r) => r.code === recette.code);
+    const toutesLues = recettesDuPays.every((r) => donnees.recettesLues.includes(r.id));
+    if (recettesDuPays.length < 2 || !toutesLues || donnees.menus.some((m) => m.code === recette.code)) return;
+
+    const paysFrancais = window.Langue ? Langue.texte(recette.pays, "fr") : recette.pays;
+    donnees.menus.push({ code: recette.code, pays: paysFrancais, date: new Date().toISOString() });
+    donnees.nouveaux.push(`menu-${recette.code}`);
+    sauver();
+    // On attend un peu, pour que la notification arrive après celle du tampon du pays
+    setTimeout(() => {
+      notifier(t("notif.menuComplet", { pays: nomDuPays(recette.code, paysFrancais) }), t("notif.tamponAttend"), COULEUR_OR, "✦");
+      if (racine.classList.contains("est-ouvert")) construirePages(false);
+      majCouverture();
+    }, 50);
   }
 
 
@@ -333,18 +363,22 @@
   }
 
   // Un tampon de pays (forme, couleur et inclinaison selon le pays)
+  // ★ tampon.menu = true : le tampon doré « Menu complet » (rond, à l'encre dorée)
   function creerTampon(tampon, estNouveau) {
-    const h = empreinte(tampon.code + tampon.pays);
-    const div = el("div", `tampon tampon--${FORMES[h % FORMES.length]}${estNouveau ? " tampon--nouveau" : ""}`);
-    div.style.setProperty("--couleur", couleurDuPays(tampon.code));
+    const h = empreinte(tampon.code + tampon.pays + (tampon.menu ? "menu" : ""));
+    const forme = tampon.menu ? "rond" : FORMES[h % FORMES.length];
+    const div = el("div", `tampon tampon--${forme}${tampon.menu ? " tampon--dore" : ""}${estNouveau ? " tampon--nouveau" : ""}`);
+    div.style.setProperty("--couleur", tampon.menu ? COULEUR_OR : couleurDuPays(tampon.code));
     div.style.setProperty("--rotation", `${(h % 29) - 14}deg`);
     div.style.setProperty("--decalage-x", `${(h % 13) - 6}px`);
     div.style.setProperty("--decalage-y", `${(h % 9) - 4}px`);
     div.setAttribute("role", "img");
     const pays = nomDuPays(tampon.code, tampon.pays);
-    div.setAttribute("aria-label", t("passeport.tamponAria", { pays, date: formaterDate(tampon.date) }));
+    div.setAttribute("aria-label", tampon.menu
+      ? t("passeport.menuAria", { pays, date: formaterDate(tampon.date) })
+      : t("passeport.tamponAria", { pays, date: formaterDate(tampon.date) }));
     div.append(
-      el("span", "tampon__haut", "✦ Erasmus ✦"),
+      el("span", "tampon__haut", tampon.menu ? t("passeport.menuComplet") : "✦ Erasmus ✦"),
       el("span", "tampon__pays", pays),
       el("span", "tampon__date", formaterDate(tampon.date))
     );
@@ -363,7 +397,8 @@
 
     const grille = el("div", "passeport__grille");
     liste.forEach((tampon) => {
-      grille.append(creerTampon(tampon, animer && donnees.nouveaux.includes(tampon.code)));
+      const cle = tampon.menu ? `menu-${tampon.code}` : tampon.code;
+      grille.append(creerTampon(tampon, animer && donnees.nouveaux.includes(cle)));
     });
     page.append(grille);
 
@@ -419,7 +454,8 @@
   function construirePages(animerNouveaux) {
     const pages = [pageIdentite()];
 
-    const tampons = donnees.tampons;
+    // Les tampons des pays, suivis des tampons dorés « Menu complet »
+    const tampons = donnees.tampons.concat(donnees.menus.map((menu) => ({ ...menu, menu: true })));
     const nbPagesTampons = Math.max(1, Math.ceil(tampons.length / TAMPONS_PAR_PAGE));
     for (let p = 0; p < nbPagesTampons; p++) {
       const morceau = tampons.slice(p * TAMPONS_PAR_PAGE, (p + 1) * TAMPONS_PAR_PAGE);

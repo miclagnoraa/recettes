@@ -1,0 +1,320 @@
+/* =========================================================
+   carnet-recettes.css — Plusieurs recettes par pays
+   - les marque-pages en tissu (un par recette)
+   - le sommaire : un menu de restaurant ancien
+   - la difficulté en cuillères en bois
+   - les petits titres dans la liste des ingrédients
+   - le chiffre entouré sur la carte
+   - le tampon doré « Menu complet » du passeport
+   ========================================================= */
+
+
+/* ---------- 1. LES MARQUE-PAGES EN TISSU ---------- */
+
+/* Sur téléphone : de petits onglets en haut du carnet */
+.carnet__marque-pages {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 64px;            /* la place du bouton « fermer » */
+  z-index: 6;
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;       /* s'il y a beaucoup de recettes, on fait glisser */
+  scrollbar-width: none;
+}
+.carnet__marque-pages[hidden],
+.carnet__onglets[hidden] {   /* les onglets ronds sont cachés quand il y a des marque-pages */
+  display: none;
+}
+
+.marque-page {
+  position: relative;
+  flex: 0 0 auto;
+  max-width: 9rem;
+  padding: 0.3rem 0.6rem 0.4rem;
+  border: none;
+  border-radius: 0 0 6px 6px;
+  /* Un tissu : la couleur + de fines rayures + des coutures en pointillés */
+  background-color: var(--couleur);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 4px);
+  outline: 1px dashed rgba(255, 253, 246, 0.55);
+  outline-offset: -4px;
+  color: #FFFDF6;
+  font-family: var(--police-manuscrite);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.25s ease, translate 0.25s ease;
+}
+.marque-page.actif {
+  opacity: 1;
+  translate: 0 3px;       /* le marque-page de la recette affichée descend un peu */
+}
+.marque-page:focus-visible {
+  outline: 2px solid #FFFDF6;
+  outline-offset: 1px;
+}
+.marque-page__nom {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sur ordinateur : de vrais rubans qui dépassent sur le bord droit du carnet */
+@media (min-width: 900px) {
+  .carnet__marque-pages {
+    top: 9%;
+    bottom: 9%;
+    left: auto;
+    right: -36px;
+    z-index: 1;            /* derrière les pages : ils « sortent » du carnet */
+    flex-direction: column;
+    gap: 8px;
+    overflow: visible;
+  }
+  .marque-page {
+    flex: 0 1 132px;       /* ils rétrécissent s'il y a beaucoup de recettes */
+    min-height: 64px;
+    width: 38px;
+    max-width: none;
+    padding: 0.6rem 0 1.2rem 6px;
+    border-radius: 0;
+    /* Le bout du ruban en queue d'aronde */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 90%, 20% 100%, 20% 100%, 0 100%);
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 4px);
+    writing-mode: vertical-rl;   /* le nom du plat s'écrit le long du ruban */
+    font-size: 0.78rem;
+    text-align: center;
+    opacity: 1;
+    translate: -12px 0;
+  }
+  .marque-page:hover {
+    translate: -5px 0;
+  }
+  .marque-page.actif {
+    translate: 0 0;
+  }
+}
+
+
+/* ---------- 2. LE SOMMAIRE : UN MENU DE RESTAURANT ANCIEN ---------- */
+
+.menu-carnet {
+  max-width: 22rem;
+  margin: 1.1rem auto 0;
+  padding: 0.9rem 1.1rem 1.2rem;
+  background: #FFFDF6;
+  border: 3px double var(--encre-sepia);
+  box-shadow: var(--ombre-objet);
+  rotate: 0.6deg;
+  text-align: center;
+}
+.menu-carnet__ornement {
+  margin: 0;
+  color: var(--terracotta);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.menu-carnet__titre {
+  margin: 0.15rem 0;
+  font-family: var(--police-gravee);
+  font-style: italic;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--encre-nuit);
+}
+.menu-carnet__categorie {
+  margin: 1rem 0 0.25rem;
+  font-family: "Special Elite", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+/* Une ligne du menu : nom du plat ……… prénom */
+.menu-carnet__plat {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  width: 100%;
+  padding: 0.3rem 0.2rem;
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--encre-nuit);
+  cursor: pointer;
+}
+.menu-carnet__nom {
+  font-family: var(--police-gravee);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+.menu-carnet__points {
+  min-width: 1rem;
+  border-bottom: 2px dotted rgba(74, 52, 36, 0.45);
+  translate: 0 -4px;
+}
+.menu-carnet__etudiant {
+  font-family: var(--police-manuscrite);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--encre-plume);
+}
+.menu-carnet__traduction {
+  grid-column: 1 / -1;
+  margin-top: -0.1rem;
+  font-family: var(--police-lecture);
+  font-style: italic;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--encre-sepia);
+}
+.menu-carnet__plat:hover .menu-carnet__nom {
+  color: var(--terracotta);
+}
+.menu-carnet__plat:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+
+/* Le nom du plat sous les titres des pages d'une recette */
+.page__sous-titre {
+  margin: 0.1rem 0 0;
+  text-align: center;
+  font-family: var(--police-gravee);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--terracotta);
+}
+
+
+/* ---------- 3. LA DIFFICULTÉ EN CUILLÈRES EN BOIS ---------- */
+
+.difficulte {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+.difficulte__cuilleres {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.cuillere svg {
+  display: block;
+  width: 12px;
+  height: 33px;
+}
+/* Chaque cuillère est posée un peu de travers */
+.cuillere:nth-child(1) { rotate: -12deg; }
+.cuillere:nth-child(2) { rotate: 3deg; }
+.cuillere:nth-child(3) { rotate: 14deg; }
+
+.cuillere__creux {
+  fill: #C99561;          /* le bois */
+  stroke: #4A3424;
+  stroke-width: 1.1;
+}
+.cuillere__reflet {
+  fill: none;
+  stroke: rgba(255, 253, 246, 0.7);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+/* Les cuillères « vides » : juste un contour en pointillés */
+.cuillere:not(.cuillere--pleine) .cuillere__creux {
+  fill: none;
+  stroke-dasharray: 2 2;
+  opacity: 0.45;
+}
+.cuillere:not(.cuillere--pleine) .cuillere__reflet {
+  display: none;
+}
+.difficulte__mot {
+  font-family: var(--police-manuscrite);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--encre-plume);
+}
+
+
+/* ---------- 4. LES PETITS TITRES DANS LA LISTE DES INGRÉDIENTS ---------- */
+
+.ingredient-groupe {
+  margin: 0.9rem 0 0.15rem;
+  font-family: "Special Elite", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.ingredient-groupe:first-child {
+  margin-top: 0;
+}
+
+
+/* ---------- 5. LE CHIFFRE ENTOURÉ SUR LA CARTE ---------- */
+
+.nombres-recettes {
+  pointer-events: none;   /* il ne gêne pas les clics sur les pays */
+  opacity: 0;
+  animation: apparaitre 1.2s ease 3.2s forwards;   /* il arrive avec les annotations */
+}
+.nombre-recettes__cercle {
+  fill: rgba(255, 253, 246, 0.85);
+  stroke: var(--encre-sepia);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.nombre-recettes__chiffre {
+  font-family: var(--police-accroche);
+  font-size: 10px;
+  fill: var(--terracotta);
+}
+
+
+/* ---------- 6. LE MUR : PLUSIEURS PLATS AU DOS D'UN POLAROID ---------- */
+
+.polaroid__plats {
+  display: block;
+  margin-top: 0.3rem;
+}
+.polaroid__plat--petit {
+  margin-top: 0.1rem;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+
+/* ---------- 7. LE TAMPON DORÉ « MENU COMPLET » ---------- */
+
+.tampon--dore {
+  border-width: 4px;
+  background: radial-gradient(circle, rgba(232, 182, 74, 0.28), transparent 70%);
+}
+.tampon--dore .tampon__haut {
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .nombres-recettes {
+    opacity: 1;
+    animation: none;
+  }
+  .marque-page {
+    transition: none;
+  }
+}

@@ -9,3 +9,12 @@ Site statique (HTML, CSS, JavaScript sans outil de compilation) : une carte du m
   - Dans le JavaScript : `Langue.t("cle")` pour un texte de l'interface, `Langue.texte(recette.champ)` pour un texte de recette, et écouter l'événement `langue-changee` pour réécrire les textes créés par le script.
   - Le moteur de langue est dans `langue.js`, le sélecteur dans `langues.css`.
 - Le code ajouté est commenté en français.
+
+## Format des données (data/recettes.js)
+
+- Les données sont rangées **par pays** dans `PAYS` : chaque pays a ses informations communes (`code` ISO numérique entre guillemets, `pays` en 3 langues, `couleur`, `bonjour`, `bonjourPrononciation`, `conseils` = les 3 conseils de voyage en 3 langues) et une liste `recettes: [ … ]` (une ou plusieurs).
+- Chaque recette a ses propres champs : `plat` (nom original, non traduit) et `platTraduction`, `etudiant`, `ville`, `categorie` (entrée, plat ou dessert), `gout`, `vegetarien`, `temps`, `difficulte` (facile, moyen, intermédiaire ou difficile), `personnes`, `ingredients`, `etapes`, `occasions`, `funFacts`, `photo`, `photoEtudiant`, `phrasePerso`, `motsCles`.
+- Dans `ingredients`, `{ titre: { fr, en, es } }` ajoute un petit titre (« Pour la farce »).
+- À la fin du fichier, `RECETTES` est fabriquée automatiquement : la liste « à plat » de toutes les recettes, chacune avec les infos de son pays (`code`, `pays`, `couleur`, `bonjour`, `conseils`), un `id` unique (`"792-2"` = 2e recette de la Turquie) et `paysDonnees` (le pays complet). Les sections du site (recette du mois, menu, valise, quiz, mur) utilisent `RECETTES` ; la carte et le passeport comptent les pays avec `PAYS`.
+- `ouvrirCarnet(pays)` ouvre le carnet sur la couverture du pays ; `ouvrirCarnet(recette)` l'ouvre directement sur cette recette ; `ouvrirCarnet(pays, { surSommaire: true })` sur le menu du pays.
+- Un pays avec plusieurs recettes a un carnet avec sommaire (menu) et marque-pages ; les conseils de voyage sont sur une seule page à la fin du carnet.

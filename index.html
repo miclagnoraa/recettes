@@ -40,6 +40,8 @@
         <link rel="stylesheet" href="finitions.css">
   <!-- ★ Le sélecteur de langue (étiquettes à bagages) -->
   <link rel="stylesheet" href="langues.css">
+  <!-- ★ Plusieurs recettes par pays : sommaire, marque-pages, difficulté, tampon doré -->
+  <link rel="stylesheet" href="carnet-recettes.css">
 </head>
 <body>
 
@@ -761,6 +763,9 @@
 
       <!-- Les onglets de couleur sur le bord (créés par le JavaScript) -->
       <nav class="carnet__onglets" id="carnet-onglets" aria-label="Pages du carnet" data-i18n-attr="aria-label:carnet.onglets"></nav>
+
+      <!-- ★ Les marque-pages en tissu, un par recette (seulement si le pays a plusieurs recettes) -->
+      <nav class="carnet__marque-pages" id="carnet-marque-pages" aria-label="Les recettes du carnet" data-i18n-attr="aria-label:carnet.marquePages" hidden></nav>
 
       <!-- L'intérieur : les pages (remplies par le JavaScript) -->
       <div class="carnet__livre" id="carnet-livre">

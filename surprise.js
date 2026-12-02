@@ -24,10 +24,11 @@
   /* ---------- 1. CHOISIR UN PAYS AU HASARD ---------- */
 
   // Les pays avec recette qui sont bien dessinés sur la carte
+  // (« recette » = le pays, avec sa liste de recettes : le carnet s'ouvre sur sa couverture)
   function paysDisponibles() {
-    if (typeof groupePays === "undefined") return [];
+    if (typeof groupePays === "undefined" || typeof paysParCode === "undefined") return [];
     return groupePays.selectAll(".pays--recette").data()
-      .map((d) => ({ d, recette: recettesParCode.get(d.id) }))
+      .map((d) => ({ d, recette: paysParCode.get(d.id) }))
       .filter((p) => p.recette);
   }
 

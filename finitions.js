@@ -62,7 +62,7 @@
   // et les ouvrir avec Entrée ou Espace.
 
   function rendreLesPaysAccessibles() {
-    if (typeof groupePays === "undefined" || typeof recettesParCode === "undefined") return;
+    if (typeof groupePays === "undefined" || typeof paysParCode === "undefined") return;
 
     // La carte n'est plus une simple "image" : elle contient des boutons
     const carteSvg = document.getElementById("carte-svg");
@@ -74,7 +74,7 @@
 
     groupePays.selectAll(".pays--recette").each(function (d) {
       if (this.dataset.accessible) return;
-      const recette = recettesParCode.get(d.id);
+      const recette = paysParCode.get(d.id); // le pays, avec sa liste de recettes
       if (!recette) return;
       this.dataset.accessible = "oui";
       this.setAttribute("tabindex", "0");
@@ -91,13 +91,17 @@
 
 
   // ★ LANGUES : le nom d'un pays pour les lecteurs d'écran, dans la langue choisie
-  function nommerPays(chemin, recette) {
-    chemin.setAttribute("aria-label", t("carte.paysAria", { pays: enLangue(recette.pays), plat: enLangue(recette.plat) }));
+  // (« Turquie : 4 recettes » quand le pays en a plusieurs)
+  function nommerPays(chemin, pays) {
+    const plat = pays.recettes.length > 1
+      ? t("carnet.nbRecettes", { n: pays.recettes.length })
+      : enLangue(pays.recettes[0].plat);
+    chemin.setAttribute("aria-label", t("carte.paysAria", { pays: enLangue(pays.pays), plat }));
   }
   document.addEventListener("langue-changee", () => {
-    if (typeof groupePays === "undefined" || typeof recettesParCode === "undefined") return;
+    if (typeof groupePays === "undefined" || typeof paysParCode === "undefined") return;
     groupePays.selectAll(".pays--recette").each(function (d) {
-      const recette = recettesParCode.get(d.id);
+      const recette = paysParCode.get(d.id);
       if (recette && this.dataset.accessible) nommerPays(this, recette);
     });
   });
