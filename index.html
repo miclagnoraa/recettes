@@ -15,6 +15,7 @@
 
   <!-- ===== Notre feuille de style ===== -->
   <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mur.css">
 </head>
 <body>
 
@@ -393,6 +394,24 @@
 
       </div>
     </section>
+        <!-- =========================================================
+         ★ ÉTAPE 8 : LE MUR DES ÉTUDIANTS
+         (le code est dans mur.js, le style dans mur.css)
+         ========================================================= -->
+    <section class="zone-mur" aria-labelledby="titre-mur">
+      <h2 class="titre-manuscrit" id="titre-mur">Ils ont partagé leur recette</h2>
+      <p class="zone-mur__intro">Passe sur une photo pour la retourner, clique pour ouvrir son carnet.</p>
+
+      <div class="mur">
+        <div class="mur__liste" id="mur-liste">
+          <!-- Les ficelles rouges et les punaises (dessinées par mur.js) -->
+          <svg class="mur__ficelles" id="mur-ficelles" aria-hidden="true"></svg>
+          <!-- Les polaroids sont créés par mur.js à partir de data/recettes.js -->
+        </div>
+      </div>
+
+      <p class="zone-mur__glisser" aria-hidden="true">← fais glisser les photos →</p>
+    </section>
     <!-- =========================================================
          LES FUTURES SECTIONS : objets posés sur la table
          (vides pour l'instant, on les remplira étape par étape)
@@ -407,14 +426,6 @@
       <div class="objets">
        
 
-       
-
-        <article class="objet objet--polaroid" id="mur-etudiants">
-          <span class="scotch" aria-hidden="true"></span>
-          <div class="objet__photo" aria-hidden="true"></div>
-          <h3 class="objet__titre">Le mur des étudiants</h3>
-          <p class="objet__texte">Bientôt…</p>
-        </article>
 
         <article class="objet objet--valise" id="valise">
           <span class="punaise punaise--bleue" aria-hidden="true"></span>
@@ -638,8 +649,8 @@
 
     <p class="pied__message">Bon voyage, et bon appétit !</p>
     <!-- ✎ Mets vos noms à la place du texte entre crochets -->
-    <p class="pied__credits">Un projet de <span class="pied__noms">[vos prénoms et noms ici]</span></p>
-    <p class="pied__merci">Merci à tous les étudiant·es Erasmus qui nous ont confié leurs recettes, leurs souvenirs et leurs bonnes adresses ✦</p>
+    <p class="pied__credits">Un projet de <span class="pied__noms">Rinah, Selma, Youmna et Clara</span></p>
+    <p class="pied__merci">Merci à tous les étudiant·es Erasmus et aux personnes aux origines du monde qui nous ont confié leurs recettes, leurs souvenirs et leurs bonnes adresses ✦</p>
     <p class="pied__petit">Guide papier · Recettes Erasmus · 2026</p>
 
     <!-- Retour en haut en montgolfière (#top = tout en haut de la page) -->
@@ -715,5 +726,6 @@
   <script src="surprise.js"></script>
     <script src="lettre.js"></script>
       <script src="recette-menu.js"></script>
+        <script src="mur.js"></script>
 </body>
 </html>

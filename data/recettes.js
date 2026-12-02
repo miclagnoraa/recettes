@@ -3,6 +3,11 @@
    Ici, aucune "programmation" : juste une liste de recettes.
    Chaque recette est un bloc entre accolades { ... }.
    Les blocs sont séparés par une VIRGULE.
+
+   Champs facultatifs (on peut les laisser vides "" ou les enlever) :
+   - photo          : photo DU PLAT dans le carnet (ex : "images/grece.jpg")
+   - photoEtudiant  : photo DE L'ÉTUDIANT·E sur le mur (ex : "images/etudiants/eleni.jpg")
+   - phrase         : petite phrase au dos de la carte postale du mois
    ========================================================= */
 
 const RECETTES = [
@@ -16,7 +21,13 @@ const RECETTES = [
     categorie: "plat",            // entrée, plat ou dessert
     gout: "salé",                 // sucré ou salé
     vegetarien: false,            // true = oui, false = non
+
+    // L'étudiant·e (pour le carnet et le mur des étudiants)
     etudiant: "Eleni",
+    ville: "Thessalonique",
+    phrasePerso: "Le plat qui me rappelle les dimanches chez ma grand-mère.",
+    photoEtudiant: "",            // ex : "images/etudiants/eleni.jpg" (vide = petit avatar dessiné)
+
     bonjour: "Γειά σου !",
     bonjourPrononciation: "Yiá sou",
     personnes: 6,                 // la recette est prévue pour combien de personnes
@@ -64,7 +75,12 @@ const RECETTES = [
     categorie: "plat",
     gout: "salé",
     vegetarien: true,
+
     etudiant: "Giulia",
+    ville: "Catane",
+    phrasePerso: "Chez nous, l'été sent l'aubergine frite et le basilic !",
+    photoEtudiant: "",
+
     bonjour: "Ciao !",
     bonjourPrononciation: "",
     personnes: 4,
@@ -106,7 +122,12 @@ const RECETTES = [
     categorie: "plat",
     gout: "salé",
     vegetarien: true,
+
     etudiant: "Pablo",
+    ville: "Séville",
+    phrasePerso: "Ma mère la coupe toujours en petits carrés pour les fêtes de famille.",
+    photoEtudiant: "",
+
     bonjour: "¡Hola!",
     bonjourPrononciation: "",
     personnes: 4,
@@ -145,7 +166,12 @@ const RECETTES = [
     categorie: "dessert",
     gout: "sucré",
     vegetarien: true,
+
     etudiant: "Haruto",
+    ville: "Osaka",
+    phrasePerso: "Mon goûter préféré en rentrant de l'école, avec un grand verre de thé glacé.",
+    photoEtudiant: "",
+
     bonjour: "こんにちは",
     bonjourPrononciation: "Konnichiwa",
     personnes: 6,
