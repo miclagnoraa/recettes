@@ -15,6 +15,11 @@
   }
 
 
+  // ★ LANGUES : raccourcis vers les traductions (data/traductions.js)
+  const t = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
+  const enLangue = (valeur) => (window.Langue ? Langue.texte(valeur) : valeur);
+
+
   /* ---------- 2. L'ÉCRAN DE CHARGEMENT ---------- */
 
   const chargement = document.getElementById("chargement");
@@ -61,7 +66,11 @@
 
     // La carte n'est plus une simple "image" : elle contient des boutons
     const carteSvg = document.getElementById("carte-svg");
-    if (carteSvg) carteSvg.setAttribute("role", "group");
+    if (carteSvg) {
+      carteSvg.setAttribute("role", "group");
+      carteSvg.dataset.i18nAttr = "aria-label:carte.groupe";
+      carteSvg.setAttribute("aria-label", t("carte.groupe"));
+    }
 
     groupePays.selectAll(".pays--recette").each(function (d) {
       if (this.dataset.accessible) return;
@@ -70,7 +79,7 @@
       this.dataset.accessible = "oui";
       this.setAttribute("tabindex", "0");
       this.setAttribute("role", "button");
-      this.setAttribute("aria-label", `${recette.pays} : ${recette.plat}. Ouvrir le carnet`);
+      nommerPays(this, recette);
       this.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
@@ -81,10 +90,24 @@
   }
 
 
+  // ★ LANGUES : le nom d'un pays pour les lecteurs d'écran, dans la langue choisie
+  function nommerPays(chemin, recette) {
+    chemin.setAttribute("aria-label", t("carte.paysAria", { pays: enLangue(recette.pays), plat: enLangue(recette.plat) }));
+  }
+  document.addEventListener("langue-changee", () => {
+    if (typeof groupePays === "undefined" || typeof recettesParCode === "undefined") return;
+    groupePays.selectAll(".pays--recette").each(function (d) {
+      const recette = recettesParCode.get(d.id);
+      if (recette && this.dataset.accessible) nommerPays(this, recette);
+    });
+  });
+
+
   /* ---------- 4. LE LIEN "ALLER À LA CARTE" (pour le clavier) ---------- */
 
   if (document.getElementById("carte")) {
-    const lien = el("a", "lien-evitement", "Aller directement à la carte");
+    const lien = el("a", "lien-evitement", t("nav.evitement"));
+    lien.dataset.i18n = "nav.evitement"; // retraduit automatiquement par langue.js
     lien.href = "#carte";
     document.body.prepend(lien);
   }
@@ -92,29 +115,31 @@
 
   /* ---------- 5. LE MENU / SOMMAIRE ---------- */
   // court = texte des onglets sur ordinateur, nom = texte du menu sur téléphone
+  // ★ LANGUES : "cle" = le nom dans data/traductions.js (nav.carte = nom, nav.carteCourt = court)
 
   const SECTIONS = [
-    { id: "carte",             nom: "La carte",           court: "Carte",     couleur: "#1F5F8B" },
-    { id: "titre-passeport",   nom: "Mon passeport",      court: "Passeport", couleur: "#2A6E9C" },
-    { id: "jeu",               nom: "La course",          court: "Jeu",       couleur: "#C8643B" },
-    { id: "titre-chef",        nom: "Recette du mois",    court: "Du mois",   couleur: "#C9962E" },
-    { id: "titre-mur",         nom: "Les étudiant·es",    court: "Mur",       couleur: "#7A8B4A" },
-    { id: "titre-valise",      nom: "Prépare ta valise",  court: "Valise",    couleur: "#8A5A36" },
-    { id: "quiz",              nom: "Le quiz",            court: "Quiz",      couleur: "#C2457A" },
-    { id: "titre-guide",       nom: "Le guide papier",    court: "Guide",     couleur: "#9C4826" },
-    { id: "boite-aux-lettres", nom: "Envoyer ma recette", court: "Lettre",    couleur: "#1E2A3A" }
+    { id: "carte",             cle: "nav.carte",     couleur: "#1F5F8B" },
+    { id: "titre-passeport",   cle: "nav.passeport", couleur: "#2A6E9C" },
+    { id: "jeu",               cle: "nav.jeu",       couleur: "#C8643B" },
+    { id: "titre-chef",        cle: "nav.chef",      couleur: "#C9962E" },
+    { id: "titre-mur",         cle: "nav.mur",       couleur: "#7A8B4A" },
+    { id: "titre-valise",      cle: "nav.valise",    couleur: "#8A5A36" },
+    { id: "quiz",              cle: "nav.quiz",      couleur: "#C2457A" },
+    { id: "titre-guide",       cle: "nav.guide",     couleur: "#9C4826" },
+    { id: "boite-aux-lettres", cle: "nav.lettre",    couleur: "#1E2A3A" }
   ].filter((section) => document.getElementById(section.id));
 
   if (SECTIONS.length) {
     const nav = el("nav", "navigation");
-    nav.setAttribute("aria-label", "Sommaire du site");
+    nav.dataset.i18nAttr = "aria-label:nav.sommaire";
+    nav.setAttribute("aria-label", t("nav.sommaire"));
 
     // Le bouton boussole (visible sur téléphone)
     const bouton = el("button", "navigation__bouton");
     bouton.type = "button";
     bouton.setAttribute("aria-expanded", "false");
     bouton.setAttribute("aria-controls", "navigation-liste");
-    bouton.setAttribute("aria-label", "Ouvrir le sommaire");
+    bouton.setAttribute("aria-label", t("nav.ouvrir"));
     bouton.innerHTML = `<svg viewBox="-20 -20 40 40" aria-hidden="true">
         <circle r="17" fill="none" stroke="#4A3424" stroke-width="2"/>
         <polygon points="0,-13 4,0 -4,0" fill="#C8643B"/>
@@ -131,7 +156,11 @@
       lien.href = `#${section.id}`;
       lien.dataset.cible = section.id;
       lien.style.setProperty("--couleur", section.couleur);
-      lien.append(el("span", "navigation__court", section.court), el("span", "navigation__long", section.nom));
+      const court = el("span", "navigation__court", t(`${section.cle}Court`));
+      court.dataset.i18n = `${section.cle}Court`; // retraduits automatiquement par langue.js
+      const long = el("span", "navigation__long", t(section.cle));
+      long.dataset.i18n = section.cle;
+      lien.append(court, long);
       lien.addEventListener("click", fermerMenu);
       li.append(lien);
       liste.append(li);
@@ -143,13 +172,18 @@
     function ouvrirMenu() {
       nav.classList.add("est-ouverte");
       bouton.setAttribute("aria-expanded", "true");
-      bouton.setAttribute("aria-label", "Fermer le sommaire");
+      bouton.setAttribute("aria-label", t("nav.fermer"));
     }
     function fermerMenu() {
       nav.classList.remove("est-ouverte");
       bouton.setAttribute("aria-expanded", "false");
-      bouton.setAttribute("aria-label", "Ouvrir le sommaire");
+      bouton.setAttribute("aria-label", t("nav.ouvrir"));
     }
+
+    // ★ LANGUES : le bouton du sommaire change de nom avec la langue
+    document.addEventListener("langue-changee", () => {
+      bouton.setAttribute("aria-label", nav.classList.contains("est-ouverte") ? t("nav.fermer") : t("nav.ouvrir"));
+    });
 
     bouton.addEventListener("click", () => {
       if (nav.classList.contains("est-ouverte")) fermerMenu();

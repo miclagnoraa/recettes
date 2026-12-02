@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <!-- Indispensable pour que le site s'affiche bien sur téléphone -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le Carnet des Saveurs du Monde</title>
-  <meta name="description" content="Une carte du monde interactive pour découvrir des recettes traditionnelles partagées par des étudiant·es Erasmus.">
+  <title data-i18n="page.titre">Le Carnet des Saveurs du Monde</title>
+  <meta name="description" data-i18n-attr="content:page.description" content="Une carte du monde interactive pour découvrir des recettes traditionnelles partagées par des étudiant·es Erasmus.">
 
   <!-- ★ ÉTAPE 10 : icône de l'onglet, couleur du navigateur sur téléphone -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -38,6 +38,8 @@
     <link rel="stylesheet" href="mur.css">
       <link rel="stylesheet" href="valise-quiz.css">
         <link rel="stylesheet" href="finitions.css">
+  <!-- ★ Le sélecteur de langue (étiquettes à bagages) -->
+  <link rel="stylesheet" href="langues.css">
 </head>
 <body>
 
@@ -58,7 +60,7 @@
         <path class="chargement__ligne" pathLength="1" d="M10 50 C 60 0, 150 0, 205 40"/>
         <path class="chargement__pointilles" d="M10 50 C 60 0, 150 0, 205 40"/>
       </svg>
-      <p class="chargement__texte">Je prépare la carte…</p>
+      <p class="chargement__texte" data-i18n="chargement.texte">Je prépare la carte…</p>
     </div>
   </div>
 
@@ -133,14 +135,14 @@
       <span class="cartouche__ornement" aria-hidden="true">❦</span>
             <!-- ★ ÉTAPE 3 : cachet de cire -->
       <span class="cachet-cire" aria-hidden="true">✦</span>
-      <h1 class="cartouche__titre">Le Carnet des Saveurs du Monde</h1>
+      <h1 class="cartouche__titre" data-i18n="entete.titre">Le Carnet des Saveurs du Monde</h1>
       <!-- Soulignement dessiné à la main (jamais de text-decoration !) -->
       <svg class="soulignement" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
         <path pathLength="100" d="M5 13 C 50 6, 95 16, 150 10 S 245 5, 295 12" />
       </svg>
-      <p class="cartouche__sous-titre">Cartographie gourmande et jeux aux mille et une épices</p>
+      <p class="cartouche__sous-titre" data-i18n="entete.sousTitre">Cartographie gourmande et jeux aux mille et une épices</p>
     </div>
-    <p class="entete__phrase">Clique sur un pays… et goûte au voyage !</p>
+    <p class="entete__phrase" data-i18n="entete.phrase">Clique sur un pays… et goûte au voyage !</p>
         <!-- ★ ÉTAPE 3 : flèche dessinée vers la carte -->
     <svg class="fleche-entete" viewBox="0 0 48 44" aria-hidden="true">
       <path d="M8 4 C 30 6, 40 20, 26 38" />
@@ -152,14 +154,14 @@
     <!-- =========================================================
          LA CARTE
          ========================================================= -->
-    <section class="zone-carte" aria-label="Carte du monde des recettes">
+    <section class="zone-carte" aria-label="Carte du monde des recettes" data-i18n-attr="aria-label:carte.zone">
       <div class="carte" id="carte">
 
         <!-- Le parchemin (fond aux bords déchirés) -->
         <div class="carte__parchemin" aria-hidden="true"></div>
 
         <!-- La carte elle-même : D3.js va dessiner dedans -->
-        <svg id="carte-svg" class="carte__svg" role="img" aria-label="Carte du monde interactive : les pays colorés ont une recette"></svg>
+        <svg id="carte-svg" class="carte__svg" role="img" data-i18n-attr="aria-label:carte.image" aria-label="Carte du monde interactive : les pays colorés ont une recette"></svg>
 
         <!-- Ombres de nuages qui passent -->
         <div class="carte__nuages" aria-hidden="true">
@@ -208,9 +210,9 @@
 
         <!-- Boutons de zoom en forme de tampons -->
         <div class="carte__zoom">
-          <button class="bouton-tampon" id="zoom-plus" type="button" aria-label="Zoomer">+</button>
-          <button class="bouton-tampon" id="zoom-moins" type="button" aria-label="Dézoomer">−</button>
-          <button class="bouton-tampon bouton-tampon--bleu" id="zoom-reset" type="button" aria-label="Revenir à la carte entière">⟲</button>
+          <button class="bouton-tampon" id="zoom-plus" type="button" aria-label="Zoomer" data-i18n-attr="aria-label:carte.zoomPlus">+</button>
+          <button class="bouton-tampon" id="zoom-moins" type="button" aria-label="Dézoomer" data-i18n-attr="aria-label:carte.zoomMoins">−</button>
+          <button class="bouton-tampon bouton-tampon--bleu" id="zoom-reset" type="button" aria-label="Revenir à la carte entière" data-i18n-attr="aria-label:carte.zoomReset">⟲</button>
         </div>
 
         <!-- Étiquette manuscrite qui affiche le nom du pays survolé -->
@@ -229,12 +231,12 @@
             <rect x="50" y="1" width="25" height="5" fill="#4A3424"/>
             <rect x="75" y="1" width="25" height="5" fill="none" stroke="#4A3424" stroke-width="0.8"/>
           </svg>
-          Échelle : 1 bouchée = 1000 lieues
+          <span data-i18n="carte.echelle">Échelle : 1 bouchée = 1000 lieues</span>
         </p>
       </div>
 
             <!-- ★ ÉTAPE 5 : la boussole du voyage surprise (posée sur la table, au coin de la carte) -->
-      <button class="boussole-surprise" id="boussole-surprise" type="button" aria-label="Voyage surprise : la boussole choisit un pays au hasard">
+      <button class="boussole-surprise" id="boussole-surprise" type="button" data-i18n-attr="aria-label:surprise.aria" aria-label="Voyage surprise : la boussole choisit un pays au hasard">
         <svg viewBox="-62 -76 124 138" aria-hidden="true">
           <!-- L'anneau pour la tenir -->
           <circle cy="-66" r="7" fill="none" stroke="#B8893A" stroke-width="3.5"/>
@@ -249,7 +251,7 @@
           <text y="-24" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="12" fill="#C8643B">N</text>
           <text x="30" y="4" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="11" fill="#4A3424">E</text>
           <text y="33" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="11" fill="#4A3424">S</text>
-          <text x="-30" y="4" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="11" fill="#4A3424">O</text>
+          <text x="-30" y="4" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="11" fill="#4A3424" data-i18n="boussole.ouest">O</text>
           <!-- L'aiguille (c'est elle qui tourne) -->
           <g id="boussole-surprise-aiguille">
             <polygon points="0,-34 5,0 -5,0" fill="#C8643B" stroke="#4A3424" stroke-width="0.6"/>
@@ -259,7 +261,7 @@
           <!-- Le reflet du verre -->
           <ellipse cx="-16" cy="-20" rx="18" ry="8" fill="#FFFFFF" opacity="0.3" transform="rotate(-35 -16 -20)"/>
         </svg>
-        <span class="boussole-surprise__texte">Voyage surprise !</span>
+        <span class="boussole-surprise__texte" data-i18n="surprise.bouton">Voyage surprise !</span>
       </button>
       <!-- Annotation de l'explorateur avec une flèche dessinée -->
       <p class="legende-carte">
@@ -268,7 +270,7 @@
           <path pathLength="100" d="M52 36 C 40 30, 22 26, 12 8" />
           <path pathLength="100" d="M6 14 L12 6 L19 12" />
         </svg>
-        Les pays colorés cachent une recette !
+        <span data-i18n="carte.legende">Les pays colorés cachent une recette !</span>
       </p>
     </section>
 
@@ -276,14 +278,14 @@
          ★ ÉTAPE 5 : LE PASSEPORT (le code est dans passeport.js)
          ========================================================= -->
     <section class="zone-passeport" aria-labelledby="titre-passeport">
-      <h2 class="titre-manuscrit" id="titre-passeport">Mon passeport</h2>
+      <h2 class="titre-manuscrit" id="titre-passeport" data-i18n="passeport.titre">Mon passeport</h2>
 
       <div class="passeport" id="passeport">
 
         <!-- La couverture (passeport fermé) : on clique pour l'ouvrir -->
         <button class="passeport__couverture" id="passeport-couverture" type="button" aria-expanded="false" aria-controls="passeport-interieur">
           <span class="passeport__badge" id="passeport-badge" hidden></span>
-          <span class="passeport__republique">République des Saveurs</span>
+          <span class="passeport__republique" data-i18n="passeport.republique">République des Saveurs</span>
           <svg class="passeport__embleme" viewBox="-50 -50 100 100" aria-hidden="true">
             <circle r="44" fill="none" stroke="#E8B64A" stroke-width="2"/>
             <circle r="38" fill="none" stroke="#E8B64A" stroke-width="1" stroke-dasharray="2 3"/>
@@ -293,32 +295,32 @@
             <polygon points="-34,0 -6,-6 0,0 -6,6" fill="#E8B64A" opacity="0.75"/>
             <circle r="4" fill="#1F5F8B" stroke="#E8B64A" stroke-width="1.5"/>
           </svg>
-          <span class="passeport__nom">Passeport de l'explorateur</span>
-          <span class="passeport__aide">Clique pour l'ouvrir</span>
+          <span class="passeport__nom" data-i18n="passeport.nom">Passeport de l'explorateur</span>
+          <span class="passeport__aide" data-i18n="passeport.aide">Clique pour l'ouvrir</span>
         </button>
 
         <!-- L'intérieur (passeport ouvert) : les pages sont créées par passeport.js -->
         <div class="passeport__interieur" id="passeport-interieur" hidden>
           <div class="passeport__barre-haut">
-            <span class="passeport__petit-titre">Passeport de l'explorateur</span>
-            <button class="passeport__fermer" id="passeport-fermer" type="button">Refermer ✕</button>
+            <span class="passeport__petit-titre" data-i18n="passeport.nom">Passeport de l'explorateur</span>
+            <button class="passeport__fermer" id="passeport-fermer" type="button" data-i18n="passeport.refermer">Refermer ✕</button>
           </div>
 
-          <div class="passeport__pages" id="passeport-pages" tabindex="0" aria-label="Pages du passeport"></div>
+          <div class="passeport__pages" id="passeport-pages" tabindex="0" aria-label="Pages du passeport" data-i18n-attr="aria-label:passeport.pages"></div>
 
           <div class="passeport__navigation">
-            <button class="passeport__fleche" id="passeport-precedent" type="button" aria-label="Page précédente">‹</button>
+            <button class="passeport__fleche" id="passeport-precedent" type="button" aria-label="Page précédente" data-i18n-attr="aria-label:carnet.pagePrecedente">‹</button>
             <div class="passeport__points" id="passeport-points"></div>
-            <button class="passeport__fleche" id="passeport-suivant" type="button" aria-label="Page suivante">›</button>
+            <button class="passeport__fleche" id="passeport-suivant" type="button" aria-label="Page suivante" data-i18n-attr="aria-label:carnet.pageSuivante">›</button>
           </div>
 
           <!-- Le petit bouton discret pour tout effacer -->
           <div class="passeport__recommencer">
-            <button class="lien-discret" id="passeport-recommencer" type="button">recommencer mon voyage</button>
+            <button class="lien-discret" id="passeport-recommencer" type="button" data-i18n="passeport.recommencer">recommencer mon voyage</button>
             <div class="passeport__confirmation" id="passeport-confirmation" hidden>
-              <p>Sûr·e ? Tous tes tampons et ton titre seront effacés.</p>
-              <button class="passeport__bouton-confirmer" id="passeport-confirmer" type="button">Oui, tout effacer</button>
-              <button class="passeport__bouton-annuler" id="passeport-annuler" type="button">Non, je garde</button>
+              <p data-i18n="passeport.confirmation">Sûr·e ? Tous tes tampons et ton titre seront effacés.</p>
+              <button class="passeport__bouton-confirmer" id="passeport-confirmer" type="button" data-i18n="passeport.confirmer">Oui, tout effacer</button>
+              <button class="passeport__bouton-annuler" id="passeport-annuler" type="button" data-i18n="passeport.annuler">Non, je garde</button>
             </div>
           </div>
         </div>
@@ -334,49 +336,49 @@
         <span class="scotch" aria-hidden="true"></span>
 
         <!-- L'en-tête du ticket -->
-        <p class="ticket-jeu__compagnie">Compagnie des Chemins de Fer Gourmands</p>
-        <h2 class="ticket-jeu__titre" id="titre-jeu">La course de l'explorateur</h2>
-        <p class="ticket-jeu__infos">Billet n° 0042 · Aller simple · Classe aventure</p>
+        <p class="ticket-jeu__compagnie" data-i18n="jeu.compagnie">Compagnie des Chemins de Fer Gourmands</p>
+        <h2 class="ticket-jeu__titre" id="titre-jeu" data-i18n="jeu.titre">La course de l'explorateur</h2>
+        <p class="ticket-jeu__infos" data-i18n="jeu.infos">Billet n° 0042 · Aller simple · Classe aventure</p>
 
         <!-- Score, décor actuel et record -->
         <div class="jeu__tableau">
-          <span>Score <strong id="jeu-score">00000</strong></span>
+          <span><span data-i18n="jeu.score">Score</span> <strong id="jeu-score">00000</strong></span>
           <span class="jeu__decor" id="jeu-decor">Îles grecques</span>
-          <span>Record <strong id="jeu-record">00000</strong></span>
+          <span><span data-i18n="jeu.record">Record</span> <strong id="jeu-record">00000</strong></span>
         </div>
 
         <!-- L'écran de jeu -->
         <div class="jeu__ecran" id="jeu-ecran">
-          <canvas class="jeu__canvas" id="jeu-canvas" width="288" height="128" aria-label="Jeu : la course de l'explorateur"></canvas>
+          <canvas class="jeu__canvas" id="jeu-canvas" width="288" height="128" aria-label="Jeu : la course de l'explorateur" data-i18n-attr="aria-label:jeu.canvas"></canvas>
 
           <!-- Écran de départ -->
           <div class="jeu__message" id="jeu-depart">
-            <p class="jeu__message-titre">Appuie pour partir à l'aventure !</p>
-            <p class="jeu__message-aide">Espace ou ↑ : sauter · ↓ : se baisser<br>Téléphone : touche pour sauter, glisse vers le bas pour te baisser</p>
+            <p class="jeu__message-titre" data-i18n="jeu.departTitre">Appuie pour partir à l'aventure !</p>
+            <p class="jeu__message-aide" data-i18n-html="jeu.departAide">Espace ou ↑ : sauter · ↓ : se baisser<br>Téléphone : touche pour sauter, glisse vers le bas pour te baisser</p>
           </div>
 
           <!-- Écran de pause -->
           <div class="jeu__message" id="jeu-pause" hidden>
-            <p class="jeu__message-titre">Pause…</p>
-            <p class="jeu__message-aide">Appuie pour reprendre la route</p>
+            <p class="jeu__message-titre" data-i18n="jeu.pause">Pause…</p>
+            <p class="jeu__message-aide" data-i18n="jeu.pauseAide">Appuie pour reprendre la route</p>
           </div>
 
           <!-- Écran de fin -->
           <div class="jeu__message" id="jeu-fin" hidden>
-            <p class="jeu__message-titre">Fin du voyage !</p>
-            <p class="jeu__message-score">Score : <span id="jeu-score-final">0</span></p>
-            <p class="jeu__message-aide" id="jeu-nouveau-record" hidden>✦ Nouveau record ! ✦</p>
-            <button class="jeu__rejouer" id="jeu-rejouer" type="button">↻ Rejouer</button>
+            <p class="jeu__message-titre" data-i18n="jeu.fin">Fin du voyage !</p>
+            <p class="jeu__message-score"><span data-i18n="jeu.scoreFinal">Score :</span> <span id="jeu-score-final">0</span></p>
+            <p class="jeu__message-aide" id="jeu-nouveau-record" data-i18n="jeu.nouveauRecord" hidden>✦ Nouveau record ! ✦</p>
+            <button class="jeu__rejouer" id="jeu-rejouer" type="button" data-i18n="jeu.rejouer">↻ Rejouer</button>
           </div>
         </div>
 
         <!-- Gros boutons pour téléphone (cachés sur ordinateur) -->
         <div class="jeu__boutons">
-          <button class="jeu__bouton jeu__bouton--sauter" id="jeu-bouton-sauter" type="button">⤒ Sauter</button>
-          <button class="jeu__bouton jeu__bouton--baisser" id="jeu-bouton-baisser" type="button">⤓ Se baisser</button>
+          <button class="jeu__bouton jeu__bouton--sauter" id="jeu-bouton-sauter" type="button" data-i18n="jeu.sauter">⤒ Sauter</button>
+          <button class="jeu__bouton jeu__bouton--baisser" id="jeu-bouton-baisser" type="button" data-i18n="jeu.baisser">⤓ Se baisser</button>
         </div>
 
-        <p class="ticket-jeu__bas">Ramasse tomates, olives, piments et citrons : +50 points ! À 1000 points, un tampon spécial t'attend…</p>
+        <p class="ticket-jeu__bas" data-i18n="jeu.bas">Ramasse tomates, olives, piments et citrons : +50 points ! À 1000 points, un tampon spécial t'attend…</p>
       </div>
     </section>
 
@@ -385,7 +387,7 @@
          (le code est dans recette-menu.js)
          ========================================================= -->
     <section class="zone-chef" aria-labelledby="titre-chef">
-      <h2 class="titre-manuscrit" id="titre-chef">À la table du chef…</h2>
+      <h2 class="titre-manuscrit" id="titre-chef" data-i18n="chef.titre">À la table du chef…</h2>
 
       <div class="chef">
 
@@ -399,7 +401,7 @@
               <!-- Recto : le dessin et "Bons baisers de…" -->
               <div class="cpm__face cpm__face--recto">
                 <div class="cpm__dessin" id="cpm-dessin"></div>
-                <p class="cpm__bons-baisers">Bons baisers de <span id="cpm-pays">…</span></p>
+                <p class="cpm__bons-baisers"><span data-i18n="chef.bonsBaisers">Bons baisers de</span> <span id="cpm-pays">…</span></p>
                 <span class="cpm__timbre" id="cpm-timbre"></span>
                 <span class="cpm__cachet"><span id="cpm-date"></span></span>
               </div>
@@ -410,27 +412,27 @@
                   <p class="cpm__plat" id="cpm-plat"></p>
                   <p class="cpm__phrase" id="cpm-phrase"></p>
                   <p class="cpm__signature" id="cpm-etudiant"></p>
-                  <button class="cpm__ouvrir" id="cpm-ouvrir" type="button" tabindex="-1">Ouvrir le carnet →</button>
+                  <button class="cpm__ouvrir" id="cpm-ouvrir" type="button" tabindex="-1" data-i18n="chef.ouvrir">Ouvrir le carnet →</button>
                 </div>
                 <div class="cpm__adresse">
                   <span class="cpm__timbre cpm__timbre--verso" aria-hidden="true">✦</span>
-                  <p>À toi,<br>explorateur·rice gourmand·e,<br>quelque part sur la carte</p>
+                  <p data-i18n-html="chef.adresse">À toi,<br>explorateur·rice gourmand·e,<br>quelque part sur la carte</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <button class="cpm__retourner" id="cpm-retourner" type="button" aria-pressed="false">↻ Retourner la carte</button>
+          <button class="cpm__retourner" id="cpm-retourner" type="button" aria-pressed="false" data-i18n="chef.retourner">↻ Retourner la carte</button>
         </div>
 
         <!-- LE MENU DU TOUR DU MONDE (ardoise de bistrot) -->
         <div class="ardoise">
-          <p class="ardoise__titre">Menu du tour du monde</p>
+          <p class="ardoise__titre" data-i18n="menu.titre">Menu du tour du monde</p>
           <svg class="ardoise__trait" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
             <path d="M5 12 C 70 5, 130 15, 200 9 S 270 8, 295 11" />
           </svg>
           <div class="ardoise__menu" id="ardoise-menu" aria-live="polite">
-            <p class="ardoise__attente">Le chef attend ta commande…</p>
+            <p class="ardoise__attente" data-i18n="menu.attente">Le chef attend ta commande…</p>
           </div>
           <button class="ardoise__bouton" id="ardoise-bouton" type="button">Composer mon menu</button>
         </div>
@@ -442,8 +444,8 @@
          (le code est dans mur.js, le style dans mur.css)
          ========================================================= -->
     <section class="zone-mur" aria-labelledby="titre-mur">
-      <h2 class="titre-manuscrit" id="titre-mur">Ils ont partagé leur recette</h2>
-      <p class="zone-mur__intro">Passe sur une photo pour la retourner, clique pour ouvrir son carnet.</p>
+      <h2 class="titre-manuscrit" id="titre-mur" data-i18n="mur.titre">Ils ont partagé leur recette</h2>
+      <p class="zone-mur__intro" data-i18n="mur.intro">Passe sur une photo pour la retourner, clique pour ouvrir son carnet.</p>
 
       <div class="mur">
         <div class="mur__liste" id="mur-liste">
@@ -453,20 +455,20 @@
         </div>
       </div>
 
-      <p class="zone-mur__glisser" aria-hidden="true">← fais glisser les photos →</p>
+      <p class="zone-mur__glisser" aria-hidden="true" data-i18n="mur.glisser">← fais glisser les photos →</p>
     </section>
        <!-- =========================================================
          ★ ÉTAPE 9 : PRÉPARE TA VALISE (code : valise.js)
          ========================================================= -->
     <section class="zone-valise" aria-labelledby="titre-valise">
-      <h2 class="titre-manuscrit" id="titre-valise">Prépare ta valise</h2>
-      <p class="zone-valise__intro">Glisse des ingrédients dans la valise (ou clique dessus), puis ferme-la : on t'emmène vers la recette qui leur ressemble le plus !</p>
+      <h2 class="titre-manuscrit" id="titre-valise" data-i18n="valise.titre">Prépare ta valise</h2>
+      <p class="zone-valise__intro" data-i18n="valise.intro">Glisse des ingrédients dans la valise (ou clique dessus), puis ferme-la : on t'emmène vers la recette qui leur ressemble le plus !</p>
 
       <div class="valise-atelier">
 
         <!-- L'étagère (les ingrédients sont créés par valise.js) -->
         <div class="etagere">
-          <p class="etagere__titre">L'étagère du marché</p>
+          <p class="etagere__titre" data-i18n="valise.etagere">L'étagère du marché</p>
           <div class="etagere__liste" id="etagere-liste"></div>
         </div>
 
@@ -474,18 +476,18 @@
         <div class="valise-zone">
           <div class="valise" id="valise">
             <div class="valise__couvercle">
-              <div class="valise__face valise__face--dedans"><span>Glisse tes ingrédients ici ↓</span></div>
+              <div class="valise__face valise__face--dedans"><span data-i18n="valise.dedans">Glisse tes ingrédients ici ↓</span></div>
               <div class="valise__face valise__face--dehors">
-                <span class="autocollant autocollant--1">✈ Athènes</span>
-                <span class="autocollant autocollant--2">Grand Hôtel<br>Roma</span>
-                <span class="autocollant autocollant--3">Tokyo</span>
+                <span class="autocollant autocollant--1" data-i18n="valise.autocollant.athenes">✈ Athènes</span>
+                <span class="autocollant autocollant--2" data-i18n-html="valise.autocollant.hotel">Grand Hôtel<br>Roma</span>
+                <span class="autocollant autocollant--3" data-i18n="valise.autocollant.tokyo">Tokyo</span>
               </div>
             </div>
-            <div class="valise__fond" id="valise-fond" aria-label="Contenu de la valise"></div>
+            <div class="valise__fond" id="valise-fond" aria-label="Contenu de la valise" data-i18n-attr="aria-label:valise.contenu"></div>
             <div class="valise__devant">
               <span class="valise__fermoir"></span>
-              <span class="autocollant autocollant--4">Séville</span>
-              <span class="autocollant autocollant--5">Bon<br>voyage !</span>
+              <span class="autocollant autocollant--4" data-i18n="valise.autocollant.seville">Séville</span>
+              <span class="autocollant autocollant--5" data-i18n-html="valise.autocollant.bonVoyage">Bon<br>voyage !</span>
               <span class="valise__fermoir"></span>
             </div>
           </div>
@@ -493,7 +495,7 @@
           <p class="valise__compteur" id="valise-compteur" aria-live="polite">0 / 8 ingrédients</p>
           <div class="valise__boutons">
             <button class="bouton-papier" id="valise-partir" type="button">Fermer la valise et partir !</button>
-            <button class="bouton-papier bouton-papier--discret" id="valise-vider" type="button">Vider la valise</button>
+            <button class="bouton-papier bouton-papier--discret" id="valise-vider" type="button" data-i18n="valise.vider">Vider la valise</button>
           </div>
 
           <!-- L'étiquette de bagage avec le résultat -->
@@ -506,18 +508,18 @@
          ★ ÉTAPE 9 : LE QUIZ DU GLOBE-TROTTER (code : quiz.js)
          ========================================================= -->
     <section class="zone-quiz" id="quiz" aria-labelledby="titre-quiz">
-      <h2 class="titre-manuscrit" id="titre-quiz">Le quiz du globe-trotter</h2>
+      <h2 class="titre-manuscrit" id="titre-quiz" data-i18n="quiz.titre">Le quiz du globe-trotter</h2>
 
       <div class="fiche-examen">
         <div class="fiche__entete">
-          <span>École des voyageurs gourmands</span>
-          <span>Nom : <span class="fiche__nom" id="quiz-nom">……………</span></span>
+          <span data-i18n="quiz.ecole">École des voyageurs gourmands</span>
+          <span><span data-i18n="quiz.nom">Nom :</span> <span class="fiche__nom" id="quiz-nom">……………</span></span>
         </div>
-        <p class="fiche__titre">Examen du globe-trotter</p>
-        <p class="fiche__sous-titre">Réponds aux questions. Pas de triche : la carte te regarde !</p>
+        <p class="fiche__titre" data-i18n="quiz.examen">Examen du globe-trotter</p>
+        <p class="fiche__sous-titre" data-i18n="quiz.consigne">Réponds aux questions. Pas de triche : la carte te regarde !</p>
 
         <div class="fiche__contenu" id="quiz-contenu" aria-live="polite">
-          <button class="bouton-papier" id="quiz-commencer" type="button">Commencer l'examen</button>
+          <button class="bouton-papier" id="quiz-commencer" type="button" data-i18n="quiz.commencer">Commencer l'examen</button>
         </div>
       </div>
     </section>
@@ -532,7 +534,7 @@
         <figure class="livre-guide">
           <!-- Couverture dessinée (affichée tant que tu n'as pas mis ta vraie image) -->
           <div class="livre-guide__dessin" aria-hidden="true">
-            <span class="livre-guide__petit">Guide papier</span>
+            <span class="livre-guide__petit" data-i18n="guide.petit">Guide papier</span>
             <svg class="livre-guide__embleme" viewBox="-50 -50 100 100">
               <circle r="40" fill="none" stroke="#F7F3EA" stroke-width="2"/>
               <polygon points="0,-32 6,-6 0,0 -6,-6" fill="#F7F3EA"/>
@@ -541,20 +543,20 @@
               <polygon points="-32,0 -6,-6 0,0 -6,6" fill="#E8B64A"/>
             </svg>
             <span class="livre-guide__titre">Le Carnet des Saveurs du Monde</span>
-            <span class="livre-guide__petit">Recettes Erasmus</span>
+            <span class="livre-guide__petit" data-i18n="guide.recettesErasmus">Recettes Erasmus</span>
           </div>
           <!-- TA VRAIE COUVERTURE : mets l'image dans images/ avec ce nom exact -->
-          <img class="livre-guide__image" src="images/couverture-guide.jpg" alt="Couverture du guide papier « Le Carnet des Saveurs du Monde »" data-cacher-si-absente>
+          <img class="livre-guide__image" src="images/couverture-guide.jpg" data-i18n-attr="alt:guide.image" alt="Couverture du guide papier « Le Carnet des Saveurs du Monde »" data-cacher-si-absente>
         </figure>
 
         <!-- Le petit mot qui présente le guide (modifie le texte comme tu veux) -->
         <div class="guide__note">
           <span class="scotch" aria-hidden="true"></span>
-          <p class="guide__surtitre">Le guide papier</p>
-          <h2 class="guide__titre" id="titre-guide">Tu nous lis aussi sur papier ?</h2>
-          <p class="guide__texte">Ce site accompagne notre guide <em>Le Carnet des Saveurs du Monde</em> : des recettes traditionnelles confiées par des étudiant·es Erasmus, avec les petites histoires qui vont avec, les fêtes où on les cuisine et leurs meilleurs conseils de voyage.</p>
-          <p class="guide__texte">Le guide se feuillette à table ; le site, lui, continue le voyage : une carte à explorer, des carnets à lire, des tampons à collectionner… et une boîte aux lettres pour ajouter ta propre recette !</p>
-          <p class="guide__signature">— L'équipe du Carnet des Saveurs</p>
+          <p class="guide__surtitre" data-i18n="guide.surtitre">Le guide papier</p>
+          <h2 class="guide__titre" id="titre-guide" data-i18n="guide.titre">Tu nous lis aussi sur papier ?</h2>
+          <p class="guide__texte" data-i18n-html="guide.texte1">Ce site accompagne notre guide <em>Le Carnet des Saveurs du Monde</em> : des recettes traditionnelles confiées par des étudiant·es Erasmus, avec les petites histoires qui vont avec, les fêtes où on les cuisine et leurs meilleurs conseils de voyage.</p>
+          <p class="guide__texte" data-i18n="guide.texte2">Le guide se feuillette à table ; le site, lui, continue le voyage : une carte à explorer, des carnets à lire, des tampons à collectionner… et une boîte aux lettres pour ajouter ta propre recette !</p>
+          <p class="guide__signature" data-i18n="guide.signature">— L'équipe du Carnet des Saveurs</p>
         </div>
       </div>
     </section>
@@ -563,8 +565,8 @@
          ★ ÉTAPE 6 : LA BOÎTE AUX LETTRES (le code est dans lettre.js)
          ========================================================= -->
     <section class="zone-lettres" id="boite-aux-lettres" aria-labelledby="titre-lettres">
-      <h2 class="titre-manuscrit" id="titre-lettres">La boîte aux lettres</h2>
-      <p class="zone-lettres__intro">Toi aussi, tu as une recette de ton pays ? Écris-nous une lettre, on l'ajoutera à la carte !</p>
+      <h2 class="titre-manuscrit" id="titre-lettres" data-i18n="lettre.titre">La boîte aux lettres</h2>
+      <p class="zone-lettres__intro" data-i18n="lettre.intro">Toi aussi, tu as une recette de ton pays ? Écris-nous une lettre, on l'ajoutera à la carte !</p>
 
       <!-- La boîte aux lettres ancienne (on clique dessus pour écrire) -->
       <button class="boite-aux-lettres" id="boite-bouton" type="button" aria-expanded="false" aria-controls="lettre">
@@ -578,112 +580,112 @@
           <path d="M46 74 Q46 40 100 40 Q154 40 154 74" fill="none" stroke="#E8B64A" stroke-width="2" stroke-dasharray="4 4"/>
           <!-- La fente où glisse la lettre -->
           <rect id="boite-fente" x="70" y="60" width="60" height="8" rx="4" fill="#1E2A3A"/>
-          <text x="100" y="100" text-anchor="middle" font-family="Special Elite, monospace" font-size="14" fill="#E8B64A" letter-spacing="2">LETTRES</text>
-          <text x="100" y="118" text-anchor="middle" font-family="Kalam, cursive" font-size="11" fill="#F7F3EA">&amp; recettes</text>
+          <text x="100" y="100" text-anchor="middle" font-family="Special Elite, monospace" font-size="14" fill="#E8B64A" letter-spacing="2" data-i18n="lettre.boiteTexte">LETTRES</text>
+          <text x="100" y="118" text-anchor="middle" font-family="Kalam, cursive" font-size="11" fill="#F7F3EA" data-i18n="lettre.boiteRecettes">&amp; recettes</text>
           <!-- Le petit drapeau (il se lève quand une lettre arrive) -->
           <g class="boite__drapeau">
             <rect x="164" y="66" width="5" height="48" rx="2" fill="#4A3424"/>
             <path d="M169 66 L196 66 L190 75 L196 84 L169 84 Z" fill="#C8643B" stroke="#4A3424" stroke-width="1.5"/>
           </g>
         </svg>
-        <span class="boite-aux-lettres__etiquette">Clique pour écrire ta lettre</span>
+        <span class="boite-aux-lettres__etiquette" data-i18n="lettre.cliquer">Clique pour écrire ta lettre</span>
       </button>
 
       <!-- Le message après l'envoi -->
       <div class="lettre-envoyee" id="lettre-envoyee" role="status" hidden>
-        <p class="lettre-envoyee__titre">Ta recette est bien arrivée !</p>
-        <p class="lettre-envoyee__texte">Elle apparaîtra bientôt sur la carte. Merci, explorateur·rice ✦</p>
-        <button class="lien-manuscrit" id="lettre-nouvelle" type="button">✎ Écrire une autre recette</button>
+        <p class="lettre-envoyee__titre" data-i18n="lettre.envoyeeTitre">Ta recette est bien arrivée !</p>
+        <p class="lettre-envoyee__texte" data-i18n="lettre.envoyeeTexte">Elle apparaîtra bientôt sur la carte. Merci, explorateur·rice ✦</p>
+        <button class="lien-manuscrit" id="lettre-nouvelle" type="button" data-i18n="lettre.nouvelle">✎ Écrire une autre recette</button>
       </div>
 
       <!-- La lettre (le formulaire) -->
       <form class="lettre" id="lettre" hidden novalidate>
-        <span class="lettre__timbre" aria-hidden="true">✦<br>Poste<br>gourmande</span>
+        <span class="lettre__timbre" aria-hidden="true" data-i18n-html="lettre.timbre">✦<br>Poste<br>gourmande</span>
         <p class="lettre__date" id="lettre-date"></p>
-        <p class="lettre__salutation">Chère équipe du Carnet des Saveurs,</p>
+        <p class="lettre__salutation" data-i18n="lettre.salutation">Chère équipe du Carnet des Saveurs,</p>
 
         <div class="lettre__bloc">
           <p class="lettre__phrase">
-            Je m'appelle
-            <input class="lettre__ligne lettre__ligne--courte" id="champ-prenom" name="prenom" type="text" autocomplete="given-name" placeholder="ton prénom" aria-label="Ton prénom" data-erreur="Il manque ton prénom, tout en haut de la lettre !">
-            et je viens de
-            <input class="lettre__ligne lettre__ligne--courte" name="pays" type="text" placeholder="ton pays" aria-label="Ton pays" data-erreur="De quel pays vient ta recette ?">.
+            <span data-i18n="lettre.jeMappelle">Je m'appelle</span>
+            <input class="lettre__ligne lettre__ligne--courte" id="champ-prenom" name="prenom" type="text" autocomplete="given-name" data-i18n-attr="placeholder:lettre.prenom; aria-label:lettre.prenomAria; data-erreur:lettre.prenomErreur" placeholder="ton prénom" aria-label="Ton prénom" data-erreur="Il manque ton prénom, tout en haut de la lettre !">
+            <span data-i18n="lettre.etJeViensDe">et je viens de</span>
+            <input class="lettre__ligne lettre__ligne--courte" name="pays" type="text" data-i18n-attr="placeholder:lettre.pays; aria-label:lettre.paysAria; data-erreur:lettre.paysErreur" placeholder="ton pays" aria-label="Ton pays" data-erreur="De quel pays vient ta recette ?">.
           </p>
         </div>
 
         <div class="lettre__bloc">
           <p class="lettre__phrase">
-            Je voudrais vous faire goûter
-            <input class="lettre__ligne lettre__ligne--longue" name="plat" type="text" placeholder="le nom du plat" aria-label="Le nom du plat" data-erreur="Comment s'appelle ton plat ?">
+            <span data-i18n="lettre.faireGouter">Je voudrais vous faire goûter</span>
+            <input class="lettre__ligne lettre__ligne--longue" name="plat" type="text" data-i18n-attr="placeholder:lettre.plat; aria-label:lettre.platAria; data-erreur:lettre.platErreur" placeholder="le nom du plat" aria-label="Le nom du plat" data-erreur="Comment s'appelle ton plat ?">
           </p>
         </div>
 
         <div class="lettre__bloc">
-          <fieldset class="lettre__choix" data-erreur="Dis-nous si c'est une entrée, un plat ou un dessert.">
-            <legend class="lettre__etiquette">C'est…</legend>
-            <label><input type="radio" name="categorie" value="entrée"> une entrée</label>
-            <label><input type="radio" name="categorie" value="plat"> un plat</label>
-            <label><input type="radio" name="categorie" value="dessert"> un dessert</label>
+          <fieldset class="lettre__choix" data-i18n-attr="data-erreur:lettre.categorieErreur" data-erreur="Dis-nous si c'est une entrée, un plat ou un dessert.">
+            <legend class="lettre__etiquette" data-i18n="lettre.cEst">C'est…</legend>
+            <label><input type="radio" name="categorie" value="entrée"> <span data-i18n="lettre.uneEntree">une entrée</span></label>
+            <label><input type="radio" name="categorie" value="plat"> <span data-i18n="lettre.unPlat">un plat</span></label>
+            <label><input type="radio" name="categorie" value="dessert"> <span data-i18n="lettre.unDessert">un dessert</span></label>
           </fieldset>
-          <fieldset class="lettre__choix" data-erreur="C'est plutôt sucré ou salé ?">
-            <legend class="lettre__etiquette">Plutôt…</legend>
-            <label><input type="radio" name="gout" value="sucré"> sucré</label>
-            <label><input type="radio" name="gout" value="salé"> salé</label>
+          <fieldset class="lettre__choix" data-i18n-attr="data-erreur:lettre.goutErreur" data-erreur="C'est plutôt sucré ou salé ?">
+            <legend class="lettre__etiquette" data-i18n="lettre.plutot">Plutôt…</legend>
+            <label><input type="radio" name="gout" value="sucré"> <span data-i18n="lettre.sucre">sucré</span></label>
+            <label><input type="radio" name="gout" value="salé"> <span data-i18n="lettre.sale">salé</span></label>
           </fieldset>
-          <label class="lettre__case"><input type="checkbox" name="vegetarien" value="oui"> C'est un plat végétarien</label>
+          <label class="lettre__case"><input type="checkbox" name="vegetarien" value="oui"> <span data-i18n="lettre.vegetarien">C'est un plat végétarien</span></label>
         </div>
 
         <div class="lettre__bloc">
-          <label class="lettre__etiquette" for="champ-ingredients">Les ingrédients (avec les quantités, et pour combien de personnes)</label>
-          <textarea class="lettre__zone" id="champ-ingredients" name="ingredients" rows="5" placeholder="Ex : 500 g de farine, 3 œufs, 1 pincée de sel… (pour 4 personnes)" data-erreur="Il manque la liste des ingrédients !"></textarea>
+          <label class="lettre__etiquette" for="champ-ingredients" data-i18n="lettre.ingredients">Les ingrédients (avec les quantités, et pour combien de personnes)</label>
+          <textarea class="lettre__zone" id="champ-ingredients" name="ingredients" rows="5" data-i18n-attr="placeholder:lettre.ingredientsExemple; data-erreur:lettre.ingredientsErreur" placeholder="Ex : 500 g de farine, 3 œufs, 1 pincée de sel… (pour 4 personnes)" data-erreur="Il manque la liste des ingrédients !"></textarea>
         </div>
 
         <div class="lettre__bloc">
-          <label class="lettre__etiquette" for="champ-etapes">Les étapes de la recette</label>
-          <textarea class="lettre__zone" id="champ-etapes" name="etapes" rows="6" placeholder="1. … 2. … 3. …" data-erreur="Il manque les étapes : comment est-ce qu'on le prépare ?"></textarea>
+          <label class="lettre__etiquette" for="champ-etapes" data-i18n="lettre.etapes">Les étapes de la recette</label>
+          <textarea class="lettre__zone" id="champ-etapes" name="etapes" rows="6" placeholder="1. … 2. … 3. …" data-i18n-attr="data-erreur:lettre.etapesErreur" data-erreur="Il manque les étapes : comment est-ce qu'on le prépare ?"></textarea>
         </div>
 
         <div class="lettre__bloc">
-          <label class="lettre__etiquette" for="champ-occasion">Quand le mange-t-on ?</label>
-          <textarea class="lettre__zone" id="champ-occasion" name="occasion" rows="3" placeholder="Pour les fêtes, le dimanche en famille, au goûter…"></textarea>
+          <label class="lettre__etiquette" for="champ-occasion" data-i18n="lettre.occasion">Quand le mange-t-on ?</label>
+          <textarea class="lettre__zone" id="champ-occasion" name="occasion" rows="3" data-i18n-attr="placeholder:lettre.occasionExemple" placeholder="Pour les fêtes, le dimanche en famille, au goûter…"></textarea>
         </div>
 
         <div class="lettre__bloc">
-          <label class="lettre__etiquette" for="champ-fun-fact">Un fun fact sur ce plat ou ton pays</label>
-          <textarea class="lettre__zone" id="champ-fun-fact" name="fun_fact" rows="3" placeholder="Le savais-tu ?…"></textarea>
+          <label class="lettre__etiquette" for="champ-fun-fact" data-i18n="lettre.funFact">Un fun fact sur ce plat ou ton pays</label>
+          <textarea class="lettre__zone" id="champ-fun-fact" name="fun_fact" rows="3" data-i18n-attr="placeholder:lettre.funFactExemple" placeholder="Le savais-tu ?…"></textarea>
         </div>
 
         <div class="lettre__bloc">
           <fieldset class="lettre__conseils">
-            <legend class="lettre__etiquette">Tes 3 conseils pour voyager dans ton pays</legend>
-            <p class="lettre__phrase">1. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_1" type="text" aria-label="Conseil numéro 1"></p>
-            <p class="lettre__phrase">2. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_2" type="text" aria-label="Conseil numéro 2"></p>
-            <p class="lettre__phrase">3. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_3" type="text" aria-label="Conseil numéro 3"></p>
+            <legend class="lettre__etiquette" data-i18n="lettre.conseils">Tes 3 conseils pour voyager dans ton pays</legend>
+            <p class="lettre__phrase">1. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_1" type="text" aria-label="Conseil numéro 1" data-i18n-attr="aria-label:lettre.conseil1"></p>
+            <p class="lettre__phrase">2. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_2" type="text" aria-label="Conseil numéro 2" data-i18n-attr="aria-label:lettre.conseil2"></p>
+            <p class="lettre__phrase">3. <input class="lettre__ligne lettre__ligne--pleine" name="conseil_3" type="text" aria-label="Conseil numéro 3" data-i18n-attr="aria-label:lettre.conseil3"></p>
           </fieldset>
         </div>
 
         <div class="lettre__bloc">
-          <label class="lettre__etiquette" for="champ-email">Ton e-mail (facultatif, pour te prévenir quand ta recette sera en ligne)</label>
-          <input class="lettre__ligne lettre__ligne--pleine" id="champ-email" name="email" type="email" autocomplete="email" placeholder="toi@exemple.com">
+          <label class="lettre__etiquette" for="champ-email" data-i18n="lettre.email">Ton e-mail (facultatif, pour te prévenir quand ta recette sera en ligne)</label>
+          <input class="lettre__ligne lettre__ligne--pleine" id="champ-email" name="email" type="email" autocomplete="email" data-i18n-attr="placeholder:lettre.emailExemple" placeholder="toi@exemple.com">
         </div>
 
         <div class="lettre__bloc">
           <label class="lettre__case lettre__case--publication">
-            <input type="checkbox" name="publication" value="oui" data-erreur="Coche la petite case pour nous autoriser à publier ta recette.">
-            J'accepte que ma recette soit publiée sur le site.
+            <input type="checkbox" name="publication" value="oui" data-i18n-attr="data-erreur:lettre.publicationErreur" data-erreur="Coche la petite case pour nous autoriser à publier ta recette.">
+            <span data-i18n="lettre.publication">J'accepte que ma recette soit publiée sur le site.</span>
           </label>
         </div>
 
         <!-- Piège à robots (invisible pour les humains) -->
         <input class="visuellement-cache" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <p class="lettre__signature">Avec toute ma gourmandise,<br><span id="lettre-signature">…</span></p>
+        <p class="lettre__signature"><span data-i18n="lettre.signature">Avec toute ma gourmandise,</span><br><span id="lettre-signature">…</span></p>
 
         <p class="lettre__erreur" id="lettre-erreur" role="alert" hidden></p>
 
         <button class="lettre__envoyer" id="lettre-envoyer" type="submit">
           <span class="lettre__cachet" aria-hidden="true">✉</span>
-          <span class="lettre__envoyer-texte">Glisser dans la boîte</span>
+          <span class="lettre__envoyer-texte" data-i18n="lettre.envoyer">Glisser dans la boîte</span>
         </button>
       </form>
     </section> 
@@ -723,14 +725,14 @@
         <circle cx="160" cy="74" r="2.4"/>
         <circle cx="105" cy="74" r="1.8"/>
       </svg>
-      <figcaption>Constellation du Navire gourmand</figcaption>
+      <figcaption data-i18n="pied.constellation">Constellation du Navire gourmand</figcaption>
     </figure>
 
-    <p class="pied__message">Bon voyage, et bon appétit !</p>
+    <p class="pied__message" data-i18n="pied.message">Bon voyage, et bon appétit !</p>
     <!-- ✎ Mets vos noms à la place du texte entre crochets -->
-    <p class="pied__credits">Un projet de <span class="pied__noms">Rinah, Selma, Youmna et Clara</span></p>
-    <p class="pied__merci">Merci à tous les étudiant·es Erasmus et aux personnes aux origines du monde qui nous ont confié leurs recettes, leurs souvenirs et leurs bonnes adresses ✦</p>
-    <p class="pied__petit">Le Carnet des Saveurs du Monde</p>
+    <p class="pied__credits"><span data-i18n="pied.unProjetDe">Un projet de</span> <span class="pied__noms" data-i18n="pied.noms">Rinah, Selma, Youmna et Clara</span></p>
+    <p class="pied__merci" data-i18n="pied.merci">Merci à tous les étudiant·es Erasmus et aux personnes aux origines du monde qui nous ont confié leurs recettes, leurs souvenirs et leurs bonnes adresses ✦</p>
+    <p class="pied__petit" data-i18n="pied.petit">Le Carnet des Saveurs du Monde</p>
 
     <!-- Retour en haut en montgolfière (#top = tout en haut de la page) -->
     <a class="montgolfiere" href="#top">
@@ -742,7 +744,7 @@
         <rect x="21" y="70" width="18" height="11" rx="2" fill="#8A5A36" stroke="#4A3424" stroke-width="1.2"/>
         <path d="M21 75 H39" stroke="#4A3424" stroke-width="1"/>
       </svg>
-      <span class="montgolfiere__texte">Retour en haut</span>
+      <span class="montgolfiere__texte" data-i18n="pied.retourEnHaut">Retour en haut</span>
     </a>
   </footer>
 
@@ -755,10 +757,10 @@
     <!-- Fond assombri et flou : cliquer dessus referme le carnet -->
     <div class="carnet-scene__fond" data-fermer></div>
 
-    <div class="carnet" id="carnet" role="dialog" aria-modal="true" aria-label="Carnet de voyage">
+    <div class="carnet" id="carnet" role="dialog" aria-modal="true" aria-label="Carnet de voyage" data-i18n-attr="aria-label:carnet.aria">
 
       <!-- Les onglets de couleur sur le bord (créés par le JavaScript) -->
-      <nav class="carnet__onglets" id="carnet-onglets" aria-label="Pages du carnet"></nav>
+      <nav class="carnet__onglets" id="carnet-onglets" aria-label="Pages du carnet" data-i18n-attr="aria-label:carnet.onglets"></nav>
 
       <!-- L'intérieur : les pages (remplies par le JavaScript) -->
       <div class="carnet__livre" id="carnet-livre">
@@ -774,13 +776,13 @@
       </div>
 
       <!-- Flèches à l'encre pour tourner les pages -->
-      <button class="carnet__fleche carnet__fleche--precedente" type="button" data-action="precedente" aria-label="Page précédente">
+      <button class="carnet__fleche carnet__fleche--precedente" type="button" data-action="precedente" aria-label="Page précédente" data-i18n-attr="aria-label:carnet.pagePrecedente">
         <svg viewBox="0 0 64 40" aria-hidden="true">
           <path d="M6 22 C 18 18, 34 24, 52 19" />
           <path d="M42 9 L54 19 L43 30" />
         </svg>
       </button>
-      <button class="carnet__fleche carnet__fleche--suivante" type="button" data-action="suivante" aria-label="Page suivante">
+      <button class="carnet__fleche carnet__fleche--suivante" type="button" data-action="suivante" aria-label="Page suivante" data-i18n-attr="aria-label:carnet.pageSuivante">
         <svg viewBox="0 0 64 40" aria-hidden="true">
           <path d="M6 22 C 18 18, 34 24, 52 19" />
           <path d="M42 9 L54 19 L43 30" />
@@ -788,7 +790,7 @@
       </button>
 
       <!-- Bouton pour refermer le carnet -->
-      <button class="bouton-tampon carnet__fermer" type="button" data-fermer aria-label="Refermer le carnet">×</button>
+      <button class="bouton-tampon carnet__fermer" type="button" data-fermer aria-label="Refermer le carnet" data-i18n-attr="aria-label:carnet.refermerAria">×</button>
     </div>
   </div>
 
@@ -798,6 +800,9 @@
        ========================================================= -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <!-- ★ Les trois langues : les textes, puis le moteur (avant tous les autres fichiers) -->
+  <script src="data/traductions.js"></script>
+  <script src="langue.js"></script>
   <script src="data/recettes.js"></script>
   <script src="script.js"></script>
     <script src="jeu.js"></script>

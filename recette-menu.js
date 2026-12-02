@@ -39,6 +39,10 @@
     return copie;
   }
 
+  // ★ LANGUES : raccourcis vers les traductions (data/traductions.js)
+  const t = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
+  const enLangue = (valeur) => (window.Langue ? Langue.texte(valeur) : valeur);
+
   // Ouvre le carnet d'une recette (fonction de script.js)
   function ouvrirLeCarnet(recette) {
     if (typeof ouvrirCarnet === "function") ouvrirCarnet(recette);
@@ -109,24 +113,29 @@
     const boutonRetourner = document.getElementById("cpm-retourner");
     const boutonOuvrir = document.getElementById("cpm-ouvrir");
 
-    // On remplit la carte postale
-    document.getElementById("cpm-intitule").textContent = PERIODE === "jour" ? "La recette du jour" : "La recette du mois";
     document.getElementById("cpm-dessin").innerHTML = dessinDuPlat(recette);
-    document.getElementById("cpm-pays").textContent = recette.pays;
-
     const timbre = document.getElementById("cpm-timbre");
     timbre.style.setProperty("--couleur-timbre", `var(--${recette.couleur || "bleu-egeen"})`);
-    timbre.append(el("span", "", "✦"), el("span", "", recette.pays));
 
-    // Le cachet de la poste : la date du jour
-    document.getElementById("cpm-date").textContent = new Date()
-      .toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" })
-      .toUpperCase();
+    // On remplit (ou réécrit, si la langue change) les textes de la carte postale
+    function remplirCartePostale() {
+      document.getElementById("cpm-intitule").textContent = PERIODE === "jour" ? t("chef.recetteDuJour") : t("chef.recetteDuMois");
+      document.getElementById("cpm-pays").textContent = enLangue(recette.pays);
+      timbre.replaceChildren(el("span", "", "✦"), el("span", "", enLangue(recette.pays)));
 
-    // Le verso. "phrase" est facultatif dans recettes.js : sinon on prend les occasions.
-    document.getElementById("cpm-plat").textContent = recette.plat;
-    document.getElementById("cpm-phrase").textContent = recette.phrase || recette.occasions || "";
-    document.getElementById("cpm-etudiant").textContent = `— ${recette.etudiant}`;
+      // Le cachet de la poste : la date du jour
+      const locale = window.Langue ? Langue.locale() : "fr-FR";
+      document.getElementById("cpm-date").textContent = new Date()
+        .toLocaleDateString(locale, { day: "2-digit", month: "short", year: "numeric" })
+        .toUpperCase();
+
+      // Le verso. "phrase" est facultatif dans recettes.js : sinon on prend les occasions.
+      document.getElementById("cpm-plat").textContent = enLangue(recette.plat);
+      document.getElementById("cpm-phrase").textContent = enLangue(recette.phrase) || enLangue(recette.occasions) || "";
+      document.getElementById("cpm-etudiant").textContent = `— ${recette.etudiant}`;
+    }
+    remplirCartePostale();
+    document.addEventListener("langue-changee", remplirCartePostale);
 
     // Retourner la carte
     function retourner() {
@@ -151,11 +160,11 @@
   const zoneMenu = document.getElementById("ardoise-menu");
   const boutonMenu = document.getElementById("ardoise-bouton");
 
-  const CATEGORIES = [
-    { cle: "entree",  titre: "Entrée",  manque: "Le chef cherche encore une entrée…" },
-    { cle: "plat",    titre: "Plat",    manque: "Le chef cherche encore un plat…" },
-    { cle: "dessert", titre: "Dessert", manque: "Le chef cherche encore un dessert…" }
-  ];
+  // Les textes de chaque catégorie sont dans data/traductions.js
+  // (menu.entree, menu.manque.entree, menu.autrePays.entree…)
+  const CATEGORIES = [{ cle: "entree" }, { cle: "plat" }, { cle: "dessert" }];
+
+  let dernierMenu = null; // pour réécrire le même menu si la langue change
 
   // Tire au hasard une entrée, un plat et un dessert de 3 pays différents.
   // On essaie plusieurs fois et on garde le menu le plus complet.
@@ -187,46 +196,61 @@
     return { menu: meilleur, parCategorie };
   }
 
-  function afficherMenu() {
-    const { menu, parCategorie } = composerMenu();
+  function afficherMenu(menuDejaChoisi) {
+    const { menu, parCategorie } = menuDejaChoisi || composerMenu();
+    dernierMenu = { menu, parCategorie };
     zoneMenu.replaceChildren();
 
     CATEGORIES.forEach((categorie, i) => {
       const ligne = el("div", "ardoise__ligne s-ecrit");
       ligne.style.setProperty("--delai", `${i * 0.8}s`); // les lignes s'écrivent l'une après l'autre
-      ligne.append(el("span", "ardoise__categorie", categorie.titre));
+      ligne.append(el("span", "ardoise__categorie", t(`menu.${categorie.cle}`)));
 
       const recette = menu[i];
       if (recette) {
         // Le plat : cliquable, il ouvre son carnet
         const bouton = el("button", "ardoise__plat");
         bouton.type = "button";
-        bouton.setAttribute("aria-label", `${recette.plat} (${recette.pays}) : ouvrir le carnet`);
-        bouton.append(el("span", "ardoise__nom", recette.plat), el("span", "ardoise__pays", `~ ${recette.pays} ~`));
+        const plat = enLangue(recette.plat);
+        const pays = enLangue(recette.pays);
+        bouton.setAttribute("aria-label", t("menu.platAria", { plat, pays }));
+        bouton.append(el("span", "ardoise__nom", plat), el("span", "ardoise__pays", `~ ${pays} ~`));
         bouton.addEventListener("click", () => ouvrirLeCarnet(recette));
         ligne.append(bouton);
       } else {
         // Pas assez de recettes : un petit mot du chef
         const message = parCategorie[i].length
-          ? `Le chef cherche encore un ${categorie.titre.toLowerCase()} d'un autre pays…`
-          : categorie.manque;
+          ? t(`menu.autrePays.${categorie.cle}`)
+          : t(`menu.manque.${categorie.cle}`);
         ligne.append(el("p", "ardoise__manque", message));
-        const lien = el("a", "ardoise__lien", "Propose le tien dans la boîte aux lettres ↓");
+        const lien = el("a", "ardoise__lien", t("menu.proposer"));
         lien.href = "#boite-aux-lettres";
         ligne.append(lien);
       }
       zoneMenu.append(ligne);
     });
 
-    const fin = el("p", "ardoise__fin s-ecrit", "Bon appétit !");
+    const fin = el("p", "ardoise__fin s-ecrit", t("carnet.bonAppetit"));
     fin.style.setProperty("--delai", `${CATEGORIES.length * 0.8}s`);
     zoneMenu.append(fin);
 
-    boutonMenu.textContent = "Un autre menu !";
+    boutonMenu.textContent = t("menu.autre");
   }
 
   if (zoneMenu && boutonMenu) {
-    boutonMenu.addEventListener("click", afficherMenu);
+    boutonMenu.textContent = t("menu.composer");
+    boutonMenu.addEventListener("click", () => afficherMenu());
+
+    // ★ LANGUES : on réécrit le même menu (et le bouton) dans la nouvelle langue
+    document.addEventListener("langue-changee", () => {
+      if (dernierMenu) {
+        afficherMenu(dernierMenu);
+        // les lignes sont déjà écrites : pas besoin de rejouer l'animation
+        zoneMenu.querySelectorAll(".s-ecrit").forEach((ligne) => ligne.style.setProperty("--delai", "0s"));
+      } else {
+        boutonMenu.textContent = t("menu.composer");
+      }
+    });
   }
 
 })();

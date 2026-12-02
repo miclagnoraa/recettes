@@ -15,10 +15,16 @@
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const avecSouris = window.matchMedia("(hover: hover)").matches;
 
+  // ★ LANGUES : raccourcis vers les traductions (data/traductions.js)
+  const t = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
+  const enLangue = (valeur) => (window.Langue ? Langue.texte(valeur) : valeur);
+
   // Sur téléphone, on adapte la petite phrase d'explication
+  // (on change sa clé : langue.js la traduira aussi quand la langue change)
   const intro = document.querySelector(".zone-mur__intro");
   if (intro && !avecSouris) {
-    intro.textContent = "Touche une photo pour la retourner, puis touche-la encore pour ouvrir son carnet.";
+    intro.dataset.i18n = "mur.introTactile";
+    intro.textContent = t("mur.introTactile");
   }
 
   // Les couleurs pour les avatars et les punaises
@@ -80,7 +86,6 @@
 
     const carte = el("button", "polaroid__carte");
     carte.type = "button";
-    carte.setAttribute("aria-label", `${recette.etudiant}, ${recette.pays} : ouvrir le carnet « ${recette.plat} »`);
 
     // --- Recto : photo (ou avatar) + prénom ---
     const recto = el("span", "polaroid__face polaroid__face--recto");
@@ -98,13 +103,9 @@
     }
     recto.append(photo, el("span", "polaroid__prenom", recette.etudiant));
 
-    // --- Verso : pays, ville, plat, phrase ---
+    // --- Verso : pays, ville, plat, phrase (écrits dans la langue choisie) ---
     const verso = el("span", "polaroid__face polaroid__face--verso");
-    verso.append(el("span", "polaroid__pays", recette.pays));
-    if (recette.ville) verso.append(el("span", "polaroid__ville", recette.ville));
-    verso.append(el("span", "polaroid__plat", recette.plat));
-    if (recette.phrasePerso) verso.append(el("span", "polaroid__phrase", `« ${recette.phrasePerso} »`));
-    verso.append(el("span", "polaroid__ouvrir", "Ouvrir le carnet →"));
+    ecrireVerso(carte, verso, recette);
 
     carte.append(recto, verso);
     polaroid.append(carte);
@@ -132,9 +133,30 @@
     return polaroid;
   }
 
+  // ★ LANGUES : écrit (ou réécrit) le dos du polaroid et son nom pour les lecteurs d'écran
+  function ecrireVerso(carte, verso, recette) {
+    const pays = enLangue(recette.pays);
+    const plat = enLangue(recette.plat);
+    carte.setAttribute("aria-label", t("mur.aria", { etudiant: recette.etudiant, pays, plat }));
+    verso.replaceChildren(el("span", "polaroid__pays", pays));
+    if (recette.ville) verso.append(el("span", "polaroid__ville", enLangue(recette.ville)));
+    verso.append(el("span", "polaroid__plat", plat));
+    const phrase = enLangue(recette.phrasePerso);
+    if (phrase) verso.append(el("span", "polaroid__phrase", `« ${phrase} »`));
+    verso.append(el("span", "polaroid__ouvrir", t("mur.ouvrir")));
+  }
+
   // Une recette = un polaroid
   const polaroids = RECETTES.map(creerPolaroid);
   liste.append(...polaroids);
+
+  // ★ LANGUES : quand la langue change, on réécrit le dos de chaque polaroid
+  document.addEventListener("langue-changee", () => {
+    polaroids.forEach((polaroid, i) => {
+      const carte = polaroid.querySelector(".polaroid__carte");
+      ecrireVerso(carte, carte.querySelector(".polaroid__face--verso"), RECETTES[i]);
+    });
+  });
 
 
   /* ---------- 4. LES FICELLES ROUGES ET LES PUNAISES ---------- */

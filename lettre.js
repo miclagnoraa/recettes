@@ -37,9 +37,20 @@
 
   const attendre = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  // La date du jour en haut de la lettre
-  document.getElementById("lettre-date").textContent =
-    "Le " + new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  // ★ LANGUES : raccourci vers les traductions (data/traductions.js)
+  const t = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
+
+  // La date du jour en haut de la lettre, écrite à la façon de la langue choisie
+  function ecrireDate() {
+    const locale = window.Langue ? Langue.locale() : "fr-FR";
+    const date = new Date().toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("lettre-date").textContent = t("lettre.date", { date });
+  }
+  ecrireDate();
+  document.addEventListener("langue-changee", () => {
+    ecrireDate();
+    if (!boutonEnvoyer.disabled) texteEnvoyer.textContent = t("lettre.envoyer");
+  });
 
   // La signature reprend le prénom écrit en haut
   champPrenom.addEventListener("input", () => {
@@ -119,7 +130,7 @@
     const email = lettre.elements.email;
     const adresse = email.value.trim();
     if (adresse && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) {
-      return { element: email, message: "Ton adresse e-mail a l'air bizarre… vérifie-la (ou laisse la ligne vide)." };
+      return { element: email, message: t("lettre.erreurEmail") };
     }
     return null;
   }
@@ -192,16 +203,18 @@
 
     // L'identifiant Formspree n'a pas encore été collé ?
     if (!FORMSPREE_ID || FORMSPREE_ID.startsWith("COLLE")) {
-      afficherErreur("La boîte aux lettres n'est pas encore reliée à la poste : il manque l'identifiant Formspree dans lettre.js.");
+      afficherErreur(t("lettre.erreurFormspree"));
       return;
     }
 
     boutonEnvoyer.disabled = true;
-    texteEnvoyer.textContent = "Le facteur arrive…";
+    texteEnvoyer.textContent = t("lettre.facteur");
 
     // On prépare le contenu de la lettre
     const contenu = new FormData(lettre);
     if (!contenu.has("vegetarien")) contenu.append("vegetarien", "non");
+    // ★ LANGUES : on note dans quelle langue la lettre a été écrite
+    contenu.append("langue", window.Langue ? Langue.actuelle : "fr");
     contenu.append("_subject", `Nouvelle recette : ${lettre.elements.plat.value.trim()} (${lettre.elements.pays.value.trim()})`);
 
     try {
@@ -217,10 +230,10 @@
       signature.textContent = "…";
     } catch (erreur) {
       console.error(erreur);
-      afficherErreur("Le facteur s'est perdu en chemin… Vérifie ta connexion internet et réessaie. Ta lettre n'a pas été effacée !");
+      afficherErreur(t("lettre.erreurReseau"));
     } finally {
       boutonEnvoyer.disabled = false;
-      texteEnvoyer.textContent = "Glisser dans la boîte";
+      texteEnvoyer.textContent = t("lettre.envoyer");
     }
   });
 

@@ -402,7 +402,7 @@
   // Les 4 décors : îles grecques → désert → montagnes → ville asiatique
   const DECORS = [
     {
-      nom: "Îles grecques",
+      cle: "jeu.decor.1", // nom traduit dans data/traductions.js
       ciel: ciel("#8EC5E0", "#F7F3EA"),
       loin: creerCalque((c) => {
         disque(c, "#E8B64A", 240, 22, 7);                              // soleil
@@ -431,7 +431,7 @@
       cailloux: "#C9B27E"
     },
     {
-      nom: "Désert",
+      cle: "jeu.decor.2",
       ciel: ciel("#F3D9A0", "#FBF2E0"),
       loin: creerCalque((c) => {
         disque(c, "#F7E7B5", 70, 30, 12);                              // soleil pâle
@@ -447,7 +447,7 @@
       cailloux: "#C79F5B"
     },
     {
-      nom: "Montagnes",
+      cle: "jeu.decor.3",
       ciel: ciel("#A9CFE3", "#F7F3EA"),
       loin: creerCalque((c) => {
         montagne(c, 60, SOL - 4, 140, 64);
@@ -465,7 +465,7 @@
       cailloux: "#8C7A55"
     },
     {
-      nom: "Ville asiatique",
+      cle: "jeu.decor.4",
       ciel: ciel("#E9B7A4", "#F7E7D6"),
       loin: creerCalque((c) => {
         disque(c, "#F6D6C4", 230, 34, 14);                             // grand soleil couchant
@@ -538,7 +538,7 @@
     const texte = document.createElement("span");
     texte.className = "notification-tampon__texte";
     const titre = document.createElement("strong");
-    titre.textContent = "Tampon spécial gagné !";
+    titre.textContent = window.Langue ? Langue.t("notif.tamponSpecialGagne") : "Tampon spécial gagné !";
     texte.append(titre, nom);
 
     notification.append(tampon, texte);
@@ -548,6 +548,12 @@
     notification.classList.add("visible");
     setTimeout(() => notification.classList.remove("visible"), 4500);
     setTimeout(() => notification.remove(), 5200);
+  }
+
+
+  // ★ LANGUES : le nom du décor dans la langue choisie
+  function nomDecor(index) {
+    return window.Langue ? Langue.t(DECORS[index].cle) : DECORS[index].cle;
   }
 
 
@@ -585,6 +591,12 @@
   const cinqChiffres = (n) => String(Math.floor(n)).padStart(5, "0");
   affichageRecord.textContent = cinqChiffres(record);
 
+  // ★ LANGUES : le nom du décor s'affiche (et se retraduit) dans la langue choisie
+  affichageDecor.textContent = nomDecor(indexDecor);
+  document.addEventListener("langue-changee", () => {
+    affichageDecor.textContent = nomDecor(indexDecor);
+  });
+
   function reinitialiser() {
     score = 0;
     distance = 0;
@@ -602,7 +614,7 @@
     baisserDemande = false;
     dernierScoreAffiche = -1;
     Object.assign(joueur, { y: SOL - 14, l: 12, h: 14, vy: 0, auSol: true, baisse: false });
-    affichageDecor.textContent = DECORS[0].nom;
+    affichageDecor.textContent = nomDecor(0);
   }
 
 
@@ -745,7 +757,7 @@
       decorPrecedent = indexDecor;
       indexDecor = nouveauDecor;
       fondu = 0;
-      affichageDecor.textContent = DECORS[nouveauDecor].nom;
+      affichageDecor.textContent = nomDecor(nouveauDecor);
       affichageDecor.classList.remove("change");
       void affichageDecor.offsetWidth;
       affichageDecor.classList.add("change");
@@ -819,7 +831,7 @@
     if (!tamponDejaVerifie && score >= POINTS_TAMPON) {
       tamponDejaVerifie = true;
       if (gagnerTamponSpecial("explorateur-intrepide", "Explorateur intrépide")) {
-        afficherNotificationTampon("Explorateur intrépide");
+        afficherNotificationTampon(window.Langue ? Langue.t("special.explorateur") : "Explorateur intrépide");
       }
     }
 

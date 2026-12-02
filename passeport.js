@@ -17,19 +17,28 @@
   const TAMPONS_PAR_PAGE = 6;
   const TOTAL_PAYS = RECETTES.length;
 
+  // ★ LANGUES : raccourcis vers les traductions (data/traductions.js)
+  const t = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
+
   // Les titres à débloquer (triés du plus petit au plus grand)
+  // "cle" = le nom du titre dans data/traductions.js
   const TITRES = [
-    { seuil: 1, nom: "Touriste curieux" },
-    { seuil: 5, nom: "Voyageur gourmand" },
-    { seuil: 10, nom: "Grand explorateur" },
-    { seuil: TOTAL_PAYS, nom: "Légende des saveurs" }
+    { seuil: 1, cle: "titre.touriste" },
+    { seuil: 5, cle: "titre.voyageur" },
+    { seuil: 10, cle: "titre.explorateur" },
+    { seuil: TOTAL_PAYS, cle: "titre.legende" }
   ].sort((a, b) => a.seuil - b.seuil);
 
-  // Les tampons spéciaux et leurs emplacements
+  // Les tampons spéciaux et leurs emplacements (noms et indices traduits)
   const SPECIAUX = [
-    { id: "explorateur-intrepide", nom: "Explorateur intrépide", indice: "Atteins 1000 points à la course de l'explorateur", couleur: "#C2457A", symbole: "✦" },
-    { id: "fin-connaisseur", nom: "Fin connaisseur", indice: "Fais 5/5 au quiz du globe-trotter", couleur: "#7A8B4A", symbole: "❦" }
+    { id: "explorateur-intrepide", cle: "special.explorateur", cleIndice: "special.explorateurIndice", couleur: "#C2457A", symbole: "✦" },
+    { id: "fin-connaisseur", cle: "special.connaisseur", cleIndice: "special.connaisseurIndice", couleur: "#7A8B4A", symbole: "❦" }
   ];
+
+  // Le nom d'un pays dans la langue choisie (à partir de son code)
+  function nomDuPays(code, nomEnregistre) {
+    return window.Langue ? Langue.nomPays(code, nomEnregistre) : nomEnregistre;
+  }
 
   // Les formes et couleurs possibles pour les tampons des pays
   const FORMES = ["rond", "ovale", "rect"];
@@ -54,8 +63,9 @@
   }
 
   function formaterDate(iso) {
+    const locale = window.Langue ? Langue.locale() : "fr-FR";
     return new Date(iso)
-      .toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" })
+      .toLocaleDateString(locale, { day: "2-digit", month: "short", year: "numeric" })
       .toUpperCase();
   }
 
@@ -172,16 +182,19 @@
     if (!recette || possede(recette.code)) return false; // un seul tampon par pays
 
     const titreAvant = titreActuel(donnees.tampons.length);
-    donnees.tampons.push({ code: recette.code, pays: recette.pays, date: new Date().toISOString() });
+    // On garde le nom français dans la sauvegarde (il sert à choisir la forme du tampon) ;
+    // à l'affichage, le nom est traduit à partir du code du pays.
+    const paysFrancais = window.Langue ? Langue.texte(recette.pays, "fr") : recette.pays;
+    donnees.tampons.push({ code: recette.code, pays: paysFrancais, date: new Date().toISOString() });
     donnees.nouveaux.push(recette.code);
     sauver();
 
-    notifier(`Nouveau tampon : ${recette.pays} !`, "Il t'attend dans ton passeport.", couleurDuPays(recette.code), "✓");
+    notifier(t("notif.nouveauTampon", { pays: nomDuPays(recette.code, paysFrancais) }), t("notif.tamponAttend"), couleurDuPays(recette.code), "✓");
 
     // Nouveau titre débloqué ?
     const titreApres = titreActuel(donnees.tampons.length);
     if (titreApres && titreApres !== titreAvant) {
-      notifier(`Nouveau titre : ${titreApres.nom} !`, "Félicitations, explorateur·rice !", "#E8B64A", "★");
+      notifier(t("notif.nouveauTitre", { titre: t(titreApres.cle) }), t("notif.felicitations"), "#E8B64A", "★");
     }
 
     dessinerMarques();
@@ -252,7 +265,7 @@
 
   // --- Page 1 : identité ---
   function pageIdentite() {
-    const page = creerPage("Identité de l'explorateur");
+    const page = creerPage(t("passeport.pageIdentite"));
     const nombre = donnees.tampons.length;
     const titre = titreActuel(nombre);
     const prochain = prochainTitre(nombre);
@@ -264,13 +277,13 @@
     const infos = el("div", "passeport__infos");
 
     // Le champ du prénom (sauvegardé à chaque lettre)
-    const label = el("label", "passeport__label", "Prénom d'explorateur");
+    const label = el("label", "passeport__label", t("passeport.prenom"));
     label.htmlFor = "passeport-prenom";
     const champ = el("input", "passeport__champ");
     champ.id = "passeport-prenom";
     champ.type = "text";
     champ.maxLength = 24;
-    champ.placeholder = "Écris ton prénom…";
+    champ.placeholder = t("passeport.prenomPlaceholder");
     champ.autocomplete = "off";
     champ.value = donnees.prenom;
 
@@ -283,8 +296,8 @@
 
     const ligneTitre = el("div", "passeport__ligne");
     ligneTitre.append(
-      el("span", "passeport__label", "Titre"),
-      el("p", "passeport__titre-actuel", titre ? titre.nom : "Explorateur en herbe")
+      el("span", "passeport__label", t("passeport.titreLabel")),
+      el("p", "passeport__titre-actuel", titre ? t(titre.cle) : t("passeport.enHerbe"))
     );
 
     infos.append(label, champ, ligneTitre);
@@ -292,7 +305,7 @@
     page.append(bloc);
 
     // La progression avec une barre dessinée à la main
-    page.append(el("p", "passeport__progression", `${nombre} pays sur ${TOTAL_PAYS} explorés`));
+    page.append(el("p", "passeport__progression", t("passeport.progression", { n: nombre, total: TOTAL_PAYS })));
     const ratio = TOTAL_PAYS ? nombre / TOTAL_PAYS : 0;
     const barre = el("div", "passeport__barre");
     barre.innerHTML = '<svg class="passeport__barre-svg" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">'
@@ -308,9 +321,9 @@
 
     if (prochain) {
       const reste = prochain.seuil - nombre;
-      page.append(el("p", "passeport__prochain", `Prochain titre : ${prochain.nom} (encore ${reste} pays)`));
+      page.append(el("p", "passeport__prochain", t("passeport.prochain", { titre: t(prochain.cle), n: reste })));
     }
-    page.append(el("p", "passeport__delivre", `Délivré le ${formaterDate(donnees.delivre)}`));
+    page.append(el("p", "passeport__delivre", t("passeport.delivre", { date: formaterDate(donnees.delivre) })));
     page.append(machine);
     return page;
   }
@@ -324,10 +337,11 @@
     div.style.setProperty("--decalage-x", `${(h % 13) - 6}px`);
     div.style.setProperty("--decalage-y", `${(h % 9) - 4}px`);
     div.setAttribute("role", "img");
-    div.setAttribute("aria-label", `Tampon ${tampon.pays}, ${formaterDate(tampon.date)}`);
+    const pays = nomDuPays(tampon.code, tampon.pays);
+    div.setAttribute("aria-label", t("passeport.tamponAria", { pays, date: formaterDate(tampon.date) }));
     div.append(
       el("span", "tampon__haut", "✦ Erasmus ✦"),
-      el("span", "tampon__pays", tampon.pays),
+      el("span", "tampon__pays", pays),
       el("span", "tampon__date", formaterDate(tampon.date))
     );
     return div;
@@ -335,10 +349,10 @@
 
   // --- Pages de tampons des pays ---
   function pageTampons(liste, numero, total, animer) {
-    const page = creerPage(total > 1 ? `Tampons des pays (${numero + 1}/${total})` : "Tampons des pays");
+    const page = creerPage(total > 1 ? t("passeport.pageTamponsNumero", { n: numero + 1, total }) : t("passeport.pageTampons"));
 
     if (!liste.length) {
-      page.append(el("p", "passeport__note", "Aucun tampon pour l'instant… Lis le carnet d'un pays jusqu'à ses conseils de voyage pour obtenir ton premier tampon !"));
+      page.append(el("p", "passeport__note", t("passeport.aucunTampon")));
       page.append(el("div", "emplacement-vide", "?"));
       return page;
     }
@@ -351,14 +365,14 @@
 
     if (numero === total - 1) {
       const reste = TOTAL_PAYS - donnees.tampons.length;
-      page.append(el("p", "passeport__note", reste > 0 ? `Encore ${reste} pays à découvrir…` : "Tous les pays sont tamponnés. Chapeau !"));
+      page.append(el("p", "passeport__note", reste > 0 ? t("passeport.encore", { n: reste }) : t("passeport.tous")));
     }
     return page;
   }
 
   // --- Page des tampons spéciaux ---
   function pageSpeciaux(animer) {
-    const page = creerPage("Tampons spéciaux");
+    const page = creerPage(t("passeport.pageSpeciaux"));
     const gagnes = speciauxGagnes();
     const grille = el("div", "emplacements-speciaux");
 
@@ -373,10 +387,10 @@
         tampon.style.setProperty("--couleur", special.couleur);
         tampon.style.setProperty("--rotation", "-8deg");
         tampon.setAttribute("role", "img");
-        tampon.setAttribute("aria-label", `Tampon spécial ${special.nom}`);
+        tampon.setAttribute("aria-label", t("passeport.specialAria", { nom: t(special.cle) }));
         tampon.append(
-          el("span", "tampon__haut", `${special.symbole} Spécial ${special.symbole}`),
-          el("span", "tampon__pays", special.nom),
+          el("span", "tampon__haut", `${special.symbole} ${t("passeport.special")} ${special.symbole}`),
+          el("span", "tampon__pays", t(special.cle)),
           el("span", "tampon__date", formaterDate(gagne.date))
         );
         cadre.classList.add("est-rempli");
@@ -387,8 +401,8 @@
 
       bloc.append(
         cadre,
-        el("p", "emplacement-special__nom", special.nom),
-        el("p", "emplacement-special__indice", gagne ? "Obtenu !" : special.indice)
+        el("p", "emplacement-special__nom", t(special.cle)),
+        el("p", "emplacement-special__indice", gagne ? t("passeport.obtenu") : t(special.cleIndice))
       );
       grille.append(bloc);
     });
@@ -417,7 +431,7 @@
     points.replaceChildren(...pages.map((page, i) => {
       const point = el("button", "passeport__point");
       point.type = "button";
-      point.setAttribute("aria-label", `Aller à la page ${i + 1}`);
+      point.setAttribute("aria-label", t("passeport.allerPage", { n: i + 1 }));
       point.addEventListener("click", () => allerALaPage(i));
       return point;
     }));
@@ -432,7 +446,7 @@
     const nouveauxSpeciaux = speciauxGagnes().filter((t) => !donnees.speciauxVus.includes(t.id)).length;
     const total = donnees.nouveaux.length + nouveauxSpeciaux;
     badge.hidden = total === 0;
-    badge.textContent = total === 1 ? "1 nouveau tampon !" : `${total} nouveaux tampons !`;
+    badge.textContent = t("passeport.badge", { n: total });
   }
 
   // Une fois le passeport ouvert, les nouveaux tampons ont été vus
@@ -536,7 +550,7 @@
     dessinerMarques();
     construirePages(false);
     majCouverture();
-    notifier("Nouveau départ !", "Ton passeport est tout neuf.", "#1F5F8B", "↺");
+    notifier(t("notif.nouveauDepart"), t("notif.passeportNeuf"), "#1F5F8B", "↺");
   });
 
 
@@ -549,6 +563,16 @@
   document.addEventListener("tampon-special-gagne", () => {
     majCouverture();
     if (racine.classList.contains("est-ouvert")) construirePages(false);
+  });
+
+  // ★ LANGUES : on réécrit le passeport dans la nouvelle langue
+  document.addEventListener("langue-changee", () => {
+    majCouverture();
+    if (racine.classList.contains("est-ouvert")) {
+      const position = pagesConteneur.scrollLeft;
+      construirePages(false);
+      pagesConteneur.scrollLeft = position; // on reste sur la même page
+    }
   });
 
   // On rend quelques fonctions accessibles aux autres fichiers (ex : surprise.js)

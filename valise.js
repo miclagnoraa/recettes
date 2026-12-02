@@ -21,6 +21,15 @@
 
   const MAXIMUM = 8; // nombre d'ingrédients maximum dans la valise
 
+  // ★ LANGUES : raccourcis vers les traductions (data/traductions.js)
+  const t = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
+  const enLangue = (valeur) => (window.Langue ? Langue.texte(valeur) : valeur);
+  // Le nom affiché d'un ingrédient (le "nom" de la liste reste en français : il sert à trouver la recette)
+  const nomAffiche = (nom) => {
+    const traduit = t(`ingredient.${nom}`);
+    return traduit === `ingredient.${nom}` ? nom : traduit;
+  };
+
 
   /* ---------- 2. LES INGRÉDIENTS DE L'ÉTAGÈRE (dessinés en SVG) ---------- */
   // Le "nom" doit être écrit exactement comme dans les motsCles de recettes.js
@@ -82,20 +91,20 @@
   let estFermee = false;
 
   function afficherCompteur(message) {
-    compteur.textContent = message || `${choisis.size} / ${MAXIMUM} ingrédients`;
+    compteur.textContent = message || t("valise.compteur", { n: choisis.size, max: MAXIMUM });
   }
 
   // Redessine le contenu de la valise et l'étagère
   function mettreAJour() {
     fond.replaceChildren();
     if (!choisis.size) {
-      fond.append(el("p", "valise__vide-texte", "Ta valise est vide…"));
+      fond.append(el("p", "valise__vide-texte", t("valise.vide")));
     }
     INGREDIENTS.filter((i) => choisis.has(i.nom)).forEach((ingredient) => {
       const bouton = el("button", "objet-valise");
       bouton.type = "button";
-      bouton.title = `${ingredient.nom} (cliquer pour l'enlever)`;
-      bouton.setAttribute("aria-label", `Enlever ${ingredient.nom} de la valise`);
+      bouton.title = t("valise.retirerTitre", { nom: nomAffiche(ingredient.nom) });
+      bouton.setAttribute("aria-label", t("valise.retirerAria", { nom: nomAffiche(ingredient.nom) }));
       bouton.innerHTML = svgDe(ingredient);
       bouton.addEventListener("click", () => retirer(ingredient));
       fond.append(bouton);
@@ -113,7 +122,7 @@
     if (estFermee) rouvrir();
     if (choisis.has(ingredient.nom)) return;
     if (choisis.size >= MAXIMUM) {
-      afficherCompteur("La valise est pleine ! Enlève un ingrédient d'abord.");
+      afficherCompteur(t("valise.pleine"));
       return;
     }
     choisis.add(ingredient.nom);
@@ -134,7 +143,7 @@
     bouton.dataset.nom = ingredient.nom;
     bouton.setAttribute("aria-pressed", "false");
     bouton.innerHTML = svgDe(ingredient);
-    bouton.append(el("span", "", ingredient.nom));
+    bouton.append(el("span", "ingredient-etagere__nom", nomAffiche(ingredient.nom)));
 
     // Un simple clic (ou toucher sur téléphone) : on ajoute ou on enlève
     bouton.addEventListener("click", () => {
@@ -216,28 +225,31 @@
     return meilleure;
   }
 
-  function afficherResultat() {
-    const trouve = trouverRecette();
+  let dernierResultat = null; // pour réécrire le même résultat si la langue change
+
+  function afficherResultat(dejaTrouve) {
+    const trouve = dejaTrouve !== undefined ? dejaTrouve : trouverRecette();
+    dernierResultat = trouve;
     resultat.replaceChildren();
 
     if (!trouve) {
       resultat.append(
-        el("p", "etiquette-bagage__titre", "Destination inconnue…"),
-        el("p", "etiquette-bagage__communs", "Aucune recette ne ressemble à ta valise pour l'instant. Essaie d'autres ingrédients !")
+        el("p", "etiquette-bagage__titre", t("valise.inconnueTitre")),
+        el("p", "etiquette-bagage__communs", t("valise.inconnueTexte"))
       );
     } else {
       const { recette, communs } = trouve;
-      const bouton = el("button", "etiquette-bagage__ouvrir", "Ouvrir son carnet →");
+      const bouton = el("button", "etiquette-bagage__ouvrir", t("valise.ouvrirCarnet"));
       bouton.type = "button";
       bouton.addEventListener("click", () => {
         if (typeof ouvrirCarnet === "function") ouvrirCarnet(recette);
       });
       resultat.append(
-        el("p", "etiquette-bagage__titre", "Destination"),
-        el("p", "etiquette-bagage__pays", recette.pays),
-        el("p", "etiquette-bagage__plat", recette.plat),
+        el("p", "etiquette-bagage__titre", t("valise.destination")),
+        el("p", "etiquette-bagage__pays", enLangue(recette.pays)),
+        el("p", "etiquette-bagage__plat", enLangue(recette.plat)),
         el("p", "etiquette-bagage__communs",
-          `${communs.length} ingrédient${communs.length > 1 ? "s" : ""} de ta valise : ${communs.join(", ")}`),
+          t("valise.communs", { n: communs.length, liste: communs.map(nomAffiche).join(", ") })),
         bouton
       );
     }
@@ -250,13 +262,13 @@
       return;
     }
     if (!choisis.size) {
-      afficherCompteur("Ta valise est vide ! Ajoute au moins un ingrédient.");
+      afficherCompteur(t("valise.videAlerte"));
       return;
     }
 
     estFermee = true;
     valise.classList.add("est-fermee");
-    boutonPartir.textContent = "Rouvrir la valise";
+    boutonPartir.textContent = t("valise.rouvrir");
     resultat.hidden = true;
 
     if (reduit) {
@@ -274,7 +286,7 @@
   function rouvrir() {
     estFermee = false;
     valise.classList.remove("est-fermee", "tremble");
-    boutonPartir.textContent = "Fermer la valise et partir !";
+    boutonPartir.textContent = t("valise.partir");
   }
 
   function vider() {
@@ -287,6 +299,17 @@
   boutonPartir.addEventListener("click", fermerEtPartir);
   boutonVider.addEventListener("click", vider);
 
+  boutonPartir.textContent = t("valise.partir");
   mettreAJour();
+
+  // ★ LANGUES : quand la langue change, on réécrit l'étagère, la valise et le résultat
+  document.addEventListener("langue-changee", () => {
+    etagere.querySelectorAll(".ingredient-etagere").forEach((bouton) => {
+      bouton.querySelector(".ingredient-etagere__nom").textContent = nomAffiche(bouton.dataset.nom);
+    });
+    boutonPartir.textContent = estFermee ? t("valise.rouvrir") : t("valise.partir");
+    mettreAJour();
+    if (!resultat.hidden) afficherResultat(dernierResultat);
+  });
 
 })();

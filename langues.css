@@ -1,0 +1,162 @@
+/* =========================================================
+   langues.css — Le sélecteur de langue : trois étiquettes à
+   bagages (FR · EN · ES) qui pendent à une ficelle, en haut
+   à gauche de la page. La langue choisie est « tamponnée ».
+   + l'effet « encre qui sèche » quand on change de langue.
+   ========================================================= */
+
+/* -- La ficelle et ses étiquettes -- */
+.langues {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  z-index: 45; /* au-dessus de la page, mais sous le carnet ouvert (50) */
+  display: flex;
+  gap: 6px;
+  padding-top: 12px; /* la place de la ficelle */
+}
+
+/* La ficelle tendue en haut, d'où pendent les étiquettes */
+.langues__ficelle {
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: 22px;
+  overflow: visible;
+  pointer-events: none;
+}
+.langues__ficelle path {
+  fill: none;
+  stroke: #8A6A3E;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* -- Une étiquette de bagage en papier kraft -- */
+.etiquette-langue {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 44px;               /* assez grand pour le doigt */
+  height: 54px;
+  padding: 0 0 9px;
+  border: none;
+  background: #E9D7B0;
+  /* Les deux coins du haut coupés, comme une vraie étiquette à bagages */
+  clip-path: polygon(28% 0, 72% 0, 100% 22%, 100% 100%, 0 100%, 0 22%);
+  color: var(--encre-sepia);
+  font-family: "Special Elite", monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transform-origin: 50% 0;    /* elle pend par son œillet */
+  rotate: var(--penche, 0deg);
+  transition: rotate 0.3s ease, background-color 0.3s ease, color 0.3s ease, translate 0.3s ease;
+  /* Un léger grain de papier */
+  background-image: var(--texture-grain);
+}
+/* Chaque étiquette pend un peu différemment */
+.etiquette-langue--1 { --penche: -4deg; }
+.etiquette-langue--2 { --penche: 3deg; }
+.etiquette-langue--3 { --penche: -2deg; }
+
+/* Le petit bout de ficelle qui relie l'étiquette à la grande ficelle */
+.etiquette-langue::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 11px;
+  background: #8A6A3E;
+}
+
+/* L'œillet : le trou renforcé en haut de l'étiquette */
+.etiquette-langue__oeillet {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #4A2C17;
+  box-shadow: 0 0 0 2.5px #C9A45C; /* l'anneau de laiton */
+}
+
+.etiquette-langue__code {
+  position: relative;
+}
+
+/* Au survol : l'étiquette se balance un peu */
+@media (hover: hover) {
+  .etiquette-langue:hover {
+    rotate: calc(var(--penche) * -1.6);
+  }
+}
+.etiquette-langue:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 3px;
+}
+
+/* -- La langue active : l'étiquette est « tamponnée » -- */
+.etiquette-langue.est-active {
+  --penche: -8deg;
+  background-color: var(--terracotta);
+  color: #FFFDF6;
+  translate: 0 2px;
+}
+/* Le tampon rond, à l'encre, posé sur l'étiquette */
+.etiquette-langue.est-active .etiquette-langue__code::after {
+  content: "";
+  position: absolute;
+  inset: -5px -6px;
+  border: 1.5px solid rgba(255, 253, 246, 0.75);
+  border-radius: 50%;
+  rotate: -12deg;
+}
+
+/* -- La petite traduction écrite sous le nom original du plat (carnet) -- */
+.page-couv__traduction {
+  margin: 0.1rem 0 0;
+  font-family: var(--police-manuscrite);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--encre-plume);
+}
+
+/* Sur téléphone : on laisse de la place au-dessus du cartouche du titre */
+@media (max-width: 699px) {
+  .entete {
+    padding-top: 4.6rem;
+  }
+}
+
+
+/* -- Au changement de langue : l'encre « sèche » sur les textes -- */
+@keyframes encre-qui-seche {
+  from {
+    opacity: 0.25;
+    filter: blur(1.4px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+.langue-encre .entete,
+.langue-encre main,
+.langue-encre .pied,
+.langue-encre .carnet__livre,
+.langue-encre .navigation__liste {
+  animation: encre-qui-seche 0.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etiquette-langue {
+    transition: none;
+  }
+}

@@ -13,7 +13,16 @@
 
   const NB_QUESTIONS = 5;
   const recettes = RECETTES.filter((r) => r.pays && r.plat);
-  const paysUniques = [...new Set(recettes.map((r) => r.pays))];
+  // ★ LANGUES : les réponses "pays" sont des codes de pays (le nom est écrit à l'affichage)
+  const paysUniques = [...new Set(recettes.map((r) => r.code))];
+
+  // ★ LANGUES : raccourcis vers les traductions (data/traductions.js)
+  const t = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
+  const enLangue = (valeur) => (window.Langue ? Langue.texte(valeur) : valeur);
+  const nomPays = (code) => {
+    const recette = recettes.find((r) => r.code === code);
+    return enLangue(recette.pays);
+  };
 
   // Le prénom du passeport s'écrit en haut de la fiche
   try {
@@ -54,11 +63,12 @@
   // Cache le nom du pays et du plat dans un texte (pour ne pas donner la réponse)
   function masquer(texte, recette) {
     let resultat = texte;
-    [recette.plat, recette.pays].forEach((mot) => {
+    const pays = enLangue(recette.pays);
+    [enLangue(recette.plat), pays].forEach((mot) => {
       resultat = resultat.replace(new RegExp(echapper(mot), "gi"), "…");
     });
     // "Italie" cache aussi "Italiens", "Grèce" cache aussi "grec"…
-    [recette.pays.slice(0, 4), normaliser(recette.pays).slice(0, 4)].forEach((debut) => {
+    [pays.slice(0, 4), normaliser(pays).slice(0, 4)].forEach((debut) => {
       resultat = resultat.replace(new RegExp(echapper(debut) + "\\p{L}*", "giu"), "…");
     });
     return resultat;
@@ -70,7 +80,7 @@
     return debut.length > 110 ? debut.slice(0, 107) + "…" : debut;
   }
 
-  // Les réponses possibles : la bonne + quelques autres pays
+  // Les réponses possibles : la bonne + quelques autres pays (des codes)
   function choixDePays(bonPays) {
     const autres = melanger(paysUniques.filter((p) => p !== bonPays)).slice(0, 3);
     return melanger([bonPays, ...autres]);
@@ -80,74 +90,93 @@
   /* ---------- 3. LES TYPES DE QUESTIONS ---------- */
   // Chaque "générateur" fabrique une question à partir d'une recette
   // (ou renvoie null s'il n'a pas ce qu'il faut).
+  // ★ LANGUES : une question garde des codes (pays, recettes, catégories) ;
+  // "texte()" et "libelle()" l'écrivent dans la langue choisie au moment de l'afficher.
 
   const assezDePays = paysUniques.length >= 3;
+  const libellePays = (code) => nomPays(code);
 
   const GENERATEURS = [
     // De quel pays vient ce plat ?
     (r) => assezDePays && {
       type: "pays",
       recette: r,
-      texte: `De quel pays vient ce plat : « ${r.plat} » ?`,
-      choix: choixDePays(r.pays),
-      bonne: r.pays
+      texte: () => t("quiz.question.pays", { plat: enLangue(r.plat) }),
+      choix: choixDePays(r.code),
+      bonne: r.code,
+      libelle: libellePays
     },
 
     // Où dit-on bonjour comme ça ?
     (r) => assezDePays && r.bonjour && {
       type: "bonjour",
       recette: r,
-      texte: `Dans quel pays dit-on « ${r.bonjour} »${r.bonjourPrononciation ? ` (${r.bonjourPrononciation})` : ""} pour dire bonjour ?`,
-      choix: choixDePays(r.pays),
-      bonne: r.pays
+      texte: () => t("quiz.question.bonjour", {
+        bonjour: r.bonjour,
+        prononciation: r.bonjourPrononciation ? ` (${r.bonjourPrononciation})` : ""
+      }),
+      choix: choixDePays(r.code),
+      bonne: r.code,
+      libelle: libellePays
     },
 
     // Un fun fact (on cache le nom du pays et du plat)
-    (r) => assezDePays && r.funFacts && r.funFacts.length && {
-      type: "funfact",
-      recette: r,
-      texte: `Le savais-tu ? « ${masquer(melanger(r.funFacts)[0], r)} » De quel pays parle-t-on ?`,
-      choix: choixDePays(r.pays),
-      bonne: r.pays
+    (r) => {
+      const nombreDeFaits = (enLangue(r.funFacts) || []).length;
+      if (!assezDePays || !nombreDeFaits) return null;
+      const numeroFait = Math.floor(Math.random() * nombreDeFaits); // le même fait, quelle que soit la langue
+      return {
+        type: "funfact",
+        recette: r,
+        texte: () => {
+          const faits = enLangue(r.funFacts) || [];
+          return t("quiz.question.funfact", { fait: masquer(faits[numeroFait] || faits[0] || "", r) });
+        },
+        choix: choixDePays(r.code),
+        bonne: r.code,
+        libelle: libellePays
+      };
     },
 
     // La ville de l'étudiant·e
     (r) => assezDePays && r.ville && r.etudiant && {
       type: "ville",
       recette: r,
-      texte: `${r.etudiant} a grandi à ${r.ville}. Dans quel pays se trouve cette ville ?`,
-      choix: choixDePays(r.pays),
-      bonne: r.pays
+      texte: () => t("quiz.question.ville", { etudiant: r.etudiant, ville: enLangue(r.ville) }),
+      choix: choixDePays(r.code),
+      bonne: r.code,
+      libelle: libellePays
     },
 
-    // À quelle occasion mange-t-on ce plat ?
+    // À quelle occasion mange-t-on ce plat ? (les réponses sont des recettes)
     (r) => {
       if (!r.occasions) return null;
-      const bonne = raccourcir(r.occasions);
-      const autres = melanger(recettes.filter((x) => x !== r && x.occasions).map((x) => raccourcir(x.occasions)))
-        .filter((texte) => texte !== bonne)
+      const occasion = (x) => raccourcir(enLangue(x.occasions));
+      const autres = melanger(recettes.filter((x) => x !== r && x.occasions && occasion(x) !== occasion(r)))
         .slice(0, 2);
       if (autres.length < 2) return null;
       return {
         type: "occasion",
         recette: r,
-        texte: `Quand mange-t-on « ${r.plat} » (${r.pays}) ?`,
-        choix: melanger([bonne, ...autres]),
-        bonne
+        texte: () => t("quiz.question.occasion", { plat: enLangue(r.plat), pays: enLangue(r.pays) }),
+        choix: melanger([r.code, ...autres.map((x) => x.code)]),
+        bonne: r.code,
+        libelle: (code) => occasion(recettes.find((x) => x.code === code))
       };
     },
 
     // Entrée, plat ou dessert ?
     (r) => {
-      const noms = { entree: "Une entrée", plat: "Un plat", dessert: "Un dessert" };
-      const bonne = noms[normaliser(r.categorie)];
-      if (!bonne) return null;
+      const categories = ["entree", "plat", "dessert"];
+      const bonne = normaliser(r.categorie);
+      if (!categories.includes(bonne)) return null;
       return {
         type: "categorie",
         recette: r,
-        texte: `« ${r.plat} » (${r.pays}), c'est plutôt…`,
-        choix: Object.values(noms),
-        bonne
+        texte: () => t("quiz.question.categorie", { plat: enLangue(r.plat), pays: enLangue(r.pays) }),
+        choix: categories,
+        bonne,
+        libelle: (cle) => t(`quiz.choix.${cle}`)
       };
     }
   ];
@@ -186,13 +215,15 @@
   let numero = 0;
   let score = 0;
   let aRepondu = false;
+  let ecran = "depart"; // depart | vide | question | fin (pour réécrire l'écran si la langue change)
 
   function commencer() {
     partie = creerPartie();
     numero = 0;
     score = 0;
     if (!partie.length) {
-      zone.replaceChildren(el("p", "quiz__info", "Il n'y a pas encore assez de recettes pour faire un quiz… reviens bientôt !"));
+      ecran = "vide";
+      zone.replaceChildren(el("p", "quiz__info", t("quiz.pasAssez")));
       return;
     }
     afficherQuestion();
@@ -201,11 +232,12 @@
   function afficherQuestion() {
     const q = partie[numero];
     aRepondu = false;
+    ecran = "question";
     zone.replaceChildren();
 
     zone.append(
-      el("p", "quiz__numero", `Question ${numero + 1} / ${partie.length}`),
-      el("p", "quiz__question", q.texte)
+      el("p", "quiz__numero", t("quiz.numero", { n: numero + 1, total: partie.length })),
+      el("p", "quiz__question", q.texte())
     );
 
     const liste = el("ul", "quiz__choix");
@@ -216,7 +248,7 @@
       bouton.dataset.choix = choix;
       const caseCocher = el("span", "quiz__case");
       caseCocher.innerHTML = SVG_CADRE;
-      bouton.append(caseCocher, el("span", "quiz__texte", choix));
+      bouton.append(caseCocher, el("span", "quiz__texte", q.libelle(choix)));
       bouton.addEventListener("click", () => repondre(bouton, choix));
       li.append(bouton);
       liste.append(li);
@@ -239,7 +271,7 @@
       score++;
       bouton.classList.add("est-juste");
       bouton.querySelector(".quiz__case").insertAdjacentHTML("beforeend", SVG_COCHE);
-      zone.append(el("span", "quiz__tampon", "Bravo !"));
+      zone.append(el("span", "quiz__tampon", t("quiz.bravo")));
     } else {
       bouton.classList.add("est-faux");
       bouton.querySelector(".quiz__case").insertAdjacentHTML("beforeend", SVG_CROIX);
@@ -250,11 +282,11 @@
           b.querySelector(".quiz__case").insertAdjacentHTML("beforeend", SVG_COCHE);
         }
       });
-      zone.append(el("p", "quiz__correction", `Raté ! La bonne réponse était : ${q.bonne}`));
+      zone.append(el("p", "quiz__correction", t("quiz.rate", { reponse: q.libelle(q.bonne) })));
     }
 
     const derniere = numero === partie.length - 1;
-    const suivant = el("button", "bouton-papier quiz__suivant", derniere ? "Voir ma note →" : "Question suivante →");
+    const suivant = el("button", "bouton-papier quiz__suivant", derniere ? t("quiz.voirNote") : t("quiz.suivante"));
     suivant.type = "button";
     suivant.addEventListener("click", () => {
       numero++;
@@ -285,14 +317,17 @@
   }
 
   function commentaire(ratio) {
-    if (ratio === 1) return "Sans faute ! Un·e vrai·e fin·e connaisseur·se des saveurs du monde.";
-    if (ratio >= 0.8) return "Excellent ! Il ne te manque presque rien.";
-    if (ratio >= 0.6) return "Pas mal du tout ! Encore un petit voyage et ce sera parfait.";
-    if (ratio >= 0.4) return "Tu progresses… explore encore quelques carnets !";
-    return "Le monde est grand ! Lis quelques carnets et reviens tenter ta chance.";
+    if (ratio === 1) return t("quiz.commentaire.parfait");
+    if (ratio >= 0.8) return t("quiz.commentaire.excellent");
+    if (ratio >= 0.6) return t("quiz.commentaire.pasMal");
+    if (ratio >= 0.4) return t("quiz.commentaire.progres");
+    return t("quiz.commentaire.monde");
   }
 
-  function afficherFin() {
+  let tamponNouveau = false; // retenu pour pouvoir réécrire l'écran de fin dans une autre langue
+
+  function afficherFin(dejaAffiche) {
+    ecran = "fin";
     const total = partie.length;
     const resultat = el("div", "quiz__resultat");
 
@@ -303,20 +338,18 @@
 
     // 5/5 : le tampon spécial !
     if (score === total && total >= NB_QUESTIONS) {
-      const nouveau = gagnerFinConnaisseur();
+      if (!dejaAffiche) tamponNouveau = gagnerFinConnaisseur();
       const tampon = el("div", "quiz__tampon-special");
-      tampon.append(el("span", "", "❦ Spécial ❦"), el("strong", "", "Fin connaisseur"));
+      tampon.append(el("span", "", t("quiz.tamponSpecial")), el("strong", "", t("special.connaisseur")));
       resultat.append(
         tampon,
-        el("p", "quiz__info", nouveau
-          ? "Tampon spécial gagné ! Il t'attend dans ton passeport."
-          : "Tu avais déjà ce tampon : bravo encore !")
+        el("p", "quiz__info", tamponNouveau ? t("quiz.tamponGagne") : t("quiz.tamponDeja"))
       );
     } else if (score === total) {
-      resultat.append(el("p", "quiz__info", "Il faut 5 questions pour décrocher le tampon spécial : reviens quand il y aura plus de recettes !"));
+      resultat.append(el("p", "quiz__info", t("quiz.ilFaut5")));
     }
 
-    const rejouer = el("button", "bouton-papier quiz__rejouer", "Nouvelle partie");
+    const rejouer = el("button", "bouton-papier quiz__rejouer", t("quiz.nouvellePartie"));
     rejouer.type = "button";
     rejouer.addEventListener("click", commencer);
     resultat.append(rejouer);
@@ -327,5 +360,13 @@
   // Le bouton de départ
   const boutonCommencer = document.getElementById("quiz-commencer");
   if (boutonCommencer) boutonCommencer.addEventListener("click", commencer);
+
+  // ★ LANGUES : quand la langue change, on réécrit l'écran affiché
+  // (une question déjà répondue garde sa correction jusqu'à la question suivante)
+  document.addEventListener("langue-changee", () => {
+    if (ecran === "vide") zone.replaceChildren(el("p", "quiz__info", t("quiz.pasAssez")));
+    else if (ecran === "question" && !aRepondu) afficherQuestion();
+    else if (ecran === "fin") afficherFin(true);
+  });
 
 })();

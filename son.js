@@ -40,13 +40,16 @@
   document.body.append(bouton);
 
   function majBouton() {
-    const texte = actif ? "Couper le son" : "Activer le son (vagues et effets sonores)";
+    // ★ LANGUES : le nom du bouton dans la langue choisie (data/traductions.js)
+    const cle = actif ? "son.couper" : "son.activer";
+    const texte = window.Langue ? Langue.t(cle) : cle;
     bouton.classList.toggle("est-actif", actif);
     bouton.setAttribute("aria-pressed", actif ? "true" : "false");
     bouton.setAttribute("aria-label", texte);
     bouton.title = texte;
   }
   majBouton();
+  document.addEventListener("langue-changee", majBouton);
 
 
   /* ---------- 3. L'AUDIO DU NAVIGATEUR ---------- */

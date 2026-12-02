@@ -13,7 +13,8 @@
 
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const texteBouton = bouton.querySelector(".boussole-surprise__texte");
-  const texteNormal = texteBouton.textContent;
+  // ★ LANGUES : le texte normal du bouton, dans la langue choisie
+  const texteNormal = () => (window.Langue ? Langue.t("surprise.bouton") : "Voyage surprise !");
 
   let enCours = false;
   let dernierCode = null;  // pour ne pas retomber deux fois de suite sur le même pays
@@ -118,7 +119,7 @@
 
   function afficherMessage(texte) {
     texteBouton.textContent = texte;
-    setTimeout(() => { texteBouton.textContent = texteNormal; }, 2500);
+    setTimeout(() => { texteBouton.textContent = texteNormal(); }, 2500);
   }
 
   async function lancerVoyageSurprise() {
@@ -128,7 +129,7 @@
 
     const choix = choisirPays();
     if (!choix) {
-      afficherMessage("La carte se déplie…");
+      afficherMessage(window.Langue ? Langue.t("surprise.attente") : "La carte se déplie…");
       return;
     }
 

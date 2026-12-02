@@ -10,39 +10,44 @@
 const chargement = document.getElementById("carte-chargement");
 let problemeAffiche = false;
 
+// ★ LANGUES : raccourcis vers les traductions (data/traductions.js + langue.js)
+// trad("cle") = un texte de l'interface ; enLangue(recette.plat) = un texte de recette
+const trad = (cle, valeurs) => (window.Langue ? Langue.t(cle, valeurs) : cle);
+const enLangue = (valeur) => (window.Langue ? Langue.texte(valeur) : valeur);
+
 // Affiche un message d'erreur à la place de "Je déplie la carte…"
 function afficherProbleme(message) {
   problemeAffiche = true;
   chargement.hidden = false;
   chargement.style.animation = "none";
-  chargement.textContent = "Oups… " + message;
+  chargement.textContent = trad("erreur.oups", { message });
 }
 
 // Si ce texte s'affiche, c'est que script.js est bien lu
-chargement.textContent = "Je cherche les pays…";
+chargement.textContent = trad("carte.cherche");
 
 // N'importe quelle erreur de code s'affichera sur la carte
 window.addEventListener("error", (event) => {
   if (problemeAffiche) return;
-  const fichier = (event.filename || "").split("/").pop() || "un fichier";
-  afficherProbleme(`erreur dans ${fichier}, ligne ${event.lineno} : ${event.message}`);
+  const fichier = (event.filename || "").split("/").pop() || trad("erreur.unFichier");
+  afficherProbleme(trad("erreur.code", { fichier, ligne: event.lineno, message: event.message }));
 });
 
 // Vérifie que D3 et topojson sont bien arrivés depuis Internet
 if (typeof d3 === "undefined" || typeof topojson === "undefined") {
-  afficherProbleme("les outils de la carte (D3) n'ont pas pu se charger. Vérifie ta connexion internet, puis recharge la page.");
+  afficherProbleme(trad("erreur.d3"));
   throw new Error("D3 ou topojson manquant");
 }
 
 // Vérifie que le fichier des recettes a bien été trouvé
 if (typeof RECETTES === "undefined") {
-  afficherProbleme("le fichier data/recettes.js est introuvable ou contient une erreur. Vérifie le nom du dossier « data » et du fichier « recettes.js ».");
+  afficherProbleme(trad("erreur.recettes"));
   throw new Error("RECETTES manquant");
 }
 
 // Si la carte met plus de 10 secondes, on prévient
 const minuteurLent = setTimeout(() => {
-  afficherProbleme("la carte met très longtemps à arriver. Vérifie ta connexion internet, puis recharge la page.");
+  afficherProbleme(trad("erreur.lent"));
 }, 10000);
 
 
@@ -226,7 +231,7 @@ document.getElementById("zoom-reset").addEventListener("click", () => {
 
 /* ---------- 6. CHARGEMENT DES PAYS DEPUIS INTERNET ---------- */
 
-chargement.textContent = "Je déplie la carte…";
+chargement.textContent = trad("carte.deplie");
 
 d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
   .then((monde) => {
@@ -245,7 +250,7 @@ d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
   .catch((erreur) => {
     clearTimeout(minuteurLent);
     console.error(erreur);
-    afficherProbleme("le dessin des pays n'a pas pu être téléchargé. Vérifie ta connexion internet, puis recharge la page.");
+    afficherProbleme(trad("erreur.telechargement"));
   });
 
 
@@ -318,11 +323,14 @@ function revelerCouleurs() {
   conteneurCarte.classList.add("couleurs-visibles");
 }
 
-// Le nom à afficher : celui de nos données, sinon celui de la carte
+// Le nom à afficher, dans la langue choisie : celui de nos données,
+// sinon celui que connaît le navigateur, sinon celui de la carte
 function nomDuPays(d) {
+  const nomCarte = d.properties && d.properties.name;
+  if (window.Langue) return Langue.nomPays(d.id, nomCarte);
   const recette = recettesParCode.get(d.id);
-  if (recette) return recette.pays;
-  return (d.properties && d.properties.name) || "Terre inconnue";
+  if (recette) return enLangue(recette.pays);
+  return nomCarte || trad("carte.terreInconnue");
 }
 
 
@@ -338,7 +346,7 @@ function afficherEtiquette(event, d) {
   // Si le pays a une recette, on ajoute le nom du plat en dessous
   const recette = recettesParCode.get(d.id);
   if (recette) {
-    etiquette.appendChild(el("span", "etiquette-pays__plat", recette.plat));
+    etiquette.appendChild(el("span", "etiquette-pays__plat", enLangue(recette.plat)));
   }
 
   etiquette.classList.add("visible");
@@ -387,7 +395,7 @@ function clicSurPays(event, d) {
 let minuteurNote;
 function afficherNote(event) {
   const zone = conteneurCarte.getBoundingClientRect();
-  noteCarte.textContent = "Pas encore de recette ici… propose la tienne !";
+  noteCarte.textContent = trad("carte.pasDeRecette");
   noteCarte.classList.add("visible");
 
   // On place la note au-dessus du doigt / de la souris, sans sortir de la carte
@@ -481,7 +489,8 @@ function effacerTrajet() {
 /* ---------- 11. ★ NOUVEAU : OUVRIR ET FERMER LE CARNET ---------- */
 
 const NB_PAGES = 5;
-const NOMS_PAGES = ["Couverture", "Ingrédients", "Préparation", "Autour du plat", "Conseils de voyage"];
+// Les noms des pages (traduits : voir "carnet.page.1" à "carnet.page.5" dans data/traductions.js)
+const nomPage = (i) => trad(`carnet.page.${i + 1}`);
 const COULEURS_ONGLETS = ["var(--terracotta)", "var(--olive)", "var(--jaune-soleil)", "var(--bleu-egeen)", "var(--bougainvillier)"];
 
 // L'état du carnet
@@ -507,14 +516,7 @@ function ouvrirCarnet(recette) {
   coches = new Set();
   animationEnCours = false;
 
-  // La couverture en cuir
-  document.getElementById("carnet-couverture-pays").textContent = recette.pays;
-  document.getElementById("carnet-couverture-tampon").replaceChildren(
-    el("span", "", "✦"),
-    el("span", "tampon__pays", recette.pays),
-    el("span", "", "Erasmus")
-  );
-  carnet.setAttribute("aria-label", `Carnet de voyage : ${recette.plat}, ${recette.pays}`);
+  remplirCouverture(recette);
 
   // Les onglets de couleur (un par page)
   ongletsCarnet.replaceChildren();
@@ -523,11 +525,10 @@ function ouvrirCarnet(recette) {
     onglet.type = "button";
     onglet.dataset.action = "aller";
     onglet.dataset.page = i;
-    onglet.title = NOMS_PAGES[i];
-    onglet.setAttribute("aria-label", `Aller à la page ${i + 1} : ${NOMS_PAGES[i]}`);
     onglet.style.setProperty("--couleur", COULEURS_ONGLETS[i]);
     ongletsCarnet.appendChild(onglet);
   }
+  nommerOnglets();
 
   afficherPages();
 
@@ -537,6 +538,27 @@ function ouvrirCarnet(recette) {
   void scene.offsetWidth; // astuce : force le navigateur à "voir" la scène avant l'animation
   scene.classList.add("ouverte");
   carnet.querySelector(".carnet__fermer").focus({ preventScroll: true });
+}
+
+// ★ LANGUES : la couverture en cuir (nom du pays) et le nom du carnet
+function remplirCouverture(recette) {
+  const pays = enLangue(recette.pays);
+  document.getElementById("carnet-couverture-pays").textContent = pays;
+  document.getElementById("carnet-couverture-tampon").replaceChildren(
+    el("span", "", "✦"),
+    el("span", "tampon__pays", pays),
+    el("span", "", "Erasmus")
+  );
+  carnet.setAttribute("aria-label", trad("carnet.ariaRecette", { plat: enLangue(recette.plat), pays }));
+}
+
+// ★ LANGUES : le nom de chaque onglet (dans la bulle d'aide)
+function nommerOnglets() {
+  ongletsCarnet.querySelectorAll(".onglet").forEach((onglet) => {
+    const i = Number(onglet.dataset.page);
+    onglet.title = nomPage(i);
+    onglet.setAttribute("aria-label", trad("carnet.allerPage", { n: i + 1, nom: nomPage(i) }));
+  });
 }
 
 function fermerCarnet() {
@@ -578,6 +600,23 @@ function avecDe(nom) {
   return /^[aeiouyhéèêàâîôûœ]/i.test(nom) ? `d'${nom}` : `de ${nom}`;
 }
 
+// ★ LANGUES : le nom de l'ingrédient après sa quantité, selon la langue
+// français : "200 g de feta" · anglais : "200 g feta" · espagnol : "200 g de feta"
+function nomApresQuantite(ingredient) {
+  const nom = enLangue(ingredient.nom);
+  if (!ingredient.unite) return nom;               // "3 aubergines" : rien à ajouter
+  const langue = window.Langue ? Langue.actuelle : "fr";
+  if (langue === "fr") return avecDe(nom);
+  if (langue === "es") return `de ${nom}`;
+  return nom;
+}
+
+// ★ LANGUES : l'unité traduite ("c. à s." → "tbsp" / "cda."), sinon telle quelle
+function uniteEnLangue(unite) {
+  const traduite = trad(`unite.${unite}`);
+  return traduite === `unite.${unite}` ? unite : traduite;
+}
+
 // Recalcule une quantité selon le nombre de personnes choisi
 function formaterQuantite(ingredient) {
   if (ingredient.quantite === null || ingredient.quantite === undefined) return "";
@@ -593,18 +632,22 @@ function formaterQuantite(ingredient) {
 
   // Avec unité (ex : 200 g) : nombre rond au-dessus de 10, sinon un chiffre après la virgule
   q = q >= 10 ? Math.round(q) : Math.max(0.1, Math.round(q * 10) / 10);
-  return `${q.toLocaleString("fr-FR")} ${ingredient.unite}`;
+  const locale = window.Langue ? Langue.locale() : "fr-FR";
+  return `${q.toLocaleString(locale)} ${uniteEnLangue(ingredient.unite)}`;
 }
 
 // --- PAGE 1 : couverture intérieure ---
 function pageCouverture(r) {
   const page = el("div", "page-couv");
-  page.append(el("p", "page-couv__bonjour", r.bonjour));
+  page.append(el("p", "page-couv__bonjour", r.bonjour)); // le « bonjour » reste dans la langue du pays
   if (r.bonjourPrononciation) {
     page.append(el("p", "page-couv__prononciation", `« ${r.bonjourPrononciation} »`));
   }
-  page.append(el("p", "page-couv__pays", r.pays));
-  page.append(el("h2", "page-couv__plat", r.plat));
+  page.append(el("p", "page-couv__pays", enLangue(r.pays)));
+  page.append(el("h2", "page-couv__plat", enLangue(r.plat)));
+  // ★ LANGUES : le nom original du plat, avec une petite traduction en dessous si besoin
+  const traductionPlat = enLangue(r.platTraduction);
+  if (traductionPlat) page.append(el("p", "page-couv__traduction", `(${traductionPlat})`));
 
   // La photo scotchée (ou un dessin de plat s'il n'y a pas encore de photo)
   const photo = el("figure", "photo-scotchee");
@@ -612,24 +655,29 @@ function pageCouverture(r) {
   if (r.photo) {
     const image = el("img");
     image.src = r.photo;
-    image.alt = r.plat;
+    image.alt = enLangue(r.plat);
     photo.append(image);
   } else {
     photo.insertAdjacentHTML("beforeend", SVG_PLAT);
-    photo.append(el("figcaption", "", "photo à venir…"));
+    photo.append(el("figcaption", "", trad("carnet.photoAVenir")));
   }
   page.append(photo);
 
-  page.append(el("p", "page-couv__etudiant", `Recette de ${r.etudiant}`));
+  page.append(el("p", "page-couv__etudiant", trad("carnet.recetteDe", { nom: r.etudiant })));
 
-  const tags = [r.categorie, r.gout];
-  if (r.vegetarien) tags.push("végétarien");
+  // Les étiquettes : la valeur de recettes.js reste en français, on affiche sa traduction
+  const traduireValeur = (prefixe, valeur) => {
+    const traduite = trad(`${prefixe}.${valeur}`);
+    return traduite === `${prefixe}.${valeur}` ? valeur : traduite;
+  };
+  const tags = [traduireValeur("categorie", r.categorie), traduireValeur("gout", r.gout)];
+  if (r.vegetarien) tags.push(trad("carnet.vegetarien"));
   page.append(el("p", "page-couv__tags", tags.join(" · ")));
 
   // Temps de préparation et difficulté (seulement s'ils sont renseignés)
   const infos = [];
-  if (r.temps) infos.push(`⏱ ${r.temps}`);
-  if (r.difficulte) infos.push(`Difficulté : ${r.difficulte}`);
+  if (r.temps) infos.push(`⏱ ${enLangue(r.temps)}`);
+  if (r.difficulte) infos.push(trad("carnet.difficulte", { niveau: traduireValeur("difficulte", r.difficulte) }));
   if (infos.length) page.append(el("p", "page-couv__infos", infos.join(" · ")));
   return page;
 }
@@ -637,7 +685,7 @@ function pageCouverture(r) {
 // --- PAGE 2 : ingrédients ---
 function pageIngredients(r) {
   const page = el("div", "page-ingr");
-  page.append(el("h3", "page__titre", "Ingrédients"));
+  page.append(el("h3", "page__titre", trad("carnet.ingredients")));
   page.insertAdjacentHTML("beforeend", SVG_SOULIGNEMENT);
 
   // L'ajusteur "pour X personnes"
@@ -645,19 +693,19 @@ function pageIngredients(r) {
   const moins = el("button", "bouton-tampon bouton-tampon--petit", "−");
   moins.type = "button";
   moins.dataset.action = "moins";
-  moins.setAttribute("aria-label", "Une personne de moins");
+  moins.setAttribute("aria-label", trad("carnet.unePersonneDeMoins"));
   const plus = el("button", "bouton-tampon bouton-tampon--petit", "+");
   plus.type = "button";
   plus.dataset.action = "plus";
-  plus.setAttribute("aria-label", "Une personne de plus");
+  plus.setAttribute("aria-label", trad("carnet.unePersonneDePlus"));
   const nombre = el("span", "ajusteur__nombre", String(personnes));
   nombre.setAttribute("aria-live", "polite");
   ajusteur.append(
-    el("span", "", "pour"),
+    el("span", "", trad("carnet.pour")),
     moins,
     nombre,
     plus,
-    el("span", "ajusteur__unite", personnes > 1 ? "personnes" : "personne")
+    el("span", "ajusteur__unite", trad("carnet.personnes", { n: personnes }))
   );
   page.append(ajusteur);
 
@@ -678,9 +726,9 @@ function pageIngredients(r) {
     if (quantite) {
       const spanQuantite = el("span", "ingredient__quantite", quantite);
       spanQuantite.dataset.index = i;
-      texte.append(spanQuantite, " " + (ingredient.unite ? avecDe(ingredient.nom) : ingredient.nom));
+      texte.append(spanQuantite, " " + nomApresQuantite(ingredient));
     } else {
-      texte.append(ingredient.nom);
+      texte.append(enLangue(ingredient.nom));
     }
     bouton.append(texte);
     li.append(bouton);
@@ -693,11 +741,11 @@ function pageIngredients(r) {
 // --- PAGE 3 : étapes ---
 function pageEtapes(r) {
   const page = el("div", "page-etapes");
-  page.append(el("h3", "page__titre", "Préparation"));
+  page.append(el("h3", "page__titre", trad("carnet.preparation")));
   page.insertAdjacentHTML("beforeend", SVG_SOULIGNEMENT);
 
   const liste = el("ol", "liste-etapes");
-  r.etapes.forEach((etape, i) => {
+  enLangue(r.etapes).forEach((etape, i) => {
     const li = el("li", "etape");
     const numero = el("span", "etape__numero");
     numero.insertAdjacentHTML("beforeend", SVG_CERCLE);
@@ -721,25 +769,26 @@ function creerNote(classe, titre, texte, attache) {
 
 function pageOccasions(r) {
   const page = el("div", "page-occasions");
-  page.append(el("h3", "page__titre", "Autour du plat"));
+  page.append(el("h3", "page__titre", trad("carnet.autourDuPlat")));
   page.insertAdjacentHTML("beforeend", SVG_SOULIGNEMENT);
 
-  page.append(creerNote("note--postit", "Quand le mange-t-on ?", r.occasions, "punaise"));
-  if (r.funFacts[0]) page.append(creerNote("note--ticket", "Le saviez-vous ?", r.funFacts[0], "scotch"));
-  if (r.funFacts[1]) page.append(creerNote("note--rose", "Et aussi…", r.funFacts[1], "punaise punaise--bleue"));
+  const funFacts = enLangue(r.funFacts) || [];
+  page.append(creerNote("note--postit", trad("carnet.quandLeManger"), enLangue(r.occasions), "punaise"));
+  if (funFacts[0]) page.append(creerNote("note--ticket", trad("carnet.leSaviezVous"), funFacts[0], "scotch"));
+  if (funFacts[1]) page.append(creerNote("note--rose", trad("carnet.etAussi"), funFacts[1], "punaise punaise--bleue"));
   return page;
 }
 
 // --- PAGE 5 : conseils sur une carte postale ---
 function pageConseils(r) {
   const page = el("div", "page-conseils");
-  page.append(el("h3", "page__titre", "Mes 3 conseils de voyage"));
+  page.append(el("h3", "page__titre", trad("carnet.conseils")));
   page.insertAdjacentHTML("beforeend", SVG_SOULIGNEMENT);
 
   const carte = el("div", "carte-postale");
 
   const liste = el("ol", "carte-postale__conseils");
-  r.conseils.forEach((conseil, i) => {
+  enLangue(r.conseils).forEach((conseil, i) => {
     const li = el("li");
     li.append(el("span", "carte-postale__numero", `${i + 1}. `), conseil);
     liste.append(li);
@@ -748,9 +797,9 @@ function pageConseils(r) {
   const cote = el("div", "carte-postale__cote");
   const timbre = el("div", "timbre");
   timbre.insertAdjacentHTML("beforeend", SVG_SOLEIL);
-  timbre.append(el("span", "", r.pays));
+  timbre.append(el("span", "", enLangue(r.pays)));
   const cachet = el("div", "cachet");
-  cachet.append(el("span", "", "Erasmus ✦ Poste"));
+  cachet.append(el("span", "", trad("carnet.cachet")));
   cote.append(timbre, cachet);
 
   carte.append(liste, cote, el("p", "carte-postale__signature", `— ${r.etudiant}`));
@@ -761,9 +810,9 @@ function pageConseils(r) {
 // --- Dernière page (sur ordinateur, à droite de la page 5) ---
 function pageFin(r) {
   const page = el("div", "page-fin");
-  page.append(el("p", "page-fin__titre", "Bon appétit !"));
-  page.append(el("p", "page-fin__texte", `Fin du carnet · ${r.pays}`));
-  const bouton = el("button", "lien-manuscrit", "↩ Refermer le carnet");
+  page.append(el("p", "page-fin__titre", trad("carnet.bonAppetit")));
+  page.append(el("p", "page-fin__texte", trad("carnet.finDuCarnet", { pays: enLangue(r.pays) })));
+  const bouton = el("button", "lien-manuscrit", trad("carnet.refermer"));
   bouton.type = "button";
   bouton.setAttribute("data-fermer", "");
   page.append(bouton);
@@ -912,7 +961,7 @@ function glisserPage(cible, sens) {
 function changerPersonnes(difference) {
   personnes = Math.min(20, Math.max(1, personnes + difference));
   carnet.querySelectorAll(".ajusteur__nombre").forEach((n) => { n.textContent = personnes; });
-  carnet.querySelectorAll(".ajusteur__unite").forEach((u) => { u.textContent = personnes > 1 ? "personnes" : "personne"; });
+  carnet.querySelectorAll(".ajusteur__unite").forEach((u) => { u.textContent = trad("carnet.personnes", { n: personnes }); });
   carnet.querySelectorAll(".ingredient__quantite").forEach((span) => {
     const ingredient = recetteOuverte.ingredients[Number(span.dataset.index)];
     span.textContent = formaterQuantite(ingredient);
@@ -983,6 +1032,17 @@ requeteDouble.addEventListener("change", () => {
   livre.querySelectorAll(".feuille, .feuille-mobile").forEach((f) => f.remove());
   animationEnCours = false;
   if (estDouble()) pageActuelle -= pageActuelle % 2;
+  afficherPages();
+});
+
+
+// ★ LANGUES : si le carnet est ouvert quand on change de langue, on réécrit ses pages
+document.addEventListener("langue-changee", () => {
+  if (scene.hidden || !recetteOuverte) return;
+  remplirCouverture(recetteOuverte);
+  nommerOnglets();
+  livre.querySelectorAll(".feuille, .feuille-mobile").forEach((f) => f.remove());
+  animationEnCours = false;
   afficherPages();
 });
 
@@ -1113,12 +1173,13 @@ ajouterBaleine(-140, 5, "baleine--2");    // Pacifique
 
 
 /* 16.3 Annotations manuscrites de l'explorateur sur la carte */
+// Les textes sont dans data/traductions.js ("carte.annotation.1" à "carte.annotation.5")
 const ANNOTATIONS = [
-  { texte: "ici on mange bien !", position: [2, 27], cible: [12, 42], rotation: -8, encre: "sepia", plume: true },
-  { texte: "mer agitée…", position: [-42, 47], rotation: 6, encre: "nuit", vagues: true },
-  { texte: "goûter obligatoire", position: [152, 20], cible: [138, 35], rotation: -5, encre: "nuit" },
-  { texte: "hic sunt dracones", position: [75, -47], rotation: 4, encre: "sepia", plume: true },
-  { texte: "terra incognita… pour l'instant !", position: [-150, -32], rotation: -4, encre: "nuit" }
+  { cle: "carte.annotation.1", position: [2, 27], cible: [12, 42], rotation: -8, encre: "sepia", plume: true },
+  { cle: "carte.annotation.2", position: [-42, 47], rotation: 6, encre: "nuit", vagues: true },
+  { cle: "carte.annotation.3", position: [152, 20], cible: [138, 35], rotation: -5, encre: "nuit" },
+  { cle: "carte.annotation.4", position: [75, -47], rotation: 4, encre: "sepia", plume: true },
+  { cle: "carte.annotation.5", position: [-150, -32], rotation: -4, encre: "nuit" }
 ];
 
 const groupeAnnotations = coucheZoom.append("g").attr("class", "annotations");
@@ -1132,7 +1193,8 @@ ANNOTATIONS.forEach((a) => {
   groupe.append("text")
     .attr("class", `annotation annotation--${a.encre}${a.plume ? " annotation--plume" : ""}`)
     .attr("text-anchor", "middle")
-    .text(a.texte);
+    .attr("data-i18n", a.cle) // ★ LANGUES : retraduit automatiquement par langue.js
+    .text(trad(a.cle));
 
   // Des vagues dessinées sous le texte
   if (a.vagues) {
