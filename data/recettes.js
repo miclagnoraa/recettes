@@ -556,6 +556,7 @@ const PAYS = [
         photoEtudiant: "",
         motsCles: ["farine", "lait", "œuf"],
         personnes: 14,                // environ 14 petits pains
+        personnesAuDepart: 4,         // le carnet s'ouvre sur 4 personnes (les quantités s'ajustent)
         ingredients: [
           // La pâte
           { quantite: 100, unite: "g",       nom: { fr: "beurre doux", en: "unsalted butter", es: "mantequilla sin sal" } },
