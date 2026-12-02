@@ -135,7 +135,7 @@
 
   const EFFETS = {
     // Page qui tourne : un froissement doux et feutré (papier épais)
-    page: (ctx, t) => {
+    page: (ctx, t, force = 1) => {
       const duree = 0.4;
       const source = bruitAdouci(ctx, duree);
       source.playbackRate.value = 0.9 + Math.random() * 0.2;   // hauteur légèrement différente à chaque fois
@@ -150,7 +150,7 @@
       passeHaut.frequency.value = 200;
 
       // Volume ≈ 30 % des autres sons, avec une petite variation au hasard
-      const volume = 0.12 * (0.8 + Math.random() * 0.4);
+      const volume = 0.12 * force * (0.8 + Math.random() * 0.4); // force < 1 = encore plus doux
       const enveloppe = ctx.createGain();
       enveloppe.gain.setValueAtTime(0, t);
       enveloppe.gain.linearRampToValueAtTime(volume, t + 0.05);          // montée douce (50 ms)
@@ -291,7 +291,8 @@
   const fichiers = {};       // les fichiers déjà essayés
   const derniereFois = {};   // pour ne pas jouer deux fois le même son d'un coup
 
-  function jouer(nom) {
+  // force (facultatif) : 1 = volume normal, 0.4 = beaucoup plus doux…
+  function jouer(nom, force = 1) {
     if (!actif || !EFFETS[nom]) return;
 
     const maintenant = performance.now();
@@ -314,18 +315,18 @@
 
       // Petite variation de volume et de hauteur ; certains sons sont plus doux (30 %)
       const variation = 0.85 + Math.random() * 0.3;
-      copie.volume = Math.min(1, (SONS_DOUX.includes(nom) ? 0.6 * 0.3 : 0.6) * variation);
+      copie.volume = Math.min(1, (SONS_DOUX.includes(nom) ? 0.6 * 0.3 : 0.6) * variation * force);
       copie.preservesPitch = false;
       copie.playbackRate = 0.92 + Math.random() * 0.16;
-      copie.play().catch(() => fabriquer(nom));
+      copie.play().catch(() => fabriquer(nom, force));
       return;
     }
-    fabriquer(nom);
+    fabriquer(nom, force);
   }
 
-  function fabriquer(nom) {
+  function fabriquer(nom, force = 1) {
     const ctx = obtenirContexte();
-    if (ctx) EFFETS[nom](ctx, ctx.currentTime + 0.01);
+    if (ctx) EFFETS[nom](ctx, ctx.currentTime + 0.01, force);
   }
 
 
@@ -728,7 +729,8 @@
   if (scene) {
     new MutationObserver(() => {
       if (!scene.hidden) {
-        // (plus de souffle d'ouverture ici : la vague du clic, puis les mouettes, suffisent)
+        // Une page qui tourne, très légère (40 % du son normal), à la place de l'ancien souffle
+        jouer("page", 0.4);
         mouettesBientot();               // ★ les mouettes au loin, 0,3 s plus tard
       } else {
         clearTimeout(minuteurMouettes);  // carnet refermé tout de suite : pas de mouettes
