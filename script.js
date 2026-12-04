@@ -426,7 +426,8 @@ function clicSurPays(event, d) {
     ouvertureEnCours = true;
     cacherEtiquette();
     tracerTrajet(d).then(() => {
-      ouvrirCarnet(pays);
+      // ★ FILTRES : avec un filtre actif, on ouvre la première recette qui correspond
+      ouvrirCarnet(window.Filtres ? Filtres.cible(pays) : pays);
       ouvertureEnCours = false;
     });
   } else {

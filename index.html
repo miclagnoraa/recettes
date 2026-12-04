@@ -42,6 +42,8 @@
   <link rel="stylesheet" href="langues.css">
   <!-- ★ Plusieurs recettes par pays : sommaire, marque-pages, difficulté, tampon doré -->
   <link rel="stylesheet" href="carnet-recettes.css">
+  <!-- ★ Les filtres et la recherche au-dessus de la carte -->
+  <link rel="stylesheet" href="filtres.css">
 </head>
 <body>
 
@@ -154,6 +156,43 @@
   </header>
 
   <main>
+    <!-- =========================================================
+         ★ LES FILTRES ET LA RECHERCHE (code : filtres.js, style : filtres.css)
+         ========================================================= -->
+    <div class="barre-carte" id="barre-carte">
+      <div class="barre-carte__ligne">
+
+        <!-- La recherche : une étiquette avec une ligne à la plume -->
+        <div class="recherche" role="search">
+          <label class="recherche__etiquette">
+            <svg class="recherche__loupe" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 3 C15 2.6 17.5 6 17 10 C16.6 14.5 13 17 9.5 16.6 C5 16 2.8 13 3.2 9.4 C3.6 5.6 6 3.4 10.6 3.2"/>
+              <path d="M15.4 15.2 L21.4 21.2" stroke-width="3"/>
+            </svg>
+            <input class="recherche__champ" id="recherche-champ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="recherche-resultats" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-i18n-attr="placeholder:recherche.exemple; aria-label:recherche.exemple" placeholder="Cherche un plat, un pays ou un ingrédient…" aria-label="Cherche un plat, un pays ou un ingrédient…">
+          </label>
+          <ul class="recherche__resultats" id="recherche-resultats" role="listbox" data-i18n-attr="aria-label:recherche.resultats" aria-label="Recettes trouvées" hidden></ul>
+          <p class="visuellement-cache" id="recherche-annonce" role="status"></p>
+        </div>
+
+        <!-- Les filtres : des étiquettes à bagages à tamponner -->
+        <div class="filtres" role="group" data-i18n-attr="aria-label:filtres.aria" aria-label="Filtrer les recettes de la carte">
+          <button class="filtre filtre--sucre" type="button" data-filtre="sucre" aria-pressed="false" data-i18n="filtres.sucre">Sucré</button>
+          <button class="filtre filtre--sale" type="button" data-filtre="sale" aria-pressed="false" data-i18n="filtres.sale">Salé</button>
+          <button class="filtre filtre--vegetarien" type="button" data-filtre="vegetarien" aria-pressed="false" data-i18n="filtres.vegetarien">Végétarien</button>
+          <button class="filtre filtre--entree" type="button" data-filtre="entree" aria-pressed="false" data-i18n="filtres.entree">Entrée</button>
+          <button class="filtre filtre--plat" type="button" data-filtre="plat" aria-pressed="false" data-i18n="filtres.plat">Plat</button>
+          <button class="filtre filtre--dessert" type="button" data-filtre="dessert" aria-pressed="false" data-i18n="filtres.dessert">Dessert</button>
+        </div>
+      </div>
+
+      <!-- « 12 recettes trouvées » et le bouton pour tout réafficher -->
+      <div class="barre-carte__infos">
+        <p class="filtres__compteur" id="filtres-compteur" role="status"></p>
+        <button class="bouton-papier bouton-papier--discret filtres__tout" id="filtres-tout" type="button" data-i18n="filtres.tout" hidden>Tout afficher</button>
+      </div>
+    </div>
+
     <!-- =========================================================
          LA CARTE
          ========================================================= -->
@@ -853,6 +892,8 @@
     <script src="jeu.js"></script>
       <script src="passeport.js"></script>
   <script src="surprise.js"></script>
+  <!-- ★ Les filtres et la recherche (après la carte et la boussole, qu'ils utilisent) -->
+  <script src="filtres.js"></script>
     <script src="lettre.js"></script>
       <script src="recette-menu.js"></script>
         <script src="mur.js"></script>

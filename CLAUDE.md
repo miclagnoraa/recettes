@@ -20,3 +20,8 @@ Site statique (HTML, CSS, JavaScript sans outil de compilation) : une carte du m
 - À la fin du fichier, `RECETTES` est fabriquée automatiquement : la liste « à plat » de toutes les recettes, chacune avec les infos de son pays (`code`, `pays`, `couleur`, `bonjour`, `conseils`), un `id` unique (`"792-2"` = 2e recette de la Turquie) et `paysDonnees` (le pays complet). Les sections du site (recette du mois, menu, valise, quiz, mur) utilisent `RECETTES` ; la carte et le passeport comptent les pays avec `PAYS`.
 - `ouvrirCarnet(pays)` ouvre le carnet sur la couverture du pays ; `ouvrirCarnet(recette)` l'ouvre directement sur cette recette ; `ouvrirCarnet(pays, { surSommaire: true })` sur le menu du pays.
 - Un pays avec plusieurs recettes a un carnet avec sommaire (menu) et marque-pages ; les conseils de voyage sont sur une seule page à la fin du carnet.
+
+## Filtres et recherche (filtres.js, filtres.css)
+
+- Les filtres lisent `gout`, `vegetarien` et `categorie` : ces trois champs sont obligatoires pour chaque recette.
+- `Filtres.garde(pays)` dit si un pays correspond aux filtres ; `Filtres.cible(pays)` donne ce que `ouvrirCarnet` doit ouvrir (la première recette qui correspond, sinon le pays).

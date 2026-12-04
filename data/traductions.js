@@ -106,6 +106,45 @@ const TRADUCTIONS = {
   "boussole.ouest": { fr: "O", en: "W", es: "O" }, // la lettre de l'ouest sur la boussole
   "surprise.attente":{ fr: "La carte se déplie…", en: "The map is unfolding…", es: "El mapa se despliega…" },
 
+  "surprise.aucun": { fr: "Aucun pays trouvé !", en: "No country found!", es: "¡Ningún país!" }, // aucun pays ne correspond aux filtres
+
+  /* ---------------------- LES FILTRES ET LA RECHERCHE ---------------------- */
+  "filtres.aria": { fr: "Filtrer les recettes de la carte", en: "Filter the recipes on the map", es: "Filtrar las recetas del mapa" },
+  "filtres.sucre": { fr: "Sucré", en: "Sweet", es: "Dulce" },
+  "filtres.sale": { fr: "Salé", en: "Savoury", es: "Salado" },
+  "filtres.vegetarien": { fr: "Végétarien", en: "Vegetarian", es: "Vegetariano" },
+  "filtres.entree": { fr: "Entrée", en: "Starter", es: "Entrante" },
+  "filtres.plat": { fr: "Plat", en: "Main", es: "Principal" },
+  "filtres.dessert": { fr: "Dessert", en: "Dessert", es: "Postre" },
+  "filtres.tout": { fr: "Tout afficher", en: "Show all", es: "Mostrar todo" },
+  "filtres.compteur": {
+    fr: { un: "1 recette trouvée", autres: "{n} recettes trouvées" },
+    en: { un: "1 recipe found", autres: "{n} recipes found" },
+    es: { un: "1 receta encontrada", autres: "{n} recetas encontradas" }
+  },
+  "filtres.aucun": {
+    fr: "Aucun plat de ce genre sur notre route… pour l'instant !",
+    en: "No dish like that on our route… for now!",
+    es: "Ningún plato así en nuestra ruta… ¡por ahora!"
+  },
+  "recherche.exemple": {
+    fr: "Cherche un plat, un pays ou un ingrédient…",
+    en: "Search for a dish, country or ingredient…",
+    es: "Busca un plato, un país o un ingrediente…"
+  },
+  "recherche.resultats": { fr: "Recettes trouvées", en: "Recipes found", es: "Recetas encontradas" },
+  "recherche.aucun": {
+    fr: "Aucune trace de ce plat sur nos cartes…",
+    en: "No trace of this dish on our maps…",
+    es: "Ni rastro de este plato en nuestros mapas…"
+  },
+  // Le plat existe, mais les filtres actifs le cachent
+  "recherche.cachee": {
+    fr: "On l'a trouvé, mais tes filtres le cachent !",
+    en: "We found it, but your filters are hiding it!",
+    es: "Lo hemos encontrado, ¡pero tus filtros lo esconden!"
+  },
+
   /* ---------------------- LE CARNET DE VOYAGE ---------------------- */
   "carnet.aria": { fr: "Carnet de voyage", en: "Travel notebook", es: "Cuaderno de viaje" },
   "carnet.ariaRecette": { fr: "Carnet de voyage : {plat}, {pays}", en: "Travel notebook: {plat}, {pays}", es: "Cuaderno de viaje: {plat}, {pays}" },

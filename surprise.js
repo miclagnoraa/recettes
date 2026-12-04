@@ -29,7 +29,9 @@
     if (typeof groupePays === "undefined" || typeof paysParCode === "undefined") return [];
     return groupePays.selectAll(".pays--recette").data()
       .map((d) => ({ d, recette: paysParCode.get(d.id) }))
-      .filter((p) => p.recette);
+      .filter((p) => p.recette)
+      // ★ FILTRES : seulement les pays qui correspondent aux filtres actifs
+      .filter((p) => !window.Filtres || Filtres.garde(p.recette));
   }
 
   function choisirPays() {
@@ -130,7 +132,10 @@
 
     const choix = choisirPays();
     if (!choix) {
-      afficherMessage(window.Langue ? Langue.t("surprise.attente") : "La carte se déplie…");
+      // Pas de pays : la carte n'est pas prête, ou aucun ne correspond aux filtres
+      const carteDessinee = typeof groupePays !== "undefined" && !groupePays.selectAll(".pays--recette").empty();
+      const cle = carteDessinee ? "surprise.aucun" : "surprise.attente";
+      afficherMessage(window.Langue ? Langue.t(cle) : "La carte se déplie…");
       return;
     }
 
@@ -149,7 +154,7 @@
     // 3. Le trajet en pointillés, puis le carnet s'ouvre
     ouvertureEnCours = true;
     await tracerTrajet(choix.d);
-    ouvrirCarnet(choix.recette);
+    ouvrirCarnet(window.Filtres ? Filtres.cible(choix.recette) : choix.recette);
     ouvertureEnCours = false;
 
     bouton.classList.remove("en-cours");
@@ -158,5 +163,8 @@
   }
 
   bouton.addEventListener("click", lancerVoyageSurprise);
+
+  // La recherche (filtres.js) utilise le même zoom
+  window.zoomerVersPays = zoomerVers;
 
 })();
