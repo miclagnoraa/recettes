@@ -256,6 +256,20 @@ d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
 
 /* ---------- 7. DESSIN DES PAYS ---------- */
 
+// Passe un pays au premier plan, un court instant après l'arrivée de la souris et jamais
+// pendant un clic : déplacer le pays à ce moment-là ferait perdre le clic.
+let minuteurPremierPlan;
+let boutonEnfonce = false;
+elementSvg.addEventListener("pointerdown", () => { boutonEnfonce = true; }, true);
+["pointerup", "pointercancel"].forEach((nom) => window.addEventListener(nom, () => { boutonEnfonce = false; }, true));
+
+function mettreAuPremierPlan(cheminPays) {
+  clearTimeout(minuteurPremierPlan);
+  minuteurPremierPlan = setTimeout(() => {
+    if (!boutonEnfonce && cheminPays.matches(":hover")) d3.select(cheminPays).raise();
+  }, 120);
+}
+
 function dessinerPays(listePays) {
   const chemins = groupePays.selectAll("path")
     .data(listePays)
@@ -273,7 +287,7 @@ function dessinerPays(listePays) {
     // Survol à la souris : on affiche le nom
     .on("pointerenter", function (event, d) {
       if (event.pointerType === "mouse") {
-        d3.select(this).raise(); // passe le pays au premier plan pour qu'il "se soulève"
+        mettreAuPremierPlan(this); // pour qu'il "se soulève" au-dessus de ses voisins
         afficherEtiquette(event, d);
       }
     })
