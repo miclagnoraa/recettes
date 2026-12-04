@@ -1167,35 +1167,6 @@ body {
   color: var(--encre-plume);
 }
 
-/* La photo scotchée en biais */
-.photo-scotchee {
-  position: relative;
-  width: min(230px, 72%);
-  margin: 1.6rem auto 0.4rem;
-  padding: 10px 10px 30px;
-  background: #FFFDF8;
-  box-shadow: var(--ombre-objet);
-  rotate: 3deg;
-}
-.photo-scotchee img,
-.photo-scotchee .dessin-plat {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #F4ECD8;
-}
-.photo-scotchee figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 5px;
-  font-family: var(--police-manuscrite);
-  font-size: 0.72rem;
-  line-height: 1.6;
-  color: var(--encre-plume);
-}
-
 /* -- PAGE 2 : les ingrédients -- */
 .ajusteur {
   display: flex;
@@ -1681,7 +1652,6 @@ body {
 .page-couv__prononciation,
 .page-couv__etudiant,
 .page-couv__infos,
-.photo-scotchee figcaption,
 .ajusteur,
 .etape__numero,
 .note--postit,

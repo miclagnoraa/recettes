@@ -9,7 +9,7 @@ Site statique (HTML, CSS, JavaScript sans outil de compilation) : une carte du m
   - Dans le JavaScript : `Langue.t("cle")` pour un texte de l'interface, `Langue.texte(recette.champ)` pour un texte de recette, et écouter l'événement `langue-changee` pour réécrire les textes créés par le script.
   - Le moteur de langue est dans `langue.js`, le sélecteur dans `langues.css`.
 - Le code ajouté est commenté en français.
-- Dans `index.html`, tous les fichiers CSS et JS ont le même numéro de version (`?v=1`) : l'augmenter partout à chaque modification d'un de ces fichiers (et le mettre aussi sur tout nouveau fichier). Sinon, les visiteurs mélangent anciens et nouveaux fichiers et le carnet se bloque.
+- Dans `index.html`, tous les fichiers CSS et JS ont le même numéro de version (`?v=` suivi d'un nombre) : l'augmenter partout à chaque modification d'un de ces fichiers (et le mettre aussi sur tout nouveau fichier). Sinon, les visiteurs mélangent anciens et nouveaux fichiers et le carnet se bloque.
 
 ## Format des données (data/recettes.js)
 

@@ -562,6 +562,7 @@ const COULEURS_MARQUE_PAGES = ["#A8323A", "#1F5F8B", "#6E7F3C", "#C9962E", "#6B3
 // L'état du carnet
 let paysOuvert = null;              // le pays affiché (un bloc de PAYS)
 let recettesOuvertes = [];          // ses recettes (de RECETTES)
+let recetteVedette = null;          // celle dont le croquis est sur la couverture du pays
 let planCarnet = [];                // la liste des pages : { type, recette }
 let pageActuelle = 0;               // la page affichée (ou la page de gauche sur ordinateur)
 const personnesParRecette = new Map(); // id de recette → nombre de personnes choisi
@@ -621,6 +622,7 @@ function ouvrirCarnet(cible, options = {}) {
 
   paysOuvert = pays;
   recettesOuvertes = recettesDuPays(pays);
+  recetteVedette = recettesOuvertes.find((r) => recetteCible && r.id === recetteCible.id) || recettesOuvertes[0];
   planCarnet = construirePlan();
   animationEnCours = false;
 
@@ -857,15 +859,6 @@ function pageCouverture(r, presentation = false) {
 }
 
 // --- Couverture d'un pays qui a plusieurs recettes ---
-const SVG_PILE_ASSIETTES = '<svg class="dessin-plat" viewBox="0 0 120 90" aria-hidden="true">'
-  + '<ellipse cx="60" cy="72" rx="40" ry="10" fill="#F7F3EA" stroke="#4A3424" stroke-width="1.6"/>'
-  + '<ellipse cx="60" cy="62" rx="40" ry="10" fill="#F7F3EA" stroke="#4A3424" stroke-width="1.6"/>'
-  + '<ellipse cx="60" cy="52" rx="40" ry="10" fill="#F7F3EA" stroke="#4A3424" stroke-width="1.6"/>'
-  + '<ellipse cx="60" cy="42" rx="40" ry="10" fill="#F7F3EA" stroke="#4A3424" stroke-width="1.6"/>'
-  + '<ellipse cx="60" cy="41" rx="26" ry="6" fill="#E8B64A" fill-opacity=".45" stroke="#4A3424" stroke-width="1.1"/>'
-  + '<path d="M48 26 q-4 -6 0 -12 q4 -6 0 -12 M60 24 q-4 -6 0 -12 q4 -6 0 -12 M72 26 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#1F5F8B" stroke-width="1.4" stroke-linecap="round"/>'
-  + '</svg>';
-
 function pageCouverturePays() {
   const page = el("div", "page-couv");
   page.append(el("p", "page-couv__bonjour", paysOuvert.bonjour));
@@ -874,11 +867,18 @@ function pageCouverturePays() {
   }
   page.append(el("h2", "page-couv__plat", enLangue(paysOuvert.pays)));
 
-  const photo = el("figure", "photo-scotchee");
-  photo.append(el("span", "scotch"));
-  photo.insertAdjacentHTML("beforeend", SVG_PILE_ASSIETTES);
-  photo.append(el("figcaption", "", trad("carnet.nbRecettes", { n: recettesOuvertes.length })));
-  page.append(photo);
+  // ★ Les croquis du pays, posés les uns sur les autres (3 au maximum).
+  // Celui du dessus : la recette sur laquelle le carnet s'est ouvert, sinon le premier plat.
+  const pile = el("div", "pile-croquis");
+  const autres = recettesOuvertes.filter((r) => r.id !== recetteVedette.id).slice(0, 2);
+  [...autres.reverse(), recetteVedette].forEach((r) => {
+    const croquis = el("figure", "croquis");
+    croquis.innerHTML = Illustrations.dessiner(r);
+    if (r === recetteVedette) croquis.append(el("span", "scotch"));
+    pile.append(croquis);
+  });
+  page.append(pile);
+  page.append(el("p", "page-couv__infos", trad("carnet.nbRecettes", { n: recettesOuvertes.length })));
 
   // Les prénoms des étudiant·es (sans doublon)
   const prenoms = [...new Set(recettesOuvertes.map((r) => r.etudiant).filter(Boolean))];
