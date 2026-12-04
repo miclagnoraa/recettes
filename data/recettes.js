@@ -2049,6 +2049,550 @@ const PAYS = [
       }
 
     ]
+  },
+
+  /* ---------------------- MEXIQUE ---------------------- */
+  {
+    code: "484",
+    pays: { fr: "Mexique", en: "Mexico", es: "México" },
+    couleur: "olive",
+    bonjour: "¡Qué onda!",
+    bonjourPrononciation: "",
+    conseils: {
+      fr: [
+        "Arrive aux pyramides de Teotihuacan à l'ouverture, vers 8 heures : tu éviteras la chaleur et les groupes venus de Mexico.",
+        "Le grand repas, c'est la « comida », entre 14 h et 16 h. En passant près d'une table, dis « ¡Provecho! » aux gens qui mangent : tout le monde le fait.",
+        "Pour un repas complet à petit prix, cherche l'ardoise « comida corrida » : soupe, riz, plat et boisson. Et bois de l'eau en bouteille ou filtrée."
+      ],
+      en: [
+        "Get to the Teotihuacan pyramids when they open, around 8 am: you'll avoid the heat and the tour groups from Mexico City.",
+        "The main meal is the “comida”, between 2 and 4 pm. When you walk past a table, say “¡Provecho!” to the people eating: everyone does.",
+        "For a full meal on a budget, look for a “comida corrida” board: soup, rice, main course and drink. And drink bottled or filtered water."
+      ],
+      es: [
+        "Llega a las pirámides de Teotihuacán a la hora de apertura, hacia las 8: evitarás el calor y los grupos que vienen de la capital.",
+        "La gran comida es la «comida», entre las 14 y las 16 h. Al pasar junto a una mesa, di «¡Provecho!» a quienes comen: todo el mundo lo hace.",
+        "Para comer completo y barato, busca la pizarra de «comida corrida»: sopa, arroz, guisado y bebida. Y bebe agua embotellada o filtrada."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Capirotada ----- */
+      {
+        plat: "Capirotada",
+        platTraduction: { fr: "pudding de pain au fromage et à la cannelle", en: "bread pudding with cheese and cinnamon", es: "budín de pan con queso y canela" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "1 h 15", en: "1 hr 15 min", es: "1 h 15 min" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["fromage"],
+
+        personnes: 8,
+        ingredients: [
+          { quantite: 400, unite: "g", nom: { fr: "pain blanc rassis, en tranches", en: "stale white bread, sliced", es: "pan blanco duro, en rebanadas" } },
+          { quantite: 300, unite: "g", nom: { fr: "piloncillo (ou sucre brun)", en: "piloncillo (or dark brown sugar)", es: "piloncillo (o azúcar moreno)" } },
+          { quantite: 750, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 2, unite: "", nom: { fr: "bâtons de cannelle", en: "cinnamon sticks", es: "ramas de canela" } },
+          { quantite: 3, unite: "", nom: { fr: "clous de girofle", en: "cloves", es: "clavos de olor" } },
+          { quantite: 60, unite: "g", nom: { fr: "beurre fondu", en: "melted butter", es: "mantequilla derretida" } },
+          { quantite: 80, unite: "g", nom: { fr: "raisins secs", en: "raisins", es: "pasas" } },
+          { quantite: 80, unite: "g", nom: { fr: "cacahuètes grillées non salées", en: "unsalted roasted peanuts", es: "cacahuetes tostados sin sal" } },
+          { quantite: 200, unite: "g", nom: { fr: "fromage frais doux, émietté (queso fresco)", en: "mild fresh cheese, crumbled (queso fresco)", es: "queso fresco desmenuzado" } }
+        ],
+        etapes: {
+          fr: [
+            "Fais chauffer l'eau avec le sucre, la cannelle et les clous de girofle. Laisse frémir 15 minutes : le sirop doit épaissir un peu.",
+            "Badigeonne les tranches de pain de beurre fondu et fais-les dorer 10 minutes au four à 180 °C.",
+            "Dans un plat, alterne les couches de pain, de raisins, de cacahuètes et de fromage.",
+            "Retire la cannelle et les clous, puis verse le sirop petit à petit, pour que le pain ait le temps de boire.",
+            "Couvre et enfourne 25 minutes à 180 °C, puis découvre et laisse dorer 10 minutes. Sers tiède ou froid."
+          ],
+          en: [
+            "Heat the water with the sugar, cinnamon and cloves. Simmer for 15 minutes: the syrup should thicken a little.",
+            "Brush the bread slices with melted butter and toast them in the oven for 10 minutes at 180 °C.",
+            "In a baking dish, layer the bread, raisins, peanuts and cheese.",
+            "Remove the cinnamon and cloves, then pour the syrup over little by little, so the bread has time to soak it up.",
+            "Cover and bake for 25 minutes at 180 °C, then uncover and brown for 10 minutes. Serve warm or cold."
+          ],
+          es: [
+            "Calienta el agua con el azúcar, la canela y los clavos. Deja cocer 15 minutos: el jarabe debe espesar un poco.",
+            "Unta las rebanadas con la mantequilla derretida y dóralas 10 minutos en el horno a 180 °C.",
+            "En una fuente, alterna capas de pan, pasas, cacahuetes y queso.",
+            "Retira la canela y los clavos y vierte el jarabe poco a poco, para que el pan tenga tiempo de absorberlo.",
+            "Tapa y hornea 25 minutos a 180 °C; después destapa y deja dorar 10 minutos. Sirve templada o fría."
+          ]
+        },
+        occasions: {
+          fr: "C'est le dessert du carême et de la Semaine sainte. Chaque grand-mère a sa version, et on en donne toujours une part aux voisins.",
+          en: "It's the dessert of Lent and Holy Week. Every grandmother has her own version, and the neighbours always get a portion.",
+          es: "Es el postre de la Cuaresma y la Semana Santa. Cada abuela tiene su versión, y siempre se regala una porción a los vecinos."
+        },
+        funFacts: {
+          fr: [
+            "Pour beaucoup de familles, chaque ingrédient raconte la Passion : le pain est le corps du Christ, le sirop son sang, les clous de girofle les clous de la croix et la cannelle son bois.",
+            "Du fromage dans un dessert sucré ? Cela surprend, mais son petit goût salé équilibre le sirop. Le piloncillo, lui, est un sucre de canne brut vendu en forme de cône."
+          ],
+          en: [
+            "For many families, every ingredient tells the story of the Passion: the bread is the body of Christ, the syrup his blood, the cloves the nails of the cross and the cinnamon its wood.",
+            "Cheese in a sweet dessert? It sounds surprising, but its salty touch balances the syrup. Piloncillo is raw cane sugar sold in little cones."
+          ],
+          es: [
+            "Para muchas familias, cada ingrediente cuenta la Pasión: el pan es el cuerpo de Cristo, el jarabe su sangre, los clavos de olor los clavos de la cruz y la canela su madera.",
+            "¿Queso en un postre dulce? Sorprende, pero su toque salado equilibra el jarabe. El piloncillo es azúcar de caña sin refinar que se vende en forma de cono."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- PÉROU ---------------------- */
+  {
+    code: "604",
+    pays: { fr: "Pérou", en: "Peru", es: "Perú" },
+    couleur: "bougainvillier",
+    bonjour: "Rimaykullayki!",
+    bonjourPrononciation: "rimaïkoullaïki",
+    conseils: {
+      fr: [
+        "Dans le canyon de Colca, va à la Croix du Condor tôt le matin : c'est quand l'air se réchauffe que les condors s'élèvent devant toi.",
+        "À Cusco, à 3 400 mètres, marche doucement les deux premiers jours et accepte le « mate de coca », l'infusion qu'on offre aux nouveaux venus.",
+        "Pour le Machu Picchu, achète ton billet plusieurs semaines à l'avance, avec une heure d'entrée. La saison sèche va de mai à septembre."
+      ],
+      en: [
+        "In the Colca Canyon, go to the Cruz del Cóndor early in the morning: the condors rise in front of you as the air warms up.",
+        "In Cusco, at 3,400 metres, take it slowly for the first two days and accept the “mate de coca”, the herbal tea offered to newcomers.",
+        "For Machu Picchu, buy your ticket several weeks ahead, with a set entry time. The dry season runs from May to September."
+      ],
+      es: [
+        "En el cañón del Colca, ve a la Cruz del Cóndor temprano: los cóndores se elevan delante de ti cuando el aire se calienta.",
+        "En Cusco, a 3400 metros, camina despacio los dos primeros días y acepta el «mate de coca», la infusión que se ofrece a los recién llegados.",
+        "Para Machu Picchu, compra tu entrada con varias semanas de antelación y con hora de entrada. La estación seca va de mayo a septiembre."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Locro de zapallo ----- */
+      {
+        plat: "Locro de zapallo",
+        platTraduction: { fr: "ragoût de courge au fromage frais", en: "squash stew with fresh cheese", es: "guiso de calabaza con queso fresco" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "50 minutes", en: "50 minutes", es: "50 minutos" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["pomme de terre", "oignon", "piment", "fromage", "lait", "riz"],
+
+        personnes: 4,
+        ingredients: [
+          { quantite: 1000, unite: "g", nom: { fr: "courge épluchée, en dés", en: "peeled squash, diced", es: "calabaza pelada, en dados" } },
+          { quantite: 400, unite: "g", nom: { fr: "pommes de terre", en: "potatoes", es: "patatas" } },
+          { quantite: 150, unite: "g", nom: { fr: "maïs en grains", en: "sweetcorn kernels", es: "maíz en grano" } },
+          { quantite: 100, unite: "g", nom: { fr: "fèves ou petits pois", en: "broad beans or peas", es: "habas o guisantes" } },
+          { quantite: 150, unite: "g", nom: { fr: "fromage frais en dés (ou feta douce)", en: "fresh cheese, diced (or mild feta)", es: "queso fresco en dados" } },
+          { quantite: 120, unite: "ml", nom: { fr: "lait concentré non sucré", en: "evaporated milk", es: "leche evaporada" } },
+          { quantite: 1, unite: "", nom: { fr: "oignon", en: "onion", es: "cebolla" } },
+          { quantite: 3, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 2, unite: "c. à s.", nom: { fr: "pâte de piment jaune (ají amarillo)", en: "yellow chilli paste (ají amarillo)", es: "pasta de ají amarillo" } },
+          { quantite: 2, unite: "c. à s.", nom: { fr: "huile", en: "oil", es: "aceite" } },
+          { quantite: 150, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 320, unite: "g", nom: { fr: "riz, pour servir", en: "rice, to serve", es: "arroz, para servir" } },
+          { quantite: null, unite: "", nom: { fr: "sel et poivre", en: "salt and pepper", es: "sal y pimienta" } }
+        ],
+        etapes: {
+          fr: [
+            "Fais revenir l'oignon et l'ail hachés dans l'huile, puis ajoute la pâte de piment et remue 3 minutes.",
+            "Ajoute la courge, les pommes de terre en gros dés et l'eau. Sale, couvre et laisse cuire 20 minutes à feu doux.",
+            "Quand la courge se défait, écrase-la un peu à la cuillère. Ajoute le maïs et les fèves, et poursuis 8 minutes.",
+            "Verse le lait, ajoute le fromage et réchauffe 3 minutes sans faire bouillir.",
+            "Sers avec du riz blanc, et un œuf au plat si tu as très faim."
+          ],
+          en: [
+            "Fry the chopped onion and garlic in the oil, then add the chilli paste and stir for 3 minutes.",
+            "Add the squash, the potatoes in large dice and the water. Season, cover and cook gently for 20 minutes.",
+            "When the squash starts to fall apart, mash it a little with a spoon. Add the corn and beans and cook for 8 more minutes.",
+            "Pour in the milk, add the cheese and heat for 3 minutes without boiling.",
+            "Serve with white rice, and a fried egg if you're very hungry."
+          ],
+          es: [
+            "Sofríe la cebolla y el ajo picados en el aceite, añade la pasta de ají y remueve 3 minutos.",
+            "Añade la calabaza, las patatas en dados grandes y el agua. Sala, tapa y cuece 20 minutos a fuego suave.",
+            "Cuando la calabaza se deshaga, aplástala un poco con la cuchara. Añade el maíz y las habas y sigue 8 minutos.",
+            "Vierte la leche, añade el queso y calienta 3 minutos sin que hierva.",
+            "Sirve con arroz blanco, y con un huevo frito si tienes mucha hambre."
+          ]
+        },
+        occasions: {
+          fr: "C'est le plat réconfortant du déjeuner en famille, surtout quand il fait froid. On le prépare sans viande, avec ce que le potager donne.",
+          en: "It's the comforting dish of family lunches, especially when it's cold. It's made without meat, with whatever the vegetable garden provides.",
+          es: "Es el plato reconfortante de la comida familiar, sobre todo cuando hace frío. Se prepara sin carne, con lo que da la huerta."
+        },
+        funFacts: {
+          fr: [
+            "Le mot « locro » vient du quechua, la langue des Incas, toujours parlée dans les Andes par des millions de personnes.",
+            "La pomme de terre est née dans cette région du monde : on y trouve encore plus de 3 000 variétés, des violettes, des rouges, des noires…"
+          ],
+          en: [
+            "The word “locro” comes from Quechua, the language of the Incas, still spoken in the Andes by millions of people.",
+            "Potatoes come from this part of the world: more than 3,000 varieties still grow here, purple, red, black…"
+          ],
+          es: [
+            "La palabra «locro» viene del quechua, la lengua de los incas, que todavía hablan millones de personas en los Andes.",
+            "La patata nació en esta región del mundo: todavía hay más de 3000 variedades, moradas, rojas, negras…"
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- BRÉSIL ---------------------- */
+  {
+    code: "076",
+    pays: { fr: "Brésil", en: "Brazil", es: "Brasil" },
+    couleur: "jaune-soleil",
+    bonjour: "Oi!",
+    bonjourPrononciation: "oï",
+    conseils: {
+      fr: [
+        "De Curitiba à Morretes, prends le train qui descend à travers la forêt atlantique, et choisis un siège à gauche pour voir les ravins et les cascades.",
+        "Invité à une fête à 20 heures ? Arrive plutôt à 20 h 30 : à l'heure pile, tes hôtes seraient sans doute encore sous la douche !",
+        "Le midi, cherche un restaurant « por quilo » : tu te sers au buffet et tu paies au poids de ton assiette."
+      ],
+      en: [
+        "From Curitiba to Morretes, take the train down through the Atlantic Forest, and choose a seat on the left to see the ravines and waterfalls.",
+        "Invited to a party at 8? Turn up at 8.30: if you're right on time, your hosts will probably still be in the shower!",
+        "At lunchtime, look for a “por quilo” restaurant: you help yourself at the buffet and pay by the weight of your plate."
+      ],
+      es: [
+        "De Curitiba a Morretes, toma el tren que baja por la selva atlántica y elige un asiento a la izquierda para ver los barrancos y las cascadas.",
+        "¿Te invitan a una fiesta a las 20 h? Llega a las 20.30: si llegas en punto, ¡tus anfitriones quizá sigan en la ducha!",
+        "A mediodía, busca un restaurante «por quilo»: te sirves en el bufé y pagas según el peso de tu plato."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Barreado ----- */
+      {
+        plat: "Barreado",
+        platTraduction: { fr: "bœuf cuit des heures en marmite scellée", en: "beef slow-cooked in a sealed pot", es: "ternera cocida durante horas en olla sellada" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: { fr: "5 h", en: "5 hr", es: "5 h" },
+        difficulte: "intermédiaire",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["viande", "oignon", "farine"],
+
+        personnes: 6,
+        ingredients: [
+          { quantite: 1500, unite: "g", nom: { fr: "bœuf à braiser en gros cubes", en: "stewing beef, in large cubes", es: "ternera para guisar en cubos grandes" } },
+          { quantite: 200, unite: "g", nom: { fr: "lard fumé en dés", en: "smoked bacon, diced", es: "panceta ahumada en dados" } },
+          { quantite: 3, unite: "", nom: { fr: "oignons", en: "onions", es: "cebollas" } },
+          { quantite: 6, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 3, unite: "", nom: { fr: "feuilles de laurier", en: "bay leaves", es: "hojas de laurel" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "cumin moulu", en: "ground cumin", es: "comino molido" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "poivre noir", en: "black pepper", es: "pimienta negra" } },
+          { quantite: 250, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: null, unite: "", nom: { fr: "sel", en: "salt", es: "sal" } },
+          { titre: { fr: "Pour sceller la marmite", en: "To seal the pot", es: "Para sellar la olla" } },
+          { quantite: 200, unite: "g", nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 120, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { titre: { fr: "Pour servir", en: "To serve", es: "Para servir" } },
+          { quantite: 200, unite: "g", nom: { fr: "farine de manioc", en: "cassava flour", es: "harina de mandioca" } },
+          { quantite: 6, unite: "", nom: { fr: "bananes", en: "bananas", es: "plátanos" } }
+        ],
+        etapes: {
+          fr: [
+            "Mélange la viande avec l'ail haché, le cumin, le poivre et le sel.",
+            "Tapisse le fond d'une marmite épaisse avec le lard, puis alterne viande, oignons émincés et laurier. Verse l'eau.",
+            "Pétris la farine et l'eau en un boudin, et colle-le entre le couvercle et la marmite pour que la vapeur ne sorte pas.",
+            "Enfourne 4 h 30 à 150 °C, sans jamais ouvrir.",
+            "Casse le joint de pâte et remue : la viande doit s'effilocher toute seule.",
+            "Dans chaque assiette, mélange un peu de farine de manioc avec du bouillon brûlant pour former une purée. Ajoute la viande et des rondelles de banane."
+          ],
+          en: [
+            "Mix the meat with the chopped garlic, cumin, pepper and salt.",
+            "Line the bottom of a heavy pot with the bacon, then layer the meat, sliced onions and bay leaves. Pour in the water.",
+            "Knead the flour and water into a rope and press it between the lid and the pot so no steam escapes.",
+            "Bake for 4½ hours at 150 °C, without ever opening it.",
+            "Break the dough seal and stir: the meat should fall apart by itself.",
+            "On each plate, mix a little cassava flour with piping hot broth to make a paste. Add the meat and slices of banana."
+          ],
+          es: [
+            "Mezcla la carne con el ajo picado, el comino, la pimienta y la sal.",
+            "Cubre el fondo de una olla gruesa con la panceta y alterna carne, cebolla en láminas y laurel. Vierte el agua.",
+            "Amasa la harina y el agua en un cordón y pégalo entre la tapa y la olla para que no salga el vapor.",
+            "Hornea 4 h 30 a 150 °C, sin abrir nunca.",
+            "Rompe el sello de masa y remueve: la carne debe deshilacharse sola.",
+            "En cada plato, mezcla un poco de harina de mandioca con caldo muy caliente hasta formar un puré. Añade la carne y rodajas de plátano."
+          ]
+        },
+        occasions: {
+          fr: "On le prépare pour le carnaval et les fêtes de village sur la côte du Paraná. Comme il cuit tout seul pendant des heures, les cuisiniers peuvent aller danser !",
+          en: "It's made for carnival and village festivals on the coast of Paraná. As it cooks by itself for hours, the cooks can go dancing!",
+          es: "Se prepara para el carnaval y las fiestas de los pueblos en la costa de Paraná. Como se cuece solo durante horas, ¡los cocineros pueden irse a bailar!"
+        },
+        funFacts: {
+          fr: [
+            "Son nom vient de « barrear », sceller : autrefois, on bouchait la marmite en terre avec une pâte de farine et de cendre, et on la laissait cuire toute une nuit.",
+            "Dans les restaurants de Morretes, le serveur retourne parfois l'assiette au-dessus de ta tête : si la purée de manioc est réussie, rien ne tombe !"
+          ],
+          en: [
+            "Its name comes from “barrear”, to seal: the clay pot used to be closed with a paste of flour and ash and left to cook all night.",
+            "In the restaurants of Morretes, the waiter sometimes turns the plate upside down over your head: if the cassava paste is just right, nothing falls!"
+          ],
+          es: [
+            "Su nombre viene de «barrear», sellar: antes se tapaba la olla de barro con una pasta de harina y ceniza y se dejaba cocer toda la noche.",
+            "En los restaurantes de Morretes, el camarero a veces da la vuelta al plato sobre tu cabeza: si el puré de mandioca está bien hecho, ¡no cae nada!"
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- CANADA ---------------------- */
+  {
+    code: "124",
+    pays: { fr: "Canada", en: "Canada", es: "Canadá" },
+    couleur: "terracotta",
+    bonjour: "Bonjour-Hi!",
+    bonjourPrononciation: "",
+    conseils: {
+      fr: [
+        "L'été à Montréal, monte sur le mont Royal un dimanche après-midi : des dizaines de personnes y jouent du tam-tam et dansent dans l'herbe.",
+        "Au restaurant, le service n'est pas compris : on laisse entre 15 et 20 % de pourboire.",
+        "Dans les magasins, les prix sont affichés sans les taxes : ne sois pas surpris si la caisse annonce un peu plus !"
+      ],
+      en: [
+        "In summer in Montreal, go up Mount Royal on a Sunday afternoon: dozens of people play drums and dance on the grass.",
+        "In restaurants, service isn't included: people leave a tip of between 15 and 20%.",
+        "In shops, prices are shown without tax: don't be surprised if the till asks for a little more!"
+      ],
+      es: [
+        "En verano, en Montreal, sube al Mont-Royal un domingo por la tarde: decenas de personas tocan tambores y bailan en la hierba.",
+        "En los restaurantes, el servicio no está incluido: se deja entre un 15 y un 20 % de propina.",
+        "En las tiendas, los precios se muestran sin impuestos: ¡no te sorprendas si en caja es un poco más!"
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Pouding chômeur ----- */
+      {
+        plat: "Pouding chômeur",
+        platTraduction: { fr: "gâteau au sirop des jours difficiles", en: "poor man's syrup pudding", es: "bizcocho con sirope de los tiempos difíciles" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "1 h", en: "1 hr", es: "1 h" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["farine", "lait", "œuf"],
+
+        personnes: 8,
+        ingredients: [
+          { titre: { fr: "Pour le sirop", en: "For the syrup", es: "Para el sirope" } },
+          { quantite: 300, unite: "g", nom: { fr: "cassonade (ou sirop d'érable)", en: "brown sugar (or maple syrup)", es: "azúcar moreno (o sirope de arce)" } },
+          { quantite: 400, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 30, unite: "g", nom: { fr: "beurre", en: "butter", es: "mantequilla" } },
+          { titre: { fr: "Pour la pâte", en: "For the batter", es: "Para la masa" } },
+          { quantite: 190, unite: "g", nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 2, unite: "c. à c.", nom: { fr: "levure chimique", en: "baking powder", es: "levadura química" } },
+          { quantite: 80, unite: "g", nom: { fr: "beurre mou", en: "soft butter", es: "mantequilla blanda" } },
+          { quantite: 130, unite: "g", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 1, unite: "", nom: { fr: "œuf", en: "egg", es: "huevo" } },
+          { quantite: 180, unite: "ml", nom: { fr: "lait", en: "milk", es: "leche" } },
+          { quantite: 1, unite: "pincée", nom: { fr: "sel", en: "salt", es: "sal" } }
+        ],
+        etapes: {
+          fr: [
+            "Préchauffe le four à 180 °C. Fais bouillir la cassonade, l'eau et le beurre 3 minutes, puis réserve ce sirop.",
+            "Fouette le beurre mou avec le sucre, puis ajoute l'œuf.",
+            "Mélange la farine, la levure et le sel. Ajoute-les à la pâte en alternant avec le lait.",
+            "Étale la pâte dans un plat profond et verse doucement le sirop chaud dessus, sans mélanger.",
+            "Enfourne 40 minutes : le gâteau remonte à la surface et le sirop se cache au fond. Sers tiède."
+          ],
+          en: [
+            "Preheat the oven to 180 °C. Boil the brown sugar, water and butter for 3 minutes, then set this syrup aside.",
+            "Beat the soft butter with the sugar, then add the egg.",
+            "Mix the flour, baking powder and salt. Add them to the batter, alternating with the milk.",
+            "Spread the batter in a deep dish and gently pour the hot syrup over it, without stirring.",
+            "Bake for 40 minutes: the cake rises to the top and the syrup hides underneath. Serve warm."
+          ],
+          es: [
+            "Precalienta el horno a 180 °C. Hierve el azúcar moreno, el agua y la mantequilla 3 minutos y reserva este sirope.",
+            "Bate la mantequilla blanda con el azúcar y añade el huevo.",
+            "Mezcla la harina, la levadura y la sal. Añádelas a la masa alternando con la leche.",
+            "Extiende la masa en una fuente honda y vierte despacio el sirope caliente por encima, sin mezclar.",
+            "Hornea 40 minutos: el bizcocho sube a la superficie y el sirope se esconde en el fondo. Sirve templado."
+          ]
+        },
+        occasions: {
+          fr: "C'est le dessert des soupers de famille en hiver, et celui des cabanes à sucre au printemps, quand on récolte l'eau d'érable.",
+          en: "It's the dessert of winter family dinners, and of spring sugar shacks, when the maple sap is harvested.",
+          es: "Es el postre de las cenas familiares de invierno y de las cabañas de azúcar en primavera, cuando se recoge la savia del arce."
+        },
+        funFacts: {
+          fr: [
+            "Il serait né pendant la grande crise de 1929 : des ouvrières l'auraient inventé avec les ingrédients les moins chers, pour que tout le monde ait droit à un dessert.",
+            "Il faut environ 40 litres d'eau d'érable pour faire un seul litre de sirop !"
+          ],
+          en: [
+            "It's said to have been born during the Great Depression of 1929: factory women are thought to have invented it with the cheapest ingredients, so that everyone could have dessert.",
+            "It takes about 40 litres of maple sap to make just one litre of syrup!"
+          ],
+          es: [
+            "Se cree que nació durante la gran crisis de 1929: unas obreras lo habrían inventado con los ingredientes más baratos, para que todos tuvieran postre.",
+            "¡Hacen falta unos 40 litros de savia de arce para hacer un solo litro de sirope!"
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- PORTUGAL ---------------------- */
+  {
+    code: "620",
+    pays: { fr: "Portugal", en: "Portugal", es: "Portugal" },
+    couleur: "terracotta",
+    bonjour: "Olá!",
+    bonjourPrononciation: "olà",
+    conseils: {
+      fr: [
+        "Dans l'Alentejo, fais le tour des remparts en étoile d'Elvas et passe sous son immense aqueduc : la ville est classée à l'UNESCO, et souvent très calme.",
+        "Le pain, les olives et le fromage posés sur la table ne sont pas offerts : c'est le « couvert ». Tu peux le refuser gentiment si tu n'en veux pas.",
+        "Visite l'Alentejo au printemps, quand les champs sont en fleurs : en juillet et en août, il y fait souvent plus de 35 °C."
+      ],
+      en: [
+        "In the Alentejo, walk round the star-shaped walls of Elvas and under its huge aqueduct: the town is a UNESCO site, and often very quiet.",
+        "The bread, olives and cheese placed on your table aren't free: that's the “couvert”. You can politely turn it down if you don't want it.",
+        "Visit the Alentejo in spring, when the fields are in bloom: in July and August, it's often over 35 °C."
+      ],
+      es: [
+        "En el Alentejo, recorre las murallas en forma de estrella de Elvas y pasa bajo su enorme acueducto: la ciudad es Patrimonio de la UNESCO y suele estar muy tranquila.",
+        "El pan, las aceitunas y el queso que te ponen en la mesa no son gratis: es el «couvert». Puedes rechazarlo amablemente si no lo quieres.",
+        "Visita el Alentejo en primavera, con los campos en flor: en julio y agosto suele hacer más de 35 °C."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Sericaia ----- */
+      {
+        plat: "Sericaia",
+        platTraduction: { fr: "flan soufflé à la cannelle", en: "cinnamon soufflé pudding", es: "flan suflé de canela" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "1 h 15", en: "1 hr 15 min", es: "1 h 15 min" },
+        difficulte: "intermédiaire",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["œuf", "lait", "farine", "citron"],
+
+        personnes: 8,
+        ingredients: [
+          { quantite: 500, unite: "ml", nom: { fr: "lait entier", en: "whole milk", es: "leche entera" } },
+          { quantite: 175, unite: "g", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 75, unite: "g", nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 6, unite: "", nom: { fr: "œufs", en: "eggs", es: "huevos" } },
+          { quantite: 1, unite: "", nom: { fr: "bâton de cannelle", en: "cinnamon stick", es: "rama de canela" } },
+          { quantite: 1, unite: "", nom: { fr: "zeste de citron", en: "strip of lemon zest", es: "tira de piel de limón" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "cannelle moulue", en: "ground cinnamon", es: "canela molida" } },
+          { quantite: 1, unite: "pincée", nom: { fr: "sel", en: "salt", es: "sal" } },
+          { quantite: 8, unite: "", nom: { fr: "prunes au sirop, pour servir", en: "plums in syrup, to serve", es: "ciruelas en almíbar, para servir" } }
+        ],
+        etapes: {
+          fr: [
+            "Fais chauffer le lait avec le bâton de cannelle et le zeste de citron, puis laisse infuser 10 minutes.",
+            "Sépare les œufs. Fouette les jaunes avec le sucre, puis ajoute la farine et le lait filtré.",
+            "Fais épaissir à feu doux sans arrêter de remuer, comme une crème pâtissière. Laisse tiédir.",
+            "Monte les blancs en neige avec le sel et incorpore-les délicatement à la crème.",
+            "Dépose la pâte dans un plat en terre par grandes cuillerées, en les croisant, et couvre de cannelle.",
+            "Enfourne 35 minutes à 180 °C : le dessus doit gonfler et se fendre. Sers froid avec les prunes et leur sirop."
+          ],
+          en: [
+            "Heat the milk with the cinnamon stick and lemon zest, then leave to infuse for 10 minutes.",
+            "Separate the eggs. Whisk the yolks with the sugar, then add the flour and the strained milk.",
+            "Thicken over a low heat, stirring all the time, like custard. Leave to cool a little.",
+            "Whisk the egg whites with the salt until stiff and gently fold them into the custard.",
+            "Place the mixture in an earthenware dish in large, criss-crossing spoonfuls, and cover with cinnamon.",
+            "Bake for 35 minutes at 180 °C: the top should puff up and crack. Serve cold with the plums and their syrup."
+          ],
+          es: [
+            "Calienta la leche con la rama de canela y la piel de limón y deja infusionar 10 minutos.",
+            "Separa los huevos. Bate las yemas con el azúcar y añade la harina y la leche colada.",
+            "Espesa a fuego suave sin dejar de remover, como una crema pastelera. Deja templar.",
+            "Monta las claras a punto de nieve con la sal e incorpóralas con cuidado a la crema.",
+            "Pon la masa en una fuente de barro a grandes cucharadas, cruzándolas, y cúbrela de canela.",
+            "Hornea 35 minutos a 180 °C: la superficie debe inflarse y agrietarse. Sirve fría con las ciruelas y su almíbar."
+          ]
+        },
+        occasions: {
+          fr: "On la sert aux repas de fête, aux mariages et à Noël dans l'Alentejo, une région du sud. Les fentes sur le dessus sont la preuve qu'elle est réussie.",
+          en: "It's served at festive meals, weddings and Christmas in the Alentejo, a southern region. The cracks on top prove that it's a success.",
+          es: "Se sirve en comidas de fiesta, bodas y Navidad en el Alentejo, una región del sur. Las grietas de arriba demuestran que ha salido bien."
+        },
+        funFacts: {
+          fr: [
+            "Deux couvents voisins, à Elvas et à Vila Viçosa, se disputent son invention depuis des siècles.",
+            "Beaucoup de desserts du pays sont nés dans des couvents. On raconte que les religieuses utilisaient les blancs d'œufs pour repasser leurs habits : il fallait bien faire quelque chose des jaunes !"
+          ],
+          en: [
+            "Two neighbouring convents, in Elvas and Vila Viçosa, have been arguing over who invented it for centuries.",
+            "Many of the country's desserts were born in convents. The story goes that nuns used egg whites to starch their habits: they had to do something with the yolks!"
+          ],
+          es: [
+            "Dos conventos vecinos, en Elvas y Vila Viçosa, se disputan su invención desde hace siglos.",
+            "Muchos postres del país nacieron en conventos. Se cuenta que las monjas usaban las claras para almidonar sus hábitos: ¡había que hacer algo con las yemas!"
+          ]
+        }
+      }
+
+    ]
   }
 
 ];
