@@ -1053,7 +1053,8 @@ function pageOccasions(r) {
 // --- Les 3 conseils de voyage du pays, sur une carte postale (une seule page, à la fin) ---
 function pageConseils() {
   const page = el("div", "page-conseils");
-  page.append(el("h3", "page__titre", trad("carnet.conseils")));
+  const donnees = recettesOuvertes.some((r) => r.etudiant); // une personne a donné une recette de ce pays
+  page.append(el("h3", "page__titre", trad(donnees ? "carnet.conseils" : "carnet.conseilsSansPrenom")));
   page.insertAdjacentHTML("beforeend", SVG_SOULIGNEMENT);
 
   const carte = el("div", "carte-postale");

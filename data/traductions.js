@@ -157,6 +157,8 @@ const TRADUCTIONS = {
   "carnet.quandLeManger": { fr: "Quand le mange-t-on ?", en: "When do people eat it?", es: "¿Cuándo se come?" },
   "carnet.leSaviezVous": { fr: "Le saviez-vous ?", en: "Did you know?", es: "¿Sabías que…?" },
   "carnet.etAussi": { fr: "Et aussi…", en: "And also…", es: "Y además…" },
+  // (sans « Mes » quand les recettes du pays n'ont été données par personne)
+  "carnet.conseilsSansPrenom": { fr: "3 conseils de voyage", en: "3 travel tips", es: "3 consejos de viaje" },
   "carnet.conseils": { fr: "Mes 3 conseils de voyage", en: "My 3 travel tips", es: "Mis 3 consejos de viaje" },
   "carnet.cachet": { fr: "Erasmus ✦ Poste", en: "Erasmus ✦ Post", es: "Erasmus ✦ Correos" },
   "carnet.bonAppetit": { fr: "Bon appétit !", en: "Enjoy your meal!", es: "¡Buen provecho!" },

@@ -3133,6 +3133,536 @@ const PAYS = [
       }
 
     ]
+  },
+
+  /* ---------------------- INDE ---------------------- */
+  {
+    code: "356",
+    pays: { fr: "Inde", en: "India", es: "India" },
+    couleur: "bougainvillier",
+    bonjour: "வணக்கம்",
+    bonjourPrononciation: "vanakkam",
+    conseils: {
+      fr: [
+        "À Madurai, dans le sud, entre dans le temple de Minakshi le soir : on y porte le dieu Shiva en procession jusqu'à la chambre de la déesse.",
+        "Enlève tes chaussures avant d'entrer dans un temple ou chez quelqu'un, et mange avec la main droite.",
+        "Demande ton visa en ligne avant de partir, uniquement sur le site officiel. Pour le Tamil Nadu, viens entre décembre et mars : il fait plus frais et plus sec."
+      ],
+      en: [
+        "In Madurai, in the south, visit the Meenakshi temple in the evening: the god Shiva is carried in procession to the goddess's chamber.",
+        "Take off your shoes before entering a temple or someone's home, and eat with your right hand.",
+        "Apply for your visa online before you leave, only on the official website. For Tamil Nadu, come between December and March: it's cooler and drier."
+      ],
+      es: [
+        "En Madurai, en el sur, entra en el templo de Meenakshi por la noche: llevan al dios Shiva en procesión hasta la habitación de la diosa.",
+        "Quítate los zapatos antes de entrar en un templo o en casa de alguien, y come con la mano derecha.",
+        "Pide tu visado en línea antes de salir, solo en la web oficial. Para Tamil Nadu, ven entre diciembre y marzo: hace más fresco y llueve menos."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Sakkarai pongal ----- */
+      {
+        plat: "Sakkarai pongal",
+        platTraduction: { fr: "riz au lait aux lentilles et au sucre brun", en: "sweet rice with lentils and jaggery", es: "arroz dulce con lentejas y azúcar moreno" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "50 minutes", en: "50 minutes", es: "50 minutos" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["riz", "lait"],
+
+        personnes: 6,
+        ingredients: [
+          { quantite: 200, unite: "g", nom: { fr: "riz rond", en: "short-grain rice", es: "arroz redondo" } },
+          { quantite: 50, unite: "g", nom: { fr: "lentilles jaunes décortiquées (moong dal)", en: "split yellow lentils (moong dal)", es: "lentejas amarillas peladas (moong dal)" } },
+          { quantite: 750, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 250, unite: "ml", nom: { fr: "lait", en: "milk", es: "leche" } },
+          { quantite: 250, unite: "g", nom: { fr: "jaggery (ou sucre brun)", en: "jaggery (or dark brown sugar)", es: "jaggery (o azúcar moreno)" } },
+          { quantite: 60, unite: "g", nom: { fr: "ghee (beurre clarifié)", en: "ghee (clarified butter)", es: "ghee (mantequilla clarificada)" } },
+          { quantite: 40, unite: "g", nom: { fr: "noix de cajou", en: "cashew nuts", es: "anacardos" } },
+          { quantite: 30, unite: "g", nom: { fr: "raisins secs", en: "raisins", es: "pasas" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "cardamome moulue", en: "ground cardamom", es: "cardamomo molido" } }
+        ],
+        etapes: {
+          fr: [
+            "Fais griller les lentilles à sec dans une casserole, 3 minutes, jusqu'à ce qu'elles sentent bon.",
+            "Ajoute le riz rincé, l'eau et le lait. Fais cuire 25 à 30 minutes à feu doux, en remuant souvent : tout doit être très tendre.",
+            "Pendant ce temps, fais fondre le jaggery avec 4 cuillerées d'eau, puis filtre ce sirop.",
+            "Verse le sirop sur le riz, ajoute la moitié du ghee et laisse épaissir 5 minutes.",
+            "Fais dorer les noix de cajou et les raisins dans le reste du ghee. Ajoute-les avec la cardamome et sers chaud."
+          ],
+          en: [
+            "Toast the lentils in a dry saucepan for 3 minutes, until fragrant.",
+            "Add the rinsed rice, the water and the milk. Cook gently for 25 to 30 minutes, stirring often: everything should be very soft.",
+            "Meanwhile, melt the jaggery with 4 spoonfuls of water, then strain the syrup.",
+            "Pour the syrup over the rice, add half the ghee and let it thicken for 5 minutes.",
+            "Fry the cashews and raisins in the rest of the ghee. Add them with the cardamom and serve hot."
+          ],
+          es: [
+            "Tuesta las lentejas en una cazuela sin grasa 3 minutos, hasta que huelan bien.",
+            "Añade el arroz enjuagado, el agua y la leche. Cuece de 25 a 30 minutos a fuego suave, removiendo a menudo: todo debe quedar muy tierno.",
+            "Mientras tanto, derrite el jaggery con 4 cucharadas de agua y cuela este almíbar.",
+            "Vierte el almíbar sobre el arroz, añade la mitad del ghee y deja espesar 5 minutos.",
+            "Dora los anacardos y las pasas en el resto del ghee. Añádelos con el cardamomo y sirve caliente."
+          ]
+        },
+        occasions: {
+          fr: "On le prépare à la mi-janvier pour Pongal, la fête des récoltes du Tamil Nadu. On le cuit dehors, face au soleil, pour le remercier.",
+          en: "It's made in mid-January for Pongal, the harvest festival of Tamil Nadu. It's cooked outdoors, facing the sun, to say thank you.",
+          es: "Se prepara a mediados de enero para Pongal, la fiesta de la cosecha de Tamil Nadu. Se cocina al aire libre, de cara al sol, para darle las gracias."
+        },
+        funFacts: {
+          fr: [
+            "« Pongal » veut dire « qui déborde ». Quand le lait monte et sort du pot, toute la famille crie de joie : c'est le signe d'une année généreuse.",
+            "Le troisième jour de la fête est celui des vaches : on les lave, on peint leurs cornes et on leur met des colliers de fleurs pour les remercier de leur travail."
+          ],
+          en: [
+            "“Pongal” means “boiling over”. When the milk rises and spills out of the pot, the whole family shouts with joy: it's the sign of a year of plenty.",
+            "The third day of the festival belongs to the cows: people wash them, paint their horns and give them flower garlands to thank them for their work."
+          ],
+          es: [
+            "«Pongal» significa «que se desborda». Cuando la leche sube y se sale de la olla, toda la familia grita de alegría: es señal de un año generoso.",
+            "El tercer día de la fiesta es el de las vacas: las lavan, les pintan los cuernos y les ponen collares de flores para agradecerles su trabajo."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- VIETNAM ---------------------- */
+  {
+    code: "704",
+    pays: { fr: "Vietnam", en: "Vietnam", es: "Vietnam" },
+    couleur: "terracotta",
+    bonjour: "Xin chào!",
+    bonjourPrononciation: "sinn tchao",
+    conseils: {
+      fr: [
+        "À Hoi An, viens le soir de la fête des lanternes, à la pleine lune : la vieille ville éteint ses lampes et ne s'éclaire plus qu'aux lampions.",
+        "Pour traverser une rue pleine de scooters, avance lentement et sans t'arrêter : ils te contournent. Surtout, ne cours pas et ne recule pas !",
+        "En ville, commande tes trajets avec l'application Grab : le prix est affiché avant de partir, en voiture comme en moto-taxi."
+      ],
+      en: [
+        "In Hoi An, come on the night of the lantern festival, at the full moon: the old town turns off its lights and glows with lanterns alone.",
+        "To cross a street full of scooters, walk slowly and don't stop: they'll go around you. Above all, don't run or step back!",
+        "In cities, book your rides with the Grab app: the price is shown before you leave, by car or by motorbike taxi."
+      ],
+      es: [
+        "En Hoi An, ven la noche de la fiesta de los farolillos, con luna llena: la ciudad vieja apaga las luces y se ilumina solo con farolillos.",
+        "Para cruzar una calle llena de motos, avanza despacio y sin parar: ellas te esquivan. Sobre todo, ¡no corras ni retrocedas!",
+        "En la ciudad, pide tus trayectos con la aplicación Grab: el precio aparece antes de salir, en coche o en mototaxi."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Thịt kho trứng ----- */
+      {
+        plat: "Thịt kho trứng",
+        platTraduction: { fr: "porc caramélisé aux œufs et à l'eau de coco", en: "caramelised pork with eggs and coconut water", es: "cerdo caramelizado con huevos y agua de coco" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: { fr: "2 h", en: "2 hr", es: "2 h" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["viande", "œuf", "riz"],
+
+        personnes: 6,
+        ingredients: [
+          { quantite: 1000, unite: "g", nom: { fr: "poitrine de porc en gros cubes", en: "pork belly, in large cubes", es: "panceta de cerdo en cubos grandes" } },
+          { quantite: 6, unite: "", nom: { fr: "œufs", en: "eggs", es: "huevos" } },
+          { quantite: 1, unite: "l", nom: { fr: "eau de coco", en: "coconut water", es: "agua de coco" } },
+          { quantite: 50, unite: "g", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 5, unite: "c. à s.", nom: { fr: "sauce de poisson (nuoc-mâm)", en: "fish sauce", es: "salsa de pescado" } },
+          { quantite: 4, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 3, unite: "", nom: { fr: "échalotes", en: "shallots", es: "chalotas" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "poivre noir", en: "black pepper", es: "pimienta negra" } },
+          { quantite: 450, unite: "g", nom: { fr: "riz, pour servir", en: "rice, to serve", es: "arroz, para servir" } }
+        ],
+        etapes: {
+          fr: [
+            "Mélange le porc avec l'ail et les échalotes hachés, le poivre et 2 cuillerées de sauce de poisson. Laisse reposer 15 minutes.",
+            "Fais durcir les œufs 9 minutes, puis écale-les.",
+            "Dans une marmite, fais fondre le sucre avec une cuillerée d'eau jusqu'à obtenir un caramel brun. Ajoute la viande et remue 5 minutes.",
+            "Verse l'eau de coco et le reste de la sauce de poisson. Retire l'écume et laisse mijoter 1 heure à petits bouillons, sans couvrir.",
+            "Ajoute les œufs et poursuis 20 minutes : ils deviennent bruns et la viande fondante. Sers avec du riz."
+          ],
+          en: [
+            "Mix the pork with the chopped garlic and shallots, the pepper and 2 spoonfuls of fish sauce. Leave for 15 minutes.",
+            "Hard-boil the eggs for 9 minutes, then peel them.",
+            "In a pot, melt the sugar with a spoonful of water to a brown caramel. Add the meat and stir for 5 minutes.",
+            "Pour in the coconut water and the rest of the fish sauce. Skim off the foam and simmer, uncovered, for 1 hour.",
+            "Add the eggs and cook for 20 more minutes: they turn brown and the meat becomes meltingly tender. Serve with rice."
+          ],
+          es: [
+            "Mezcla el cerdo con el ajo y las chalotas picados, la pimienta y 2 cucharadas de salsa de pescado. Deja reposar 15 minutos.",
+            "Cuece los huevos 9 minutos y pélalos.",
+            "En una olla, derrite el azúcar con una cucharada de agua hasta obtener un caramelo oscuro. Añade la carne y remueve 5 minutos.",
+            "Vierte el agua de coco y el resto de la salsa de pescado. Retira la espuma y cuece 1 hora a fuego suave, sin tapar.",
+            "Añade los huevos y sigue 20 minutos: se vuelven marrones y la carne queda muy tierna. Sirve con arroz."
+          ]
+        },
+        occasions: {
+          fr: "Dans le sud, on en prépare une énorme marmite pour le Têt, le Nouvel An lunaire. On la réchauffe pendant plusieurs jours, et elle est meilleure à chaque fois.",
+          en: "In the south, people make a huge pot of it for Tết, the Lunar New Year. It's reheated over several days, and it tastes better every time.",
+          es: "En el sur se prepara una olla enorme para el Tết, el Año Nuevo lunar. Se recalienta durante varios días, y cada vez está más rica."
+        },
+        funFacts: {
+          fr: [
+            "La viande est coupée en carrés et les œufs restent ronds : ensemble, ils représentent la terre et le ciel, et souhaitent une année parfaite.",
+            "Pour le Nouvel An, on évite de balayer la maison le premier jour : on risquerait de jeter la chance dehors !"
+          ],
+          en: [
+            "The meat is cut into squares and the eggs stay round: together they stand for the earth and the sky, and wish everyone a perfect year.",
+            "At New Year, people avoid sweeping the house on the first day: they might sweep the good luck out!"
+          ],
+          es: [
+            "La carne se corta en cuadrados y los huevos quedan redondos: juntos representan la tierra y el cielo, y desean un año perfecto.",
+            "En Año Nuevo se evita barrer la casa el primer día: ¡se podría echar fuera la buena suerte!"
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- CORÉE DU SUD ---------------------- */
+  {
+    code: "410",
+    pays: { fr: "Corée du Sud", en: "South Korea", es: "Corea del Sur" },
+    couleur: "olive",
+    bonjour: "안녕하세요",
+    bonjourPrononciation: "annyeonghaseyo",
+    conseils: {
+      fr: [
+        "À Séoul, loue un hanbok, la tenue traditionnelle, pour visiter le palais de Gyeongbokgung : l'entrée est gratuite pour ceux qui en portent un !",
+        "Quand une personne plus âgée te tend quelque chose ou te sert à boire, prends-le avec les deux mains : c'est une marque de respect.",
+        "Achète une carte T-money dans une supérette pour le métro et les bus, et installe Naver Map : Google Maps y guide moins bien les piétons."
+      ],
+      en: [
+        "In Seoul, rent a hanbok, the traditional outfit, to visit Gyeongbokgung Palace: entry is free if you're wearing one!",
+        "When an older person hands you something or pours you a drink, take it with both hands: it's a sign of respect.",
+        "Buy a T-money card at a convenience store for the metro and buses, and install Naver Map: Google Maps isn't as good for walking there."
+      ],
+      es: [
+        "En Seúl, alquila un hanbok, el traje tradicional, para visitar el palacio de Gyeongbokgung: ¡la entrada es gratis para quien lo lleva!",
+        "Cuando una persona mayor te da algo o te sirve una bebida, cógelo con las dos manos: es una muestra de respeto.",
+        "Compra una tarjeta T-money en una tienda de conveniencia para el metro y los autobuses, e instala Naver Map: allí Google Maps guía peor a los peatones."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Patjuk ----- */
+      {
+        plat: "Patjuk",
+        platTraduction: { fr: "bouillie de haricots rouges aux boulettes de riz", en: "red bean porridge with rice balls", es: "gachas de judías rojas con bolitas de arroz" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "2 h", en: "2 hr", es: "2 h" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["haricots rouges", "riz", "farine"],
+
+        personnes: 4,
+        ingredients: [
+          { quantite: 300, unite: "g", nom: { fr: "haricots azuki secs", en: "dried azuki beans", es: "judías azuki secas" } },
+          { quantite: 2, unite: "l", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 100, unite: "g", nom: { fr: "riz rond", en: "short-grain rice", es: "arroz redondo" } },
+          { quantite: 150, unite: "g", nom: { fr: "farine de riz gluant", en: "glutinous rice flour", es: "harina de arroz glutinoso" } },
+          { quantite: 110, unite: "ml", nom: { fr: "eau chaude", en: "hot water", es: "agua caliente" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "sel", en: "salt", es: "sal" } }
+        ],
+        etapes: {
+          fr: [
+            "Rince les haricots, couvre-les d'eau et fais-les bouillir 5 minutes. Jette cette première eau : elle est amère.",
+            "Remets-les dans la marmite avec les 2 litres d'eau et fais-les cuire 1 h à 1 h 15, jusqu'à ce qu'ils s'écrasent facilement.",
+            "Pendant ce temps, fais tremper le riz. Mélange la farine de riz gluant, une pincée de sel et l'eau chaude, pétris et forme de petites billes.",
+            "Écrase les haricots dans leur eau et passe le tout au tamis pour enlever les peaux.",
+            "Ajoute le riz égoutté à cette crème et fais cuire 20 minutes à feu doux, en remuant pour que ça n'attache pas.",
+            "Ajoute les billes : elles sont prêtes quand elles remontent à la surface. Sale et sers chaud."
+          ],
+          en: [
+            "Rinse the beans, cover with water and boil for 5 minutes. Throw away this first water: it's bitter.",
+            "Return them to the pot with the 2 litres of water and cook for 1 to 1¼ hours, until easily crushed.",
+            "Meanwhile, soak the rice. Mix the glutinous rice flour, a pinch of salt and the hot water, knead and roll into small balls.",
+            "Mash the beans in their water and push everything through a sieve to remove the skins.",
+            "Add the drained rice to this cream and cook gently for 20 minutes, stirring so it doesn't stick.",
+            "Add the balls: they're ready when they float to the top. Add salt and serve hot."
+          ],
+          es: [
+            "Enjuaga las judías, cúbrelas de agua y hiérvelas 5 minutos. Tira esta primera agua: es amarga.",
+            "Vuelve a ponerlas en la olla con los 2 litros de agua y cuécelas de 1 h a 1 h 15, hasta que se aplasten fácilmente.",
+            "Mientras tanto, pon el arroz en remojo. Mezcla la harina de arroz glutinoso, una pizca de sal y el agua caliente, amasa y forma bolitas.",
+            "Aplasta las judías en su agua y pásalo todo por un colador para quitar las pieles.",
+            "Añade el arroz escurrido a esta crema y cuece 20 minutos a fuego suave, removiendo para que no se pegue.",
+            "Añade las bolitas: están listas cuando suben a la superficie. Sala y sirve caliente."
+          ]
+        },
+        occasions: {
+          fr: "On le mange le jour du solstice d'hiver, vers le 22 décembre, la nuit la plus longue de l'année. On en partage un bol avec ses voisins.",
+          en: "It's eaten on the winter solstice, around 22 December, the longest night of the year. People share a bowl with their neighbours.",
+          es: "Se come el día del solsticio de invierno, hacia el 22 de diciembre, la noche más larga del año. Se comparte un cuenco con los vecinos."
+        },
+        funFacts: {
+          fr: [
+            "Le rouge des haricots est censé faire fuir les mauvais esprits. Autrefois, on en mettait même un peu sur les portes et les murs de la maison !",
+            "La tradition veut qu'on mange autant de petites boulettes que son âge : ce jour-là, on dit qu'on a déjà un an de plus."
+          ],
+          en: [
+            "The red of the beans is said to scare away evil spirits. People even used to put a little on the doors and walls of the house!",
+            "Tradition says you should eat as many little balls as your age: on that day, people say you're already one year older."
+          ],
+          es: [
+            "Se dice que el rojo de las judías ahuyenta a los malos espíritus. Antes, ¡incluso se ponía un poco en las puertas y paredes de la casa!",
+            "La tradición dice que hay que comer tantas bolitas como años se tienen: ese día, se dice que ya se tiene un año más."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- CHINE ---------------------- */
+  {
+    code: "156",
+    pays: { fr: "Chine", en: "China", es: "China" },
+    couleur: "jaune-soleil",
+    bonjour: "你好",
+    bonjourPrononciation: "ni hao",
+    conseils: {
+      fr: [
+        "Près de Pékin, choisis la Grande Muraille à Mutianyu : elle est souvent plus calme que Badaling, et on peut redescendre en luge !",
+        "Ne plante jamais tes baguettes debout dans ton riz : cela rappelle l'encens des funérailles. Pose-les à côté du bol.",
+        "Installe Alipay et ajoute ta carte bancaire avant de partir : presque tout se paie avec le téléphone. Évite la première semaine d'octobre, quand tout le pays est en vacances."
+      ],
+      en: [
+        "Near Beijing, choose the Great Wall at Mutianyu: it's often quieter than Badaling, and you can slide back down on a toboggan!",
+        "Never stick your chopsticks upright in your rice: it looks like funeral incense. Lay them beside the bowl.",
+        "Install Alipay and add your bank card before you leave: almost everything is paid by phone. Avoid the first week of October, when the whole country is on holiday."
+      ],
+      es: [
+        "Cerca de Pekín, elige la Gran Muralla en Mutianyu: suele estar más tranquila que Badaling, ¡y se puede bajar en tobogán!",
+        "No claves nunca los palillos de pie en el arroz: recuerda al incienso de los funerales. Déjalos al lado del cuenco.",
+        "Instala Alipay y añade tu tarjeta antes de salir: casi todo se paga con el móvil. Evita la primera semana de octubre, cuando todo el país está de vacaciones."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Di san xian ----- */
+      {
+        plat: "Di san xian",
+        platTraduction: { fr: "aubergines, pommes de terre et poivrons sautés", en: "stir-fried aubergine, potato and pepper", es: "salteado de berenjena, patata y pimiento" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["aubergine", "pomme de terre", "riz"],
+
+        personnes: 4,
+        ingredients: [
+          { quantite: 500, unite: "g", nom: { fr: "aubergines", en: "aubergines", es: "berenjenas" } },
+          { quantite: 400, unite: "g", nom: { fr: "pommes de terre", en: "potatoes", es: "patatas" } },
+          { quantite: 2, unite: "", nom: { fr: "poivrons verts", en: "green peppers", es: "pimientos verdes" } },
+          { quantite: 4, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 3, unite: "c. à s.", nom: { fr: "sauce soja", en: "soy sauce", es: "salsa de soja" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "vinaigre de riz", en: "rice vinegar", es: "vinagre de arroz" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "fécule de maïs", en: "cornflour", es: "maicena" } },
+          { quantite: 100, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 250, unite: "ml", nom: { fr: "huile pour la cuisson", en: "oil for frying", es: "aceite para freír" } },
+          { quantite: 320, unite: "g", nom: { fr: "riz, pour servir", en: "rice, to serve", es: "arroz, para servir" } }
+        ],
+        etapes: {
+          fr: [
+            "Coupe les pommes de terre, les aubergines et les poivrons en morceaux de la taille d'une bouchée.",
+            "Mélange la sauce soja, le sucre, le vinaigre, la fécule et l'eau dans un bol.",
+            "Fais chauffer l'huile dans un wok et dore les pommes de terre 8 minutes. Égoutte-les.",
+            "Fais frire les aubergines 4 minutes, puis les poivrons 30 secondes, et égoutte-les aussi.",
+            "Vide le wok en gardant une cuillerée d'huile. Fais-y revenir l'ail haché, remets tous les légumes et verse la sauce.",
+            "Remue 1 minute à feu vif, jusqu'à ce que tout soit brillant, et sers avec du riz."
+          ],
+          en: [
+            "Cut the potatoes, aubergines and peppers into bite-sized pieces.",
+            "Mix the soy sauce, sugar, vinegar, cornflour and water in a bowl.",
+            "Heat the oil in a wok and fry the potatoes for 8 minutes until golden. Drain them.",
+            "Fry the aubergines for 4 minutes, then the peppers for 30 seconds, and drain them too.",
+            "Empty the wok, keeping a spoonful of oil. Fry the chopped garlic in it, return all the vegetables and pour in the sauce.",
+            "Stir for 1 minute over a high heat, until everything is glossy, and serve with rice."
+          ],
+          es: [
+            "Corta las patatas, las berenjenas y los pimientos en trozos de un bocado.",
+            "Mezcla la salsa de soja, el azúcar, el vinagre, la maicena y el agua en un cuenco.",
+            "Calienta el aceite en un wok y dora las patatas 8 minutos. Escúrrelas.",
+            "Fríe las berenjenas 4 minutos, luego los pimientos 30 segundos, y escúrrelos también.",
+            "Vacía el wok dejando una cucharada de aceite. Sofríe el ajo picado, vuelve a poner todas las verduras y vierte la salsa.",
+            "Remueve 1 minuto a fuego fuerte, hasta que todo brille, y sirve con arroz."
+          ]
+        },
+        occasions: {
+          fr: "C'est un plat de tous les jours dans les familles du nord-est, surtout à la fin de l'été, quand le potager donne tout en même temps.",
+          en: "It's an everyday dish for families in the north-east, especially in late summer, when the vegetable garden gives everything at once.",
+          es: "Es un plato de diario en las familias del noreste, sobre todo a finales del verano, cuando la huerta lo da todo a la vez."
+        },
+        funFacts: {
+          fr: [
+            "Son nom veut dire « les trois trésors de la terre » : l'aubergine, la pomme de terre et le poivron.",
+            "On pense souvent au riz, mais ce pays est aussi le premier producteur de pommes de terre au monde."
+          ],
+          en: [
+            "Its name means “the three treasures of the earth”: aubergine, potato and pepper.",
+            "People often think of rice, but this country is also the world's largest producer of potatoes."
+          ],
+          es: [
+            "Su nombre significa «los tres tesoros de la tierra»: la berenjena, la patata y el pimiento.",
+            "Se suele pensar en el arroz, pero este país es también el mayor productor de patatas del mundo."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- AUSTRALIE ---------------------- */
+  {
+    code: "036",
+    pays: { fr: "Australie", en: "Australia", es: "Australia" },
+    couleur: "terracotta",
+    bonjour: "G'day!",
+    bonjourPrononciation: "gdaï",
+    conseils: {
+      fr: [
+        "Au lever du soleil, marche au pied d'Uluru, le grand rocher rouge. On n'y grimpe plus, par respect pour les Anangu, dont c'est un lieu sacré.",
+        "Si on t'invite en te disant « bring a plate », n'apporte surtout pas une assiette vide : il faut venir avec un plat à partager !",
+        "À la plage, nage toujours entre les drapeaux rouge et jaune : c'est la zone surveillée, loin des courants dangereux."
+      ],
+      en: [
+        "At sunrise, walk around the base of Uluru, the great red rock. People no longer climb it, out of respect for the Anangu, for whom it's a sacred place.",
+        "If an invitation says “bring a plate”, don't turn up with an empty one: it means bring some food to share!",
+        "At the beach, always swim between the red and yellow flags: that's the patrolled area, away from dangerous currents."
+      ],
+      es: [
+        "Al amanecer, camina alrededor de Uluru, la gran roca roja. Ya no se sube, por respeto a los anangu, para quienes es un lugar sagrado.",
+        "Si te invitan diciendo «bring a plate», no lleves un plato vacío: ¡hay que ir con comida para compartir!",
+        "En la playa, nada siempre entre las banderas rojas y amarillas: es la zona vigilada, lejos de las corrientes peligrosas."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Damper ----- */
+      {
+        plat: "Damper",
+        platTraduction: { fr: "pain de feu de camp", en: "campfire bread", es: "pan de hoguera" },
+        categorie: "entrée",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["farine", "lait"],
+
+        personnes: 8,
+        ingredients: [
+          { quantite: 450, unite: "g", nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 4, unite: "c. à c.", nom: { fr: "levure chimique", en: "baking powder", es: "levadura química" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "sel", en: "salt", es: "sal" } },
+          { quantite: 80, unite: "g", nom: { fr: "beurre froid en dés", en: "cold butter, diced", es: "mantequilla fría en dados" } },
+          { quantite: 220, unite: "ml", nom: { fr: "lait", en: "milk", es: "leche" } },
+          { quantite: null, unite: "", nom: { fr: "beurre et mélasse claire (golden syrup), pour servir", en: "butter and golden syrup, to serve", es: "mantequilla y melaza clara (golden syrup), para servir" } }
+        ],
+        etapes: {
+          fr: [
+            "Préchauffe le four à 200 °C. Mélange la farine, la levure et le sel.",
+            "Ajoute le beurre et frotte du bout des doigts, jusqu'à obtenir un sable grossier.",
+            "Verse le lait et mélange vite avec un couteau. Rassemble la pâte sans trop la pétrir.",
+            "Forme une boule, aplatis-la un peu et trace une croix profonde sur le dessus.",
+            "Enfourne 30 minutes : le pain sonne creux quand on tape dessous. Au feu de camp, cuis-le dans une cocotte en fonte posée sur les braises.",
+            "Casse-le à la main et mange-le chaud, avec du beurre."
+          ],
+          en: [
+            "Preheat the oven to 200 °C. Mix the flour, baking powder and salt.",
+            "Add the butter and rub it in with your fingertips until it looks like coarse sand.",
+            "Pour in the milk and mix quickly with a knife. Bring the dough together without kneading too much.",
+            "Shape into a ball, flatten it slightly and cut a deep cross in the top.",
+            "Bake for 30 minutes: the bread sounds hollow when you tap underneath. On a campfire, bake it in a cast-iron pot set on the embers.",
+            "Tear it apart by hand and eat it hot, with butter."
+          ],
+          es: [
+            "Precalienta el horno a 200 °C. Mezcla la harina, la levadura y la sal.",
+            "Añade la mantequilla y frota con la punta de los dedos hasta obtener una arena gruesa.",
+            "Vierte la leche y mezcla rápido con un cuchillo. Junta la masa sin amasar demasiado.",
+            "Forma una bola, aplástala un poco y haz una cruz profunda por encima.",
+            "Hornea 30 minutos: el pan suena hueco al golpearlo por debajo. En una hoguera, cuécelo en una olla de hierro sobre las brasas.",
+            "Pártelo con las manos y cómelo caliente, con mantequilla."
+          ]
+        },
+        occasions: {
+          fr: "On le prépare en camping et autour du feu, avec une soupe ou un ragoût. Les enfants enroulent parfois la pâte autour d'un bâton pour la faire griller.",
+          en: "People make it when camping and around the fire, with soup or stew. Children sometimes wrap the dough around a stick to toast it.",
+          es: "Se prepara de acampada y alrededor del fuego, con una sopa o un guiso. Los niños a veces enrollan la masa en un palo para tostarla."
+        },
+        funFacts: {
+          fr: [
+            "C'était le pain des gardiens de troupeaux, qui partaient des semaines avec un sac de farine. Ils le mangeaient avec du sirop doré, surnommé « la joie du fermier ».",
+            "Bien avant eux, les peuples aborigènes écrasaient déjà des graines sauvages pour cuire des galettes dans les cendres, depuis des milliers d'années."
+          ],
+          en: [
+            "It was the bread of stockmen, who travelled for weeks with a bag of flour. They ate it with golden syrup, nicknamed “cocky's joy”, the farmer's delight.",
+            "Long before them, Aboriginal peoples had been grinding wild seeds to bake flat loaves in the ashes for thousands of years."
+          ],
+          es: [
+            "Era el pan de los vaqueros, que viajaban semanas con un saco de harina. Lo comían con sirope dorado, apodado «la alegría del granjero».",
+            "Mucho antes que ellos, los pueblos aborígenes ya molían semillas silvestres para cocer tortas en las cenizas, desde hace miles de años."
+          ]
+        }
+      }
+
+    ]
   }
 
 ];
