@@ -57,7 +57,7 @@
 
    Champs facultatifs (on peut les laisser vides "" ou les enlever) :
    - photo          : photo DU PLAT dans le carnet (ex : "images/grece.jpg")
-   - photoEtudiant  : photo DE L'ÉTUDIANT·E sur le mur (ex : "images/etudiants/eleni.jpg")
+   - photoEtudiant  : photo DE L'ÉTUDIANT·E sur le mur (ex : "images/etudiants/javi.jpg")
    - phrasePerso    : petite phrase de l'étudiant·e (au dos de son polaroid)
    - phrase         : petite phrase au dos de la carte postale du mois
    - platTraduction : traduction du nom du plat, écrite en petit sous le nom original
@@ -78,6 +78,26 @@
    poisson, œuf, poulet, viande, pois chiches, haricots rouges,
    chocolat, aubergine, pomme de terre, oignon, miel, lait, basilic
    ========================================================= */
+
+/* ---------------------- LES AVATARS DES PERSONNES ----------------------
+   Une ligne par personne : son avatar est le même partout sur le site.
+   Le prénom doit être écrit EXACTEMENT comme dans « etudiant ».
+   Une personne absente de cette liste a un avatar aux couleurs tirées au hasard.
+
+   ✎ CHANGER UN AVATAR : change simplement un mot entre guillemets.
+   - style          : fille ou garçon
+   - peau           : claire, claire-moyenne, mate ou foncée
+   - cheveux        : courts, longs, tresse ou queue de cheval
+   - couleurCheveux : blonds, châtains, bruns, noirs, roux ou gris
+   - vetements      : rose, jaune, bleu clair, terracotta, olive, bleu ou sépia
+   ----------------------------------------------------------------------- */
+const AVATARS = {
+  "Sümeyye": { style: "fille",  peau: "claire",         cheveux: "longs",           couleurCheveux: "bruns",  vetements: "rose" },
+  "Iselin":  { style: "fille",  peau: "claire",         cheveux: "tresse",          couleurCheveux: "blonds", vetements: "bleu clair" },
+  "Yanti":   { style: "fille",  peau: "mate",           cheveux: "queue de cheval", couleurCheveux: "noirs",  vetements: "jaune" },
+  "Javi":    { style: "garçon", peau: "claire-moyenne", cheveux: "courts",          couleurCheveux: "bruns",  vetements: "olive" },
+  "Gilbert": { style: "garçon", peau: "claire",         cheveux: "courts",          couleurCheveux: "gris",   vetements: "bleu" }
+};
 
 const PAYS = [
 
@@ -114,14 +134,10 @@ const PAYS = [
         gout: "salé",                 // sucré ou salé
         vegetarien: false,            // true = oui, false = non
         // L'étudiant·e (pour le carnet et le mur des étudiants)
-        etudiant: "Eleni",
-        ville: { fr: "Thessalonique", en: "Thessaloniki", es: "Tesalónica" },
-        phrasePerso: {
-          fr: "Le plat qui me rappelle les dimanches chez ma grand-mère.",
-          en: "The dish that reminds me of Sundays at my grandmother's.",
-          es: "El plato que me recuerda a los domingos en casa de mi abuela."
-        },
-        photoEtudiant: "",            // ex : "images/etudiants/eleni.jpg" (vide = petit avatar dessiné)
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",            // ex : "images/etudiants/javi.jpg" (vide = petit avatar dessiné)
         // Pour « Prépare ta valise »
         motsCles: ["aubergine", "viande", "tomate", "oignon", "fromage", "lait", "œuf", "farine"],
         personnes: 6,                 // la recette est prévue pour combien de personnes
@@ -222,13 +238,9 @@ const PAYS = [
         categorie: "plat",
         gout: "salé",
         vegetarien: true,
-        etudiant: "Giulia",
-        ville: { fr: "Catane", en: "Catania", es: "Catania" },
-        phrasePerso: {
-          fr: "Chez nous, l'été sent l'aubergine frite et le basilic !",
-          en: "Back home, summer smells of fried aubergine and basil!",
-          es: "¡En mi tierra, el verano huele a berenjena frita y a albahaca!"
-        },
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
         photoEtudiant: "",
         motsCles: ["aubergine", "pâtes", "tomate", "fromage", "basilic"],
         personnes: 4,
@@ -452,13 +464,9 @@ const PAYS = [
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
-        etudiant: "Haruto",
-        ville: "Osaka",
-        phrasePerso: {
-          fr: "Mon goûter préféré en rentrant de l'école, avec un grand verre de thé glacé.",
-          en: "My favourite after-school snack, with a big glass of iced tea.",
-          es: "Mi merienda favorita al volver del colegio, con un buen vaso de té helado."
-        },
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
         photoEtudiant: "",
         motsCles: ["œuf", "farine", "miel", "haricots rouges"],
         personnes: 6,
@@ -3683,6 +3691,7 @@ const RECETTES = PAYS.flatMap((pays) =>
     bonjour: pays.bonjour,
     bonjourPrononciation: pays.bonjourPrononciation,
     conseils: pays.conseils,
+    avatar: AVATARS[recette.etudiant], // l'avatar de la personne (s'il est choisi)
     paysDonnees: pays           // le pays complet (pour ouvrir son carnet)
   }))
 );

@@ -50,8 +50,65 @@
     return h;
   }
 
-  // Un petit avatar d'explorateur, coloré différemment pour chaque étudiant·e
+  // ★ LES AVATARS CHOISIS (la liste AVATARS, en haut de data/recettes.js)
+  const PEAUX = { "claire": "#F8DCC4", "claire-moyenne": "#EBBE98", "mate": "#CF9465", "foncée": "#8A5535" };
+  const CHEVEUX = { "blonds": "#E9C46A", "châtains": "#9A6A3C", "bruns": "#5A3A24", "noirs": "#2A2321", "roux": "#C4622D", "gris": "#B5B1AB" };
+  // Les vêtements, avec un fond de photo qui les fait bien ressortir
+  const VETEMENTS = {
+    "rose": ["#C2457A", "#F6E2B8"], "jaune": ["#E8B64A", "#BFDDEA"], "bleu clair": ["#8EC5E0", "#F6D6C2"],
+    "terracotta": ["#C8643B", "#CFE6F0"], "olive": ["#7A8B4A", "#F6E2B8"], "bleu": ["#1F5F8B", "#F6E2B8"], "sépia": ["#7A5A40", "#CFE6F0"]
+  };
+
+  function avatarChoisi(a) {
+    const trait = 'stroke="#4A3424" stroke-width="2" stroke-linejoin="round"';
+    const peau = PEAUX[a.peau] || PEAUX["claire-moyenne"];
+    const cheveux = CHEVEUX[a.couleurCheveux] || CHEVEUX["bruns"];
+    // On accepte aussi les noms complets : « rose bougainvillier », « bleu égéen »…
+    const couleur = Object.keys(VETEMENTS).find((nom) => (a.vetements || "").startsWith(nom)) || "olive";
+    const [habit, fond] = VETEMENTS[couleur];
+    const chapeau = a.style === "fille" ? "#E0BE82" : "#A98552"; // paille claire ou toile brune
+
+    // Les cheveux : derrière la tête, puis les mèches qui dépassent du chapeau
+    const meches = `<path d="M33.5 41 Q32.5 49 35 54 Q39 49 39.5 42 Z M66.5 41 Q67.5 49 65 54 Q61 49 60.5 42 Z" fill="${cheveux}" stroke="#4A3424" stroke-width="1.2"/>`;
+    const derriere = {
+      "longs": `<path d="M34 40 C25 54 25 76 29 89 Q37 93 43 87 L43 64 L57 64 L57 87 Q63 93 71 89 C75 76 75 54 66 40 Z" fill="${cheveux}" ${trait}/>`,
+      "queue de cheval": `<path d="M63 43 C78 42 84 56 80 72 Q78 80 72 84 Q73 70 68 62 Q64 56 62 52 Z" fill="${cheveux}" ${trait}/>`
+    }[a.cheveux] || "";
+    // La tresse passe devant l'épaule, avec un petit ruban au bout
+    const tresse = a.cheveux !== "tresse" ? "" : [[65, 60], [67, 68], [68, 76], [68, 84]].map(([x, y]) =>
+      `<ellipse cx="${x}" cy="${y}" rx="5.5" ry="5" fill="${cheveux}" stroke="#4A3424" stroke-width="1.5"/>`).join("")
+      + '<path d="M64 89 H72" stroke="#C2457A" stroke-width="3" stroke-linecap="round"/>'
+      + `<path d="M65 91 L68 98 L71 91 Z" fill="${cheveux}" stroke="#4A3424" stroke-width="1.2"/>`;
+
+    // Fille : un col arrondi ; garçon : une veste d'explorateur (col, boutons, poche)
+    const details = a.style === "fille"
+      ? `<path d="M37 70 Q50 90 63 70 Q50 79 37 70 Z" fill="#FFFDF6" stroke="#4A3424" stroke-width="1.5"/>`
+      : `<path d="M41 69 L50 80 L59 69 L64 74 L54 87 L50 81 L46 87 L36 74 Z" fill="#F7F3EA" stroke="#4A3424" stroke-width="1.5" stroke-linejoin="round"/>
+         <path d="M50 82 V100 M62 88 H74 V97 H62 Z M62 91 H74" fill="none" stroke="#4A3424" stroke-width="1.5"/>`;
+
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <rect width="100" height="100" fill="${fond}"/>
+      <circle cx="82" cy="18" r="10" fill="#FFFDF6" opacity="0.6"/>
+      ${a.cheveux === "queue de cheval" ? derriere : ""}
+      <path d="M14 100 Q16 70 50 68 Q84 70 86 100 Z" fill="${habit}" ${trait}/>
+      ${details}
+      ${a.cheveux === "longs" ? derriere : ""}
+      <path d="M45 62 V71 Q50 75 55 71 V62 Z" fill="${peau}" stroke="#4A3424" stroke-width="1.5"/>
+      <circle cx="50" cy="50" r="16" fill="${peau}" ${trait}/>
+      <circle cx="44" cy="51" r="1.8" fill="#1E2A3A"/>
+      <circle cx="56" cy="51" r="1.8" fill="#1E2A3A"/>
+      <path d="M44 58 Q50 62 56 58" fill="none" stroke="#1E2A3A" stroke-width="1.6" stroke-linecap="round"/>
+      ${meches}${tresse}
+      <path d="M34 40 Q36 22 50 22 Q64 22 66 40 Z" fill="${chapeau}" ${trait}/>
+      <path d="M35 36 H65" stroke="${habit}" stroke-width="3"/>
+      <ellipse cx="50" cy="40" rx="27" ry="5" fill="${chapeau}" ${trait}/>
+    </svg>`;
+  }
+
+  // Un petit avatar d'explorateur : celui qui a été choisi pour la personne,
+  // sinon des couleurs tirées au hasard (toujours les mêmes pour le même prénom)
   function avatar(recette, i) {
+    if (recette.avatar) return avatarChoisi(recette.avatar);
     const h = empreinte(recette.etudiant) + i;
     const fond = COULEURS_FOND[h % COULEURS_FOND.length];
     const chemise = COULEURS_FOND[(h + 3) % COULEURS_FOND.length];
