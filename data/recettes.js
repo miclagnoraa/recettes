@@ -2593,6 +2593,546 @@ const PAYS = [
       }
 
     ]
+  },
+
+  /* ---------------------- ALLEMAGNE ---------------------- */
+  {
+    code: "276",
+    pays: { fr: "Allemagne", en: "Germany", es: "Alemania" },
+    couleur: "jaune-soleil",
+    bonjour: "Guten Tag!",
+    bonjourPrononciation: "",
+    conseils: {
+      fr: [
+        "À Cologne, monte les 533 marches de la tour sud de la cathédrale : tout en haut, tu vois le Rhin et toute la vieille ville.",
+        "Garde tes bouteilles et tes canettes vides : rapporte-les à la machine du supermarché et tu récupères la consigne, le « Pfand ».",
+        "Fais tes courses avant le dimanche : presque tous les magasins sont fermés ce jour-là, sauf dans les grandes gares."
+      ],
+      en: [
+        "In Cologne, climb the 533 steps of the cathedral's south tower: from the top, you can see the Rhine and the whole old town.",
+        "Keep your empty bottles and cans: take them back to the machine at the supermarket and you get your deposit, the “Pfand”, back.",
+        "Do your shopping before Sunday: almost all shops are closed that day, except in the main train stations."
+      ],
+      es: [
+        "En Colonia, sube los 533 escalones de la torre sur de la catedral: desde arriba se ven el Rin y todo el casco antiguo.",
+        "Guarda las botellas y latas vacías: llévalas a la máquina del supermercado y recuperas el depósito, el «Pfand».",
+        "Haz la compra antes del domingo: casi todas las tiendas cierran ese día, salvo en las grandes estaciones."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Himmel un Ääd ----- */
+      {
+        plat: "Himmel un Ääd",
+        platTraduction: { fr: "purée de pommes de terre et de pommes au boudin noir", en: "mashed potato and apple with black pudding", es: "puré de patata y manzana con morcilla" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["pomme de terre", "oignon", "lait", "viande"],
+
+        personnes: 4,
+        ingredients: [
+          { quantite: 1000, unite: "g", nom: { fr: "pommes de terre à purée", en: "floury potatoes", es: "patatas para puré" } },
+          { quantite: 500, unite: "g", nom: { fr: "pommes acidulées", en: "tart apples", es: "manzanas ácidas" } },
+          { quantite: 400, unite: "g", nom: { fr: "boudin noir", en: "black pudding", es: "morcilla" } },
+          { quantite: 2, unite: "", nom: { fr: "gros oignons", en: "large onions", es: "cebollas grandes" } },
+          { quantite: 60, unite: "g", nom: { fr: "beurre", en: "butter", es: "mantequilla" } },
+          { quantite: 150, unite: "ml", nom: { fr: "lait chaud", en: "hot milk", es: "leche caliente" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: null, unite: "", nom: { fr: "sel, poivre et muscade", en: "salt, pepper and nutmeg", es: "sal, pimienta y nuez moscada" } }
+        ],
+        etapes: {
+          fr: [
+            "Épluche les pommes de terre et fais-les cuire 20 minutes dans l'eau salée.",
+            "Épluche les pommes, coupe-les en morceaux et fais-les fondre 10 minutes à feu doux avec le sucre et un peu d'eau.",
+            "Fais dorer les oignons en rondelles dans la moitié du beurre, jusqu'à ce qu'ils soient bien bruns.",
+            "Écrase les pommes de terre avec le lait, le reste du beurre et la muscade, puis mélange avec les pommes.",
+            "Coupe le boudin en tranches épaisses et fais-le griller 2 à 3 minutes de chaque côté.",
+            "Sers la purée avec le boudin et les oignons par-dessus."
+          ],
+          en: [
+            "Peel the potatoes and boil them in salted water for 20 minutes.",
+            "Peel the apples, cut them into pieces and soften them over a low heat for 10 minutes with the sugar and a little water.",
+            "Fry the sliced onions in half the butter until well browned.",
+            "Mash the potatoes with the milk, the rest of the butter and the nutmeg, then mix in the apples.",
+            "Cut the black pudding into thick slices and fry for 2 to 3 minutes on each side.",
+            "Serve the mash topped with the black pudding and onions."
+          ],
+          es: [
+            "Pela las patatas y cuécelas 20 minutos en agua con sal.",
+            "Pela las manzanas, trocéalas y deja que se ablanden 10 minutos a fuego suave con el azúcar y un poco de agua.",
+            "Dora las cebollas en aros en la mitad de la mantequilla, hasta que estén bien tostadas.",
+            "Aplasta las patatas con la leche, el resto de la mantequilla y la nuez moscada, y mézclalas con las manzanas.",
+            "Corta la morcilla en rodajas gruesas y dórala de 2 a 3 minutos por cada lado.",
+            "Sirve el puré con la morcilla y las cebollas por encima."
+          ]
+        },
+        occasions: {
+          fr: "On le mange en automne, à la saison des pommes, à la maison ou dans les brasseries de Cologne et de toute la Rhénanie.",
+          en: "People eat it in autumn, in apple season, at home or in the brewery taverns of Cologne and the whole Rhineland.",
+          es: "Se come en otoño, en temporada de manzanas, en casa o en las cervecerías de Colonia y de toda Renania."
+        },
+        funFacts: {
+          fr: [
+            "Son nom veut dire « ciel et terre » dans le dialecte de Cologne : les pommes poussent dans le ciel, les pommes de terre dans la terre.",
+            "Dans les brasseries de Cologne, le serveur remplace ton verre vide sans te demander. Pour qu'il s'arrête, pose ton sous-verre sur le verre !"
+          ],
+          en: [
+            "Its name means “heaven and earth” in the Cologne dialect: apples grow up in the sky, potatoes down in the earth.",
+            "In Cologne's taverns, the waiter replaces your empty glass without asking. To make him stop, put your beer mat on top of the glass!"
+          ],
+          es: [
+            "Su nombre significa «cielo y tierra» en el dialecto de Colonia: las manzanas crecen en el cielo y las patatas en la tierra.",
+            "En las cervecerías de Colonia, el camarero cambia tu vaso vacío sin preguntar. Para que pare, ¡pon el posavasos encima del vaso!"
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- ROYAUME-UNI ---------------------- */
+  {
+    code: "826",
+    pays: { fr: "Royaume-Uni", en: "United Kingdom", es: "Reino Unido" },
+    couleur: "bougainvillier",
+    bonjour: "Hello!",
+    bonjourPrononciation: "",
+    conseils: {
+      fr: [
+        "À Édimbourg, monte sur l'Arthur's Seat au lever du soleil : c'est un ancien volcan en pleine ville, et il faut moins d'une heure de marche.",
+        "Fais toujours la queue, même à l'arrêt de bus : passer devant les autres est l'une des pires impolitesses !",
+        "Avant de partir, vérifie s'il te faut une ETA, l'autorisation de voyage à demander en ligne. Et achète tes billets de train à l'avance : ils sont bien moins chers."
+      ],
+      en: [
+        "In Edinburgh, climb Arthur's Seat at sunrise: it's an ancient volcano right in the city, and the walk takes less than an hour.",
+        "Always queue, even at the bus stop: pushing in is one of the rudest things you can do!",
+        "Before you leave, check whether you need an ETA, the travel authorisation you apply for online. And buy train tickets in advance: they're much cheaper."
+      ],
+      es: [
+        "En Edimburgo, sube a Arthur's Seat al amanecer: es un antiguo volcán en plena ciudad y se tarda menos de una hora andando.",
+        "Haz siempre cola, incluso en la parada del autobús: ¡colarse es una de las peores faltas de educación!",
+        "Antes de salir, comprueba si necesitas una ETA, la autorización de viaje que se pide en línea. Y compra los billetes de tren con antelación: son mucho más baratos."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Cullen skink ----- */
+      {
+        plat: "Cullen skink",
+        platTraduction: { fr: "soupe écossaise au haddock fumé", en: "Scottish smoked haddock soup", es: "sopa escocesa de eglefino ahumado" },
+        categorie: "entrée",
+        gout: "salé",
+        vegetarien: false,
+        temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["poisson", "pomme de terre", "lait", "oignon"],
+
+        personnes: 4,
+        ingredients: [
+          { quantite: 450, unite: "g", nom: { fr: "filet de haddock fumé", en: "smoked haddock fillet", es: "filete de eglefino ahumado" } },
+          { quantite: 450, unite: "g", nom: { fr: "pommes de terre", en: "potatoes", es: "patatas" } },
+          { quantite: 1, unite: "", nom: { fr: "gros oignon", en: "large onion", es: "cebolla grande" } },
+          { quantite: 50, unite: "g", nom: { fr: "beurre", en: "butter", es: "mantequilla" } },
+          { quantite: 500, unite: "ml", nom: { fr: "lait entier", en: "whole milk", es: "leche entera" } },
+          { quantite: 300, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 1, unite: "", nom: { fr: "feuille de laurier", en: "bay leaf", es: "hoja de laurel" } },
+          { quantite: 2, unite: "c. à s.", nom: { fr: "persil ou ciboulette hachés", en: "chopped parsley or chives", es: "perejil o cebollino picados" } },
+          { quantite: null, unite: "", nom: { fr: "poivre", en: "pepper", es: "pimienta" } }
+        ],
+        etapes: {
+          fr: [
+            "Mets le poisson dans une casserole avec le lait et le laurier. Chauffe doucement et laisse frémir 8 minutes.",
+            "Sors le poisson, effeuille-le en gros morceaux et enlève la peau et les arêtes. Garde le lait.",
+            "Dans une autre casserole, fais fondre l'oignon haché dans le beurre 10 minutes, sans le colorer.",
+            "Ajoute les pommes de terre en petits dés et l'eau. Fais cuire 15 minutes, puis écrases-en une partie pour épaissir.",
+            "Verse le lait filtré, ajoute le poisson et réchauffe sans faire bouillir.",
+            "Poivre, parsème de persil et sers avec du pain grillé. Goûte avant de saler : le poisson l'est déjà."
+          ],
+          en: [
+            "Put the fish in a saucepan with the milk and bay leaf. Heat gently and simmer for 8 minutes.",
+            "Take out the fish, flake it into large pieces and remove the skin and bones. Keep the milk.",
+            "In another saucepan, soften the chopped onion in the butter for 10 minutes, without browning.",
+            "Add the diced potatoes and the water. Cook for 15 minutes, then mash some of them to thicken the soup.",
+            "Pour in the strained milk, add the fish and heat through without boiling.",
+            "Add pepper, sprinkle with parsley and serve with toast. Taste before adding salt: the fish is already salty."
+          ],
+          es: [
+            "Pon el pescado en una cazuela con la leche y el laurel. Calienta suavemente y cuece 8 minutos a fuego muy bajo.",
+            "Saca el pescado, desmenúzalo en trozos grandes y quita la piel y las espinas. Guarda la leche.",
+            "En otra cazuela, rehoga la cebolla picada en la mantequilla 10 minutos, sin que se dore.",
+            "Añade las patatas en daditos y el agua. Cuece 15 minutos y aplasta una parte para espesar.",
+            "Vierte la leche colada, añade el pescado y calienta sin que hierva.",
+            "Añade pimienta, espolvorea perejil y sirve con pan tostado. Prueba antes de salar: el pescado ya lleva sal."
+          ]
+        },
+        occasions: {
+          fr: "On la sert les soirs d'hiver, et souvent en entrée du Burns Supper, le 25 janvier, quand les Écossais fêtent leur poète Robert Burns.",
+          en: "It's served on winter evenings, and often as the starter of the Burns Supper on 25 January, when Scots celebrate their poet Robert Burns.",
+          es: "Se sirve en las noches de invierno, y a menudo como entrante de la Burns Supper, el 25 de enero, cuando los escoceses celebran a su poeta Robert Burns."
+        },
+        funFacts: {
+          fr: [
+            "« Skink » désignait une soupe de jarret de bœuf. Dans le petit port de Cullen, le bœuf manquait mais le poisson fumé était partout : la recette a changé, le nom est resté !",
+            "Le village de Cullen organise même un championnat du monde de cette soupe."
+          ],
+          en: [
+            "“Skink” used to mean a beef shin soup. In the little port of Cullen, beef was scarce but smoked fish was everywhere: the recipe changed, the name stayed!",
+            "The village of Cullen even holds a world championship for this soup."
+          ],
+          es: [
+            "«Skink» era una sopa de morcillo de ternera. En el pequeño puerto de Cullen faltaba la carne, pero había pescado ahumado por todas partes: la receta cambió, ¡el nombre se quedó!",
+            "El pueblo de Cullen organiza incluso un campeonato del mundo de esta sopa."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- POLOGNE ---------------------- */
+  {
+    code: "616",
+    pays: { fr: "Pologne", en: "Poland", es: "Polonia" },
+    couleur: "terracotta",
+    bonjour: "Dzień dobry!",
+    bonjourPrononciation: "djègne dobré",
+    conseils: {
+      fr: [
+        "Près de Cracovie, descends dans la mine de sel de Wieliczka : il y a des lacs, des statues et même une chapelle entièrement sculptée dans le sel.",
+        "Invité chez quelqu'un ? Enlève tes chaussures à l'entrée, et si tu apportes des fleurs, choisis un nombre impair : les bouquets pairs sont pour les enterrements.",
+        "Pour un vrai repas maison à petit prix, pousse la porte d'un « bar mleczny », un « bar à lait » : c'est une cantine populaire, simple et délicieuse."
+      ],
+      en: [
+        "Near Krakow, go down into the Wieliczka salt mine: there are lakes, statues and even a chapel carved entirely out of salt.",
+        "Invited to someone's home? Take off your shoes at the door, and if you bring flowers, choose an odd number: even ones are for funerals.",
+        "For a real home-style meal on a budget, try a “bar mleczny”, a “milk bar”: it's a simple, delicious local canteen."
+      ],
+      es: [
+        "Cerca de Cracovia, baja a la mina de sal de Wieliczka: hay lagos, estatuas y hasta una capilla tallada por completo en la sal.",
+        "¿Te invitan a una casa? Quítate los zapatos en la entrada y, si llevas flores, que sean impares: los ramos pares son para los funerales.",
+        "Para una auténtica comida casera y barata, entra en un «bar mleczny», un «bar de leche»: es un comedor popular, sencillo y delicioso."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Kutia ----- */
+      {
+        plat: "Kutia",
+        platTraduction: { fr: "blé au pavot, au miel et aux noix", en: "wheat with poppy seeds, honey and nuts", es: "trigo con semillas de amapola, miel y nueces" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "1 h 30 (+ une nuit de trempage)", en: "1 hr 30 min (+ soaking overnight)", es: "1 h 30 min (+ una noche de remojo)" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["miel", "lait"],
+
+        personnes: 8,
+        ingredients: [
+          { quantite: 200, unite: "g", nom: { fr: "blé en grains", en: "wheat berries", es: "trigo en grano" } },
+          { quantite: 200, unite: "g", nom: { fr: "graines de pavot", en: "poppy seeds", es: "semillas de amapola" } },
+          { quantite: 500, unite: "ml", nom: { fr: "lait", en: "milk", es: "leche" } },
+          { quantite: 150, unite: "g", nom: { fr: "miel", en: "honey", es: "miel" } },
+          { quantite: 100, unite: "g", nom: { fr: "raisins secs", en: "raisins", es: "pasas" } },
+          { quantite: 100, unite: "g", nom: { fr: "noix", en: "walnuts", es: "nueces" } },
+          { quantite: 50, unite: "g", nom: { fr: "amandes", en: "almonds", es: "almendras" } },
+          { quantite: 1, unite: "", nom: { fr: "zeste d'orange", en: "grated orange zest", es: "ralladura de naranja" } }
+        ],
+        etapes: {
+          fr: [
+            "La veille, mets le blé à tremper dans de l'eau froide.",
+            "Égoutte-le et fais-le cuire 1 heure dans de l'eau, jusqu'à ce qu'il soit tendre. Laisse-le refroidir.",
+            "Pendant ce temps, fais cuire le pavot 15 minutes à feu doux dans le lait, puis égoutte-le bien.",
+            "Mixe le pavot ou pile-le longtemps au mortier, jusqu'à obtenir une pâte.",
+            "Mélange avec le blé, le miel, les raisins, les noix et les amandes hachées et le zeste d'orange. Mets au frais quelques heures avant de servir."
+          ],
+          en: [
+            "The day before, leave the wheat to soak in cold water.",
+            "Drain and cook it in water for 1 hour, until tender. Leave to cool.",
+            "Meanwhile, simmer the poppy seeds in the milk for 15 minutes, then drain well.",
+            "Blend the poppy seeds or pound them in a mortar for a good while, until you have a paste.",
+            "Mix with the wheat, honey, raisins, chopped walnuts and almonds, and orange zest. Chill for a few hours before serving."
+          ],
+          es: [
+            "La víspera, pon el trigo en remojo en agua fría.",
+            "Escúrrelo y cuécelo 1 hora en agua, hasta que esté tierno. Deja que se enfríe.",
+            "Mientras tanto, cuece las semillas de amapola en la leche 15 minutos a fuego suave y escúrrelas bien.",
+            "Tritura las semillas o májalas un buen rato en el mortero, hasta obtener una pasta.",
+            "Mezcla con el trigo, la miel, las pasas, las nueces y almendras picadas y la ralladura de naranja. Deja en la nevera unas horas antes de servir."
+          ]
+        },
+        occasions: {
+          fr: "C'est un plat du réveillon de Noël, la Wigilia, surtout dans les familles qui viennent de l'est. On attend la première étoile dans le ciel pour passer à table.",
+          en: "It's a Christmas Eve dish, for the Wigilia supper, especially in families with roots in the east. Everyone waits for the first star in the sky before sitting down.",
+          es: "Es un plato de Nochebuena, la Wigilia, sobre todo en las familias que vienen del este. Se espera a la primera estrella del cielo para sentarse a la mesa."
+        },
+        funFacts: {
+          fr: [
+            "Autrefois, on en lançait une cuillerée au plafond : plus il restait de grains collés, meilleure serait la récolte !",
+            "Le soir de Noël, on prépare douze plats sans viande et on laisse une place vide à table, pour un invité inattendu."
+          ],
+          en: [
+            "In the old days, people threw a spoonful at the ceiling: the more grains stuck, the better the harvest would be!",
+            "On Christmas Eve, people make twelve meat-free dishes and leave an empty place at the table for an unexpected guest."
+          ],
+          es: [
+            "Antiguamente se lanzaba una cucharada al techo: cuantos más granos se quedaban pegados, ¡mejor sería la cosecha!",
+            "En Nochebuena se preparan doce platos sin carne y se deja un sitio vacío en la mesa, para un invitado inesperado."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- FINLANDE ---------------------- */
+  {
+    code: "246",
+    pays: { fr: "Finlande", en: "Finland", es: "Finlandia" },
+    couleur: "olive",
+    bonjour: "Moi!",
+    bonjourPrononciation: "moï",
+    conseils: {
+      fr: [
+        "À Helsinki, prends le petit ferry pour l'île-forteresse de Suomenlinna : un quart d'heure de traversée, et c'est le même ticket que le tram.",
+        "Si on t'invite au sauna, dis oui ! Prends une douche avant d'entrer, et ne t'inquiète pas des silences : ici, ils sont reposants.",
+        "Pour voir des aurores boréales, va en Laponie entre septembre et mars, loin des lumières des villes, et prévois plusieurs nuits."
+      ],
+      en: [
+        "In Helsinki, take the little ferry to the island fortress of Suomenlinna: it's a fifteen-minute crossing, on the same ticket as the tram.",
+        "If you're invited to the sauna, say yes! Shower before you go in, and don't worry about the silences: here, they're restful.",
+        "To see the northern lights, go to Lapland between September and March, away from city lights, and plan several nights."
+      ],
+      es: [
+        "En Helsinki, toma el pequeño ferri a la isla fortaleza de Suomenlinna: un cuarto de hora de travesía, con el mismo billete que el tranvía.",
+        "Si te invitan a la sauna, ¡di que sí! Dúchate antes de entrar y no te preocupes por los silencios: aquí son relajantes.",
+        "Para ver auroras boreales, ve a Laponia entre septiembre y marzo, lejos de las luces de las ciudades, y reserva varias noches."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Runebergintorttu ----- */
+      {
+        plat: "Runebergintorttu",
+        platTraduction: { fr: "petits gâteaux aux amandes et à la framboise", en: "little almond cakes with raspberry jam", es: "pastelitos de almendra y frambuesa" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "1 h", en: "1 hr", es: "1 h" },
+        difficulte: "intermédiaire",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["farine", "œuf"],
+
+        personnes: 10,
+        ingredients: [
+          { titre: { fr: "Pour la pâte", en: "For the batter", es: "Para la masa" } },
+          { quantite: 150, unite: "g", nom: { fr: "beurre mou", en: "soft butter", es: "mantequilla blanda" } },
+          { quantite: 130, unite: "g", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 2, unite: "", nom: { fr: "œufs", en: "eggs", es: "huevos" } },
+          { quantite: 150, unite: "g", nom: { fr: "farine", en: "flour", es: "harina" } },
+          { quantite: 80, unite: "g", nom: { fr: "amandes en poudre", en: "ground almonds", es: "almendra molida" } },
+          { quantite: 60, unite: "g", nom: { fr: "biscuits aux épices écrasés", en: "crushed spiced biscuits", es: "galletas especiadas trituradas" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "levure chimique", en: "baking powder", es: "levadura química" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "cardamome moulue", en: "ground cardamom", es: "cardamomo molido" } },
+          { quantite: 100, unite: "ml", nom: { fr: "crème liquide", en: "single cream", es: "nata líquida" } },
+          { titre: { fr: "Pour le sirop et le décor", en: "For the syrup and topping", es: "Para el almíbar y la decoración" } },
+          { quantite: 150, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 70, unite: "g", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 2, unite: "c. à s.", nom: { fr: "rhum (ou jus d'orange)", en: "rum (or orange juice)", es: "ron (o zumo de naranja)" } },
+          { quantite: 100, unite: "g", nom: { fr: "confiture de framboises", en: "raspberry jam", es: "mermelada de frambuesa" } },
+          { quantite: 100, unite: "g", nom: { fr: "sucre glace", en: "icing sugar", es: "azúcar glas" } }
+        ],
+        etapes: {
+          fr: [
+            "Préchauffe le four à 200 °C et beurre 10 petits moules hauts ou des moules à muffins.",
+            "Fouette le beurre et le sucre, puis ajoute les œufs un par un.",
+            "Mélange la farine, les amandes, les biscuits, la levure et la cardamome. Ajoute-les à la pâte avec la crème.",
+            "Remplis les moules aux trois quarts et enfourne 15 à 18 minutes.",
+            "Fais bouillir l'eau et le sucre, ajoute le rhum, et arrose doucement les gâteaux tièdes de ce sirop.",
+            "Pose un peu de confiture au centre. Mélange le sucre glace avec quelques gouttes d'eau et trace un anneau blanc autour."
+          ],
+          en: [
+            "Preheat the oven to 200 °C and butter 10 small tall moulds or muffin tins.",
+            "Beat the butter and sugar, then add the eggs one at a time.",
+            "Mix the flour, almonds, biscuits, baking powder and cardamom. Add them to the batter with the cream.",
+            "Fill the moulds three-quarters full and bake for 15 to 18 minutes.",
+            "Boil the water and sugar, add the rum, and slowly spoon this syrup over the warm cakes.",
+            "Put a little jam in the middle. Mix the icing sugar with a few drops of water and pipe a white ring around it."
+          ],
+          es: [
+            "Precalienta el horno a 200 °C y unta con mantequilla 10 moldes pequeños y altos o moldes de magdalenas.",
+            "Bate la mantequilla y el azúcar y añade los huevos de uno en uno.",
+            "Mezcla la harina, la almendra, las galletas, la levadura y el cardamomo. Añádelos a la masa con la nata.",
+            "Llena los moldes hasta tres cuartos y hornea de 15 a 18 minutos.",
+            "Hierve el agua y el azúcar, añade el ron y riega despacio los pasteles templados con este almíbar.",
+            "Pon un poco de mermelada en el centro. Mezcla el azúcar glas con unas gotas de agua y dibuja un anillo blanco alrededor."
+          ]
+        },
+        occasions: {
+          fr: "On les mange de janvier au 5 février, jour anniversaire du poète national Johan Ludvig Runeberg. Le lendemain, ils disparaissent des boulangeries !",
+          en: "They're eaten from January until 5 February, the birthday of the national poet Johan Ludvig Runeberg. The next day, they vanish from the bakeries!",
+          es: "Se comen de enero al 5 de febrero, cumpleaños del poeta nacional Johan Ludvig Runeberg. Al día siguiente, ¡desaparecen de las panaderías!"
+        },
+        funFacts: {
+          fr: [
+            "On raconte que Runeberg en mangeait un chaque matin. Sa femme Fredrika, écrivaine elle aussi, aurait inventé la recette avec des restes de biscuits.",
+            "Le 5 février, les villes hissent le drapeau : c'est l'un des rares pays où l'on fête un poète avec un gâteau."
+          ],
+          en: [
+            "The story goes that Runeberg ate one every morning. His wife Fredrika, also a writer, is said to have invented the recipe using leftover biscuits.",
+            "On 5 February, towns fly the flag: it's one of the few countries that celebrate a poet with a cake."
+          ],
+          es: [
+            "Se cuenta que Runeberg se comía uno cada mañana. Su mujer Fredrika, también escritora, habría inventado la receta con restos de galletas.",
+            "El 5 de febrero, las ciudades izan la bandera: es uno de los pocos países que celebran a un poeta con un pastel."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- GÉORGIE ---------------------- */
+  {
+    code: "268",
+    pays: { fr: "Géorgie", en: "Georgia", es: "Georgia" },
+    couleur: "jaune-soleil",
+    bonjour: "გამარჯობა!",
+    bonjourPrononciation: "gamardjoba",
+    conseils: {
+      fr: [
+        "À Tbilissi, va te détendre dans les bains de soufre du quartier d'Abanotoubani : l'eau sort de terre naturellement chaude, sous des coupoles de briques.",
+        "Pendant un « supra », le grand repas de fête, attends le toast du « tamada » avant de boire : c'est lui qui guide la soirée.",
+        "Pour les montagnes de Kazbegui, prends une « marchroutka », un minibus, à la gare de Didoubé : environ 3 heures de route magnifique."
+      ],
+      en: [
+        "In Tbilisi, relax in the sulphur baths of the Abanotubani district: the water comes out of the ground naturally hot, beneath brick domes.",
+        "During a “supra”, the great feast, wait for the toast of the “tamada” before drinking: he's the one who leads the evening.",
+        "For the Kazbegi mountains, take a “marshrutka”, a minibus, from Didube station: about 3 hours along a beautiful road."
+      ],
+      es: [
+        "En Tiflis, relájate en los baños de azufre del barrio de Abanotubani: el agua sale de la tierra caliente de forma natural, bajo cúpulas de ladrillo.",
+        "Durante un «supra», el gran banquete, espera el brindis del «tamada» antes de beber: él dirige la velada.",
+        "Para las montañas de Kazbegi, toma una «marshrutka», un minibús, en la estación de Didube: unas 3 horas por una carretera preciosa."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Pkhali ----- */
+      {
+        plat: "Pkhali",
+        platTraduction: { fr: "boulettes d'épinards aux noix", en: "spinach and walnut balls", es: "bolitas de espinacas con nueces" },
+        categorie: "entrée",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "35 minutes (+ 1 h au frais)", en: "35 minutes (+ 1 hr in the fridge)", es: "35 minutos (+ 1 h en la nevera)" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["oignon"],
+
+        personnes: 5,
+        ingredients: [
+          { quantite: 500, unite: "g", nom: { fr: "épinards frais", en: "fresh spinach", es: "espinacas frescas" } },
+          { quantite: 120, unite: "g", nom: { fr: "noix", en: "walnuts", es: "nueces" } },
+          { quantite: 2, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 1, unite: "", nom: { fr: "petit oignon", en: "small onion", es: "cebolla pequeña" } },
+          { quantite: 1, unite: "", nom: { fr: "petit bouquet de coriandre", en: "small bunch of coriander", es: "manojo pequeño de cilantro" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "coriandre moulue", en: "ground coriander", es: "cilantro molido" } },
+          { quantite: 0.5, unite: "c. à c.", nom: { fr: "fenugrec moulu", en: "ground fenugreek", es: "fenogreco molido" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "vinaigre de vin", en: "wine vinegar", es: "vinagre de vino" } },
+          { quantite: 0.5, unite: "", nom: { fr: "grenade", en: "pomegranate", es: "granada" } },
+          { quantite: null, unite: "", nom: { fr: "sel et poivre", en: "salt and pepper", es: "sal y pimienta" } }
+        ],
+        etapes: {
+          fr: [
+            "Plonge les épinards 1 minute dans l'eau bouillante, puis dans l'eau froide. Presse-les très fort entre tes mains pour enlever toute l'eau.",
+            "Mixe les noix avec l'ail, la coriandre fraîche, les épices et le vinaigre, jusqu'à obtenir une pâte.",
+            "Hache finement les épinards et l'oignon, puis mélange-les avec la pâte de noix. Sale et poivre.",
+            "Forme des boulettes avec les mains mouillées et creuse un petit trou dessus avec le doigt.",
+            "Mets au frais 1 heure et décore de grains de grenade."
+          ],
+          en: [
+            "Plunge the spinach into boiling water for 1 minute, then into cold water. Squeeze it very hard in your hands to remove all the water.",
+            "Blend the walnuts with the garlic, fresh coriander, spices and vinegar to a paste.",
+            "Finely chop the spinach and onion, then mix them with the walnut paste. Season with salt and pepper.",
+            "Shape into balls with wet hands and make a small dent in the top with your finger.",
+            "Chill for 1 hour and decorate with pomegranate seeds."
+          ],
+          es: [
+            "Sumerge las espinacas 1 minuto en agua hirviendo y luego en agua fría. Apriétalas muy fuerte con las manos para quitar toda el agua.",
+            "Tritura las nueces con el ajo, el cilantro fresco, las especias y el vinagre hasta obtener una pasta.",
+            "Pica finamente las espinacas y la cebolla y mézclalas con la pasta de nueces. Salpimienta.",
+            "Forma bolitas con las manos mojadas y haz un hoyito encima con el dedo.",
+            "Deja 1 hora en la nevera y decora con granos de granada."
+          ]
+        },
+        occasions: {
+          fr: "On les pose sur la table au début du « supra », le grand repas des mariages, des anniversaires et du Nouvel An. Il y en a souvent de plusieurs couleurs : épinards, betterave, haricots verts.",
+          en: "They're placed on the table at the start of the “supra”, the great feast for weddings, birthdays and New Year. They often come in several colours: spinach, beetroot, green beans.",
+          es: "Se ponen en la mesa al principio del «supra», el gran banquete de bodas, cumpleaños y Año Nuevo. Suele haber de varios colores: espinacas, remolacha, judías verdes."
+        },
+        funFacts: {
+          fr: [
+            "Pendant un supra, on n'enlève pas les plats : quand il n'y a plus de place, on empile les assiettes les unes sur les autres !",
+            "Pour dire bonjour, on souhaite la victoire : « gamardjoba » vient du mot qui veut dire « vaincre »."
+          ],
+          en: [
+            "During a supra, the dishes aren't cleared away: when there's no room left, the plates are stacked on top of one another!",
+            "To say hello, people wish you victory: “gamarjoba” comes from the word for “winning”."
+          ],
+          es: [
+            "Durante un supra no se retiran los platos: cuando ya no queda sitio, ¡se apilan unos encima de otros!",
+            "Para saludar se desea la victoria: «gamarjoba» viene de la palabra que significa «vencer»."
+          ]
+        }
+      }
+
+    ]
   }
 
 ];
