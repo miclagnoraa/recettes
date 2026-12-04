@@ -1068,8 +1068,7 @@ const PAYS = [
         photo: "",
 
         etudiant: "Gilbert",
-        ville: "Provence",
-        villeRegion: true,
+        ville: "Marseille (Provence)",
         phrasePerso: "",
         photoEtudiant: "",
 
@@ -1158,8 +1157,7 @@ const PAYS = [
         photo: "",
 
         etudiant: "Gilbert",
-        ville: "Provence",
-        villeRegion: true,
+        ville: "Marseille (Provence)",
         phrasePerso: "",
         photoEtudiant: "",
 
@@ -1241,8 +1239,7 @@ const PAYS = [
         photo: "",
 
         etudiant: "Gilbert",
-        ville: "Provence",
-        villeRegion: true,
+        ville: "Marseille (Provence)",
         phrasePerso: "",
         photoEtudiant: "",
 
