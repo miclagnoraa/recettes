@@ -44,6 +44,8 @@
   <link rel="stylesheet" href="carnet-recettes.css">
   <!-- ★ Les filtres et la recherche au-dessus de la carte -->
   <link rel="stylesheet" href="filtres.css">
+  <!-- ★ Imprimer et partager une recette -->
+  <link rel="stylesheet" href="partage.css">
 </head>
 <body>
 
@@ -587,6 +589,22 @@
     </section>
 
     <!-- =========================================================
+         ★ LE PROJET : une lettre tenue par un trombone (style : style.css, 16.0)
+         ========================================================= -->
+    <section class="zone-projet" aria-labelledby="titre-projet">
+      <div class="lettre-projet">
+        <svg class="lettre-projet__trombone" viewBox="0 0 24 64" aria-hidden="true">
+          <path d="M7 18 V46 C7 54 17 54 17 46 V12 C17 2 3 2 3 12 V48 C3 62 21 62 21 48 V20"/>
+        </svg>
+        <h2 class="lettre-projet__titre" id="titre-projet" data-i18n="projet.titre">Le projet</h2>
+        <p data-i18n="projet.texte1">Nous sommes quatre étudiantes en troisième année de communication à l'université d'Avignon. Pour l'un de nos cours, nous avons eu envie de faire voyager autrement : par le goût, les recettes et le partage.</p>
+        <p data-i18n="projet.texte2">Nous avons créé un guide papier, à feuilleter et à garder près des fourneaux. Mais nous rêvions aussi d'un lieu vivant, où l'on ne se contente pas de lire : c'est comme ça qu'est né ce site.</p>
+        <p data-i18n="projet.texte3">Ici, tout le monde a sa place à table. Tu peux déposer ta propre recette dans la boîte aux lettres, et retrouver sur le mur celles et ceux qui ont déjà partagé la leur. Parce qu'une recette est toujours meilleure quand on la partage !</p>
+        <p class="lettre-projet__signature" data-i18n="pied.noms">Rinah, Selma, Youmna et Clara</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
          ★ ÉTAPE 6 : ENCART DU GUIDE PAPIER
          ========================================================= -->
     <section class="zone-guide" aria-labelledby="titre-guide">
@@ -894,6 +912,8 @@
   <script src="surprise.js"></script>
   <!-- ★ Les filtres et la recherche (après la carte et la boussole, qu'ils utilisent) -->
   <script src="filtres.js"></script>
+  <!-- ★ Imprimer et partager une recette (après filtres.js, qu'il utilise) -->
+  <script src="partage.js"></script>
     <script src="lettre.js"></script>
       <script src="recette-menu.js"></script>
         <script src="mur.js"></script>

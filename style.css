@@ -3332,6 +3332,62 @@ body {
 }
 
 
+/* ---------- 16.0 Le projet : une lettre tenue par un trombone ---------- */
+.zone-projet {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 7% 1rem;
+}
+.lettre-projet {
+  position: relative;
+  padding: 2.4rem 1.6rem 1.6rem;
+  background-color: #FBF6EA;
+  background-image: var(--texture-grain);
+  box-shadow: var(--ombre-objet);
+  rotate: -0.8deg;
+}
+.lettre-projet__trombone {
+  position: absolute;
+  top: -20px;
+  left: 2rem;
+  width: 24px;
+  height: 64px;
+  fill: none;
+  stroke: #8C8F94;            /* le métal du trombone */
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  rotate: 6deg;
+  filter: drop-shadow(1px 2px 1px rgba(74, 52, 36, 0.35));
+}
+.lettre-projet__titre {
+  margin: 0 0 0.8rem;
+  text-align: center;
+  font-family: var(--police-gravee);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  color: var(--terracotta);
+}
+.lettre-projet p {
+  margin: 0 0 0.8rem;
+}
+.lettre-projet .lettre-projet__signature {
+  margin: 1.2rem 0 0;
+  text-align: right;
+  font-family: "Homemade Apple", cursive;
+  font-size: 1rem;
+  color: var(--bleu-egeen);
+}
+@media (min-width: 760px) {
+  .lettre-projet {
+    padding: 2.6rem 3rem 2rem;
+  }
+}
+
+
 /* ---------- 16.1 L'encart du guide papier ---------- */
 .zone-guide {
   position: relative;

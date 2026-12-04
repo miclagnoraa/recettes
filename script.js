@@ -852,6 +852,9 @@ function pageCouverture(r, presentation = false) {
   if (r.temps) page.append(el("p", "page-couv__infos", `⏱ ${enLangue(r.temps)}`));
   const difficulte = difficulteVisuelle(r.difficulte);
   if (difficulte) page.append(difficulte);
+
+  // ★ Les boutons « Imprimer la recette » et « Partager » (partage.js)
+  if (window.OutilsRecette) page.append(OutilsRecette.boutons(r));
   return page;
 }
 

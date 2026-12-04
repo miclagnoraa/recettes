@@ -129,6 +129,7 @@
     { id: "titre-mur",         cle: "nav.mur",       couleur: "#7A8B4A" },
     { id: "titre-valise",      cle: "nav.valise",    couleur: "#8A5A36" },
     { id: "quiz",              cle: "nav.quiz",      couleur: "#C2457A" },
+    { id: "titre-projet",      cle: "nav.projet",    couleur: "#7A3F5E" },
     { id: "titre-guide",       cle: "nav.guide",     couleur: "#9C4826" },
     { id: "boite-aux-lettres", cle: "nav.lettre",    couleur: "#4A5C78" } // plus clair que la nuit étoilée, pour rester visible
   ].filter((section) => document.getElementById(section.id));

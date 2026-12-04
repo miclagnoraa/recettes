@@ -292,6 +292,9 @@
   /* ---------- 6. LES LIENS AVEC LE RESTE DU SITE ---------- */
 
   window.Filtres = {
+    // Utilisés par partage.js pour les liens des recettes
+    simplifier,
+    allerALaRecette,
     // Ce pays a-t-il au moins une recette qui correspond ?
     garde: (pays) => !actif() || recettesQuiCorrespondent(pays).length > 0,
     // Ce que le carnet doit ouvrir : la première recette qui correspond, sinon le pays.

@@ -1,0 +1,167 @@
+/* =========================================================
+   partage.css — Imprimer et partager une recette
+   (le code est dans partage.js)
+   ========================================================= */
+
+/* ---------- 1. LES DEUX PETITS BOUTONS DU CARNET ---------- */
+
+.outils-recette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.5rem;
+}
+.outil-recette {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;           /* assez grand pour le doigt */
+  padding: 0.2rem 0.3rem;
+  border: none;
+  background: none;
+  font-family: "Kalam", cursive;
+  font-size: 0.95rem;
+  color: var(--encre-nuit);
+  cursor: pointer;
+}
+.outil-recette svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.25s ease;
+}
+.outil-recette span {
+  border-bottom: 1.5px dotted rgba(74, 52, 36, 0.6);
+}
+.outil-recette:hover svg {
+  rotate: -8deg;
+}
+.outil-recette:focus-visible {
+  outline: 2px dashed var(--encre-nuit);
+  outline-offset: 2px;
+}
+
+/* « Lien copié ! » : un bout de papier qui apparaît en bas, puis s'en va */
+.notification-lien {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 58;                /* au-dessus du carnet ouvert */
+  margin: 0;
+  padding: 0.6rem 1.3rem;
+  background: #FFF3B8;
+  box-shadow: var(--ombre-objet);
+  font-family: "Kalam", cursive;
+  font-size: 1.1rem;
+  color: var(--encre-nuit);
+  translate: -50% 0;
+  rotate: -1.5deg;
+  animation: notification-lien 2.6s ease both;
+}
+@keyframes notification-lien {
+  0%, 100% { opacity: 0; translate: -50% 20px; }
+  12%, 85% { opacity: 1; translate: -50% 0; }
+}
+
+
+/* ---------- 2. LA FICHE DE CUISINE (seulement sur le papier) ---------- */
+
+.fiche-cuisine {
+  display: none;              /* invisible à l'écran */
+  color: #000;
+  font-family: var(--police-lecture);
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
+.fiche-cuisine h1,
+.fiche-cuisine h2 {
+  margin: 0;
+  font-family: var(--police-gravee);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.fiche-cuisine__titre {
+  font-size: 27pt;
+}
+.fiche-cuisine__traduction,
+.fiche-cuisine__origine,
+.fiche-cuisine__infos {
+  margin: 1mm 0 0;
+}
+.fiche-cuisine__traduction {
+  font-style: italic;
+}
+.fiche-cuisine__trait {
+  display: block;
+  width: 100%;
+  height: 3mm;
+  margin: 2mm 0 1mm;
+  fill: none;
+  stroke: #000;
+  stroke-width: 1;
+}
+.fiche-cuisine__trait path {
+  vector-effect: non-scaling-stroke;
+}
+.fiche-cuisine__infos {
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+/* Les ingrédients à gauche, les étapes à droite : tout tient sur une page */
+.fiche-cuisine__colonnes {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 8mm;
+  margin-top: 5mm;
+}
+.fiche-cuisine h2 {
+  margin-bottom: 2mm;
+  font-size: 16pt;
+}
+.fiche-cuisine h3 {
+  margin: 3mm 0 1mm;
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+.fiche-cuisine ul,
+.fiche-cuisine ol {
+  margin: 0;
+  padding-left: 5mm;
+}
+.fiche-cuisine li {
+  margin-bottom: 1mm;
+  break-inside: avoid;
+}
+.fiche-cuisine__etapes li {
+  margin-bottom: 2mm;
+}
+.fiche-cuisine__pied {
+  margin: 6mm 0 0;
+  padding-top: 2mm;
+  border-top: 0.5pt solid #000;
+  font-size: 9pt;
+  text-align: center;
+  break-inside: avoid;
+}
+
+@media print {
+  /* Rien d'autre que la fiche : ni le site, ni le carnet, ni les fonds */
+  .imprime-recette body > :not(.fiche-cuisine) {
+    display: none !important;
+  }
+  .imprime-recette .fiche-cuisine {
+    display: block;
+  }
+  .imprime-recette,
+  .imprime-recette body {
+    overflow: visible !important;
+    min-height: 0;
+    background: none !important;
+  }
+}

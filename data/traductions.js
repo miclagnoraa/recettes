@@ -108,6 +108,23 @@ const TRADUCTIONS = {
 
   "surprise.aucun": { fr: "Aucun pays trouvé !", en: "No country found!", es: "¡Ningún país!" }, // aucun pays ne correspond aux filtres
 
+  /* ---------------------- IMPRIMER ET PARTAGER UNE RECETTE ---------------------- */
+  "partage.imprimer": { fr: "Imprimer la recette", en: "Print the recipe", es: "Imprimir la receta" },
+  "partage.partager": { fr: "Partager", en: "Share", es: "Compartir" },
+  "partage.temps": { fr: "Temps : {temps}", en: "Time: {temps}", es: "Tiempo: {temps}" },
+  "partage.portions": {
+    fr: { un: "Pour 1 personne", autres: "Pour {n} personnes" },
+    en: { un: "Serves 1", autres: "Serves {n}" },
+    es: { un: "Para 1 persona", autres: "Para {n} personas" }
+  },
+  "partage.message": {
+    fr: "Regarde cette recette : {plat} ({pays}) 🍽️",
+    en: "Look at this recipe: {plat} ({pays}) 🍽️",
+    es: "Mira esta receta: {plat} ({pays}) 🍽️"
+  },
+  "partage.copie": { fr: "Lien copié !", en: "Link copied!", es: "¡Enlace copiado!" },
+  "partage.copieManuelle": { fr: "Copie ce lien :", en: "Copy this link:", es: "Copia este enlace:" },
+
   /* ---------------------- LES FILTRES ET LA RECHERCHE ---------------------- */
   "filtres.aria": { fr: "Filtrer les recettes de la carte", en: "Filter the recipes on the map", es: "Filtrar las recetas del mapa" },
   "filtres.sucre": { fr: "Sucré", en: "Sweet", es: "Dulce" },
@@ -508,6 +525,24 @@ const TRADUCTIONS = {
   "quiz.nouvellePartie": { fr: "Nouvelle partie", en: "New game", es: "Nueva partida" },
 
   /* ---------------------- LE GUIDE PAPIER ---------------------- */
+  /* ---------------------- LE PROJET ---------------------- */
+  "projet.titre": { fr: "Le projet", en: "The project", es: "El proyecto" },
+  "projet.texte1": {
+    fr: "Nous sommes quatre étudiantes en troisième année de communication à l'université d'Avignon. Pour l'un de nos cours, nous avons eu envie de faire voyager autrement : par le goût, les recettes et le partage.",
+    en: "We are four third-year communication students at the University of Avignon. For one of our courses, we wanted to take people travelling in a different way: through flavours, recipes and sharing.",
+    es: "Somos cuatro estudiantes de tercer año de Comunicación en la Universidad de Aviñón. Para una de nuestras asignaturas, quisimos hacer viajar de otra manera: a través del sabor, las recetas y el placer de compartir."
+  },
+  "projet.texte2": {
+    fr: "Nous avons créé un guide papier, à feuilleter et à garder près des fourneaux. Mais nous rêvions aussi d'un lieu vivant, où l'on ne se contente pas de lire : c'est comme ça qu'est né ce site.",
+    en: "We created a paper guide to leaf through and keep close to the stove. But we also dreamed of a lively place where you can do more than just read: that's how this website was born.",
+    es: "Creamos una guía en papel para hojear y tener siempre cerca de los fogones. Pero también soñábamos con un lugar vivo, donde no solo se viene a leer: así nació este sitio."
+  },
+  "projet.texte3": {
+    fr: "Ici, tout le monde a sa place à table. Tu peux déposer ta propre recette dans la boîte aux lettres, et retrouver sur le mur celles et ceux qui ont déjà partagé la leur. Parce qu'une recette est toujours meilleure quand on la partage !",
+    en: "Here, there's a seat at the table for everyone. You can drop your own recipe in the letterbox, and meet the people who have already shared theirs on the wall. Because a recipe always tastes better when it's shared!",
+    es: "Aquí hay sitio en la mesa para todo el mundo. Puedes dejar tu propia receta en el buzón y descubrir en el muro a quienes ya han compartido la suya. ¡Porque una receta siempre sabe mejor cuando se comparte!"
+  },
+
   "guide.petit": { fr: "Guide papier", en: "Paper guide", es: "Guía en papel" },
   "guide.recettesErasmus": { fr: "Recettes Erasmus", en: "Erasmus recipes", es: "Recetas Erasmus" },
   "guide.image": {
@@ -635,6 +670,8 @@ const TRADUCTIONS = {
   "nav.valiseCourt": { fr: "Valise", en: "Suitcase", es: "Maleta" },
   "nav.quiz": { fr: "Le quiz", en: "The quiz", es: "El quiz" },
   "nav.quizCourt": { fr: "Quiz", en: "Quiz", es: "Quiz" },
+  "nav.projet": { fr: "Le projet", en: "The project", es: "El proyecto" },
+  "nav.projetCourt": { fr: "Projet", en: "Project", es: "Proyecto" },
   "nav.guide": { fr: "Le guide papier", en: "The paper guide", es: "La guía en papel" },
   "nav.guideCourt": { fr: "Guide", en: "Guide", es: "Guía" },
   "nav.lettre": { fr: "Envoyer ma recette", en: "Send my recipe", es: "Enviar mi receta" },

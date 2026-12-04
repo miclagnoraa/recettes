@@ -25,3 +25,8 @@ Site statique (HTML, CSS, JavaScript sans outil de compilation) : une carte du m
 
 - Les filtres lisent `gout`, `vegetarien` et `categorie` : ces trois champs sont obligatoires pour chaque recette.
 - `Filtres.garde(pays)` dit si un pays correspond aux filtres ; `Filtres.cible(pays)` donne ce que `ouvrirCarnet` doit ouvrir (la première recette qui correspond, sinon le pays).
+
+## Imprimer et partager (partage.js, partage.css)
+
+- Chaque recette a un lien `#pays-plat` fabriqué automatiquement avec les noms français (ex : `#turquie-keskek`) : changer le nom d'un plat ou d'un pays casse les liens déjà partagés.
+- L'adresse du site est écrite une seule fois, dans `ADRESSE_SITE` en haut de `partage.js`.
