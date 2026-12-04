@@ -712,14 +712,6 @@ const SVG_CERCLE = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C
 
 const SVG_FLECHE = '<svg class="note__fleche" viewBox="0 0 46 32" aria-hidden="true"><path d="M4 4 C 8 16, 18 24, 34 26" /><path d="M27 20 L35 26 L27 31" /></svg>';
 
-const SVG_PLAT = '<svg class="dessin-plat" viewBox="0 0 120 90" aria-hidden="true">'
-  + '<ellipse cx="60" cy="58" rx="34" ry="20" fill="#F7F3EA" stroke="#4A3424" stroke-width="1.6"/>'
-  + '<ellipse cx="60" cy="56" rx="22" ry="12" fill="#E8B64A" fill-opacity=".45" stroke="#4A3424" stroke-width="1.2"/>'
-  + '<path d="M50 32 q-4 -6 0 -12 q4 -6 0 -12 M60 30 q-4 -6 0 -12 q4 -6 0 -12 M70 32 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#1F5F8B" stroke-width="1.4" stroke-linecap="round"/>'
-  + '<path d="M16 42 v34 M12 42 v10 q4 6 8 0 v-10" fill="none" stroke="#4A3424" stroke-width="1.6" stroke-linecap="round"/>'
-  + '<path d="M104 42 q6 10 0 20 v14" fill="none" stroke="#4A3424" stroke-width="1.6" stroke-linecap="round"/>'
-  + '</svg>';
-
 const SVG_SOLEIL = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7" fill="#E8B64A"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M9 9l4 4M27 27l4 4M31 9l-4 4M13 27l-4 4" stroke="#E8B64A" stroke-width="2" stroke-linecap="round"/></svg>';
 
 // Ajoute "de" ou "d'" devant un ingrédient : "200 g de feta", "4 c. à s. d'huile"
@@ -826,19 +818,11 @@ function pageCouverture(r, presentation = false) {
   const traductionPlat = enLangue(r.platTraduction);
   if (traductionPlat) page.append(el("p", "page-couv__traduction", `(${traductionPlat})`));
 
-  // La photo scotchée (ou un dessin de plat s'il n'y a pas encore de photo)
-  const photo = el("figure", "photo-scotchee");
-  photo.append(el("span", "scotch"));
-  if (r.photo) {
-    const image = el("img");
-    image.src = r.photo;
-    image.alt = enLangue(r.plat);
-    photo.append(image);
-  } else {
-    photo.insertAdjacentHTML("beforeend", SVG_PLAT);
-    photo.append(el("figcaption", "", trad("carnet.photoAVenir")));
-  }
-  page.append(photo);
+  // ★ Le croquis du plat, collé sur la page avec un bout de scotch (illustrations.js)
+  const croquis = el("figure", "croquis");
+  croquis.innerHTML = Illustrations.dessiner(r);
+  croquis.append(el("span", "scotch"));
+  page.append(croquis);
 
   // Une recette sans prénom n'affiche pas la ligne « Recette de… »
   if (r.etudiant) page.append(el("p", "page-couv__etudiant", trad(cleAvecElision("carnet.recetteDe", r.etudiant), { nom: r.etudiant })));

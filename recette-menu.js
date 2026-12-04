@@ -60,50 +60,6 @@
     return RECETTES[numero % RECETTES.length];
   }
 
-  // Un dessin simple du plat, style aquarelle (il change selon la catégorie)
-  function dessinDuPlat(recette) {
-    const couleur = `var(--${recette.couleur || "terracotta"})`;
-    const categorie = normaliser(recette.categorie);
-    let nourriture;
-
-    if (categorie === "dessert") {
-      // Une part de gâteau avec une cerise
-      nourriture = `
-        <path d="M66 86 L134 86 L134 62 L66 74 Z" style="fill: var(--jaune-soleil)" filter="url(#filtre-aquarelle)"/>
-        <path d="M66 79 L134 70" style="stroke: ${couleur}" stroke-width="5" fill="none" filter="url(#filtre-aquarelle)"/>
-        <path d="M64 74 Q 80 64 100 66 Q 120 58 136 62" style="stroke: #FFFDF6" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <circle cx="122" cy="55" r="6" style="fill: var(--bougainvillier)" filter="url(#filtre-aquarelle)"/>`;
-    } else if (categorie === "entree") {
-      // Un bol avec des feuilles
-      nourriture = `
-        <path d="M56 66 Q100 120 144 66 Z" style="fill: ${couleur}" filter="url(#filtre-aquarelle)"/>
-        <ellipse cx="100" cy="66" rx="44" ry="8" style="fill: var(--olive)" opacity="0.85" filter="url(#filtre-aquarelle)"/>
-        <circle cx="84" cy="62" r="5" style="fill: var(--terracotta)"/>
-        <circle cx="112" cy="60" r="4" style="fill: var(--jaune-soleil)"/>`;
-    } else {
-      // Un plat garni
-      nourriture = `
-        <path d="M62 80 C 66 60, 92 56, 104 62 C 120 54, 142 64, 138 80 C 128 90, 76 92, 62 80 Z" style="fill: ${couleur}" filter="url(#filtre-aquarelle)"/>
-        <circle cx="86" cy="68" r="4" style="fill: var(--olive)"/>
-        <circle cx="112" cy="66" r="3.5" style="fill: var(--olive)"/>
-        <circle cx="100" cy="74" r="3" style="fill: var(--jaune-soleil)"/>`;
-    }
-
-    // De la vapeur, sauf pour les desserts
-    const vapeur = categorie === "dessert" ? "" : `
-      <path d="M86 48 q-5 -8 0 -16 q5 -8 0 -16 M100 44 q-5 -8 0 -16 q5 -8 0 -16 M114 48 q-5 -8 0 -16 q5 -8 0 -16"
-        fill="none" style="stroke: var(--encre-sepia)" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>`;
-
-    return `<svg viewBox="0 0 200 130" aria-hidden="true">
-      <ellipse cx="100" cy="64" rx="92" ry="54" style="fill: var(--bleu-clair)" opacity="0.35" filter="url(#filtre-aquarelle)"/>
-      <ellipse cx="58" cy="38" rx="30" ry="18" style="fill: var(--jaune-soleil)" opacity="0.25" filter="url(#filtre-aquarelle)"/>
-      <ellipse cx="100" cy="86" rx="64" ry="22" fill="#FBF7EE" style="stroke: var(--encre-sepia)" stroke-width="1.5"/>
-      <ellipse cx="100" cy="85" rx="46" ry="14" fill="none" style="stroke: var(--encre-sepia)" stroke-width="1" opacity="0.4"/>
-      ${nourriture}
-      ${vapeur}
-    </svg>`;
-  }
-
   const carte = document.getElementById("cpm-carte");
 
   if (carte) {
@@ -113,7 +69,7 @@
     const boutonRetourner = document.getElementById("cpm-retourner");
     const boutonOuvrir = document.getElementById("cpm-ouvrir");
 
-    document.getElementById("cpm-dessin").innerHTML = dessinDuPlat(recette);
+    document.getElementById("cpm-dessin").innerHTML = Illustrations.dessiner(recette); // le croquis du plat (illustrations.js)
     const timbre = document.getElementById("cpm-timbre");
     timbre.style.setProperty("--couleur-timbre", `var(--${recette.couleur || "bleu-egeen"})`);
 
@@ -214,7 +170,10 @@
         const plat = enLangue(recette.plat);
         const pays = enLangue(recette.pays);
         bouton.setAttribute("aria-label", t("menu.platAria", { plat, pays }));
-        bouton.append(el("span", "ardoise__nom", plat), el("span", "ardoise__pays", `~ ${pays} ~`));
+        // Le petit croquis du plat, sur un bout de papier
+        const croquis = el("span", "ardoise__croquis");
+        croquis.innerHTML = Illustrations.dessiner(recette, true);
+        bouton.append(croquis, el("span", "ardoise__nom", plat), el("span", "ardoise__pays", `~ ${pays} ~`));
         bouton.addEventListener("click", () => ouvrirLeCarnet(recette));
         ligne.append(bouton);
       } else {

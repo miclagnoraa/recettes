@@ -193,7 +193,6 @@ const TRADUCTIONS = {
   "menuCarnet.entree": { fr: "Entrées", en: "Starters", es: "Entrantes" },
   "menuCarnet.plat": { fr: "Plats", en: "Main courses", es: "Platos principales" },
   "menuCarnet.dessert": { fr: "Desserts", en: "Desserts", es: "Postres" },
-  "carnet.photoAVenir": { fr: "photo à venir…", en: "photo coming soon…", es: "foto próximamente…" },
   "carnet.recetteDe": { fr: "Recette de {nom}", en: "Recipe from {nom}", es: "Receta de {nom}" },
   // (le même, devant un prénom qui commence par une voyelle : « Recette d'Iselin »)
   "carnet.recetteDeVoyelle": { fr: "Recette d'{nom}", en: "Recipe from {nom}", es: "Receta de {nom}" },

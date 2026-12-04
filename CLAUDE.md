@@ -13,7 +13,7 @@ Site statique (HTML, CSS, JavaScript sans outil de compilation) : une carte du m
 ## Format des données (data/recettes.js)
 
 - Les données sont rangées **par pays** dans `PAYS` : chaque pays a ses informations communes (`code` ISO numérique entre guillemets, `pays` en 3 langues, `couleur`, `bonjour`, `bonjourPrononciation`, `conseils` = les 3 conseils de voyage en 3 langues) et une liste `recettes: [ … ]` (une ou plusieurs).
-- Chaque recette a ses propres champs : `plat` (nom original, non traduit) et `platTraduction`, `etudiant`, `ville`, `categorie` (entrée, plat ou dessert), `gout`, `vegetarien`, `temps`, `difficulte` (facile, moyen, intermédiaire ou difficile), `personnes`, `ingredients`, `etapes`, `occasions`, `funFacts`, `photo`, `photoEtudiant`, `phrasePerso`, `motsCles`.
+- Chaque recette a ses propres champs : `plat` (nom original, non traduit) et `platTraduction`, `etudiant`, `ville`, `categorie` (entrée, plat ou dessert), `gout`, `vegetarien`, `temps`, `difficulte` (facile, moyen, intermédiaire ou difficile), `personnes`, `ingredients`, `etapes`, `occasions`, `funFacts`, `illustration`, `photoEtudiant`, `phrasePerso`, `motsCles`.
 - Une recette « découverte » (donnée par personne) a `etudiant: ""` : pas de ligne « Recette de… », pas de polaroid. Ne jamais inventer de prénom ni de phrase personnelle.
 - L'avatar de chaque personne est choisi une seule fois, dans `AVATARS` en haut de `data/recettes.js` (clé = le prénom). Sans ligne dans cette liste, ses couleurs sont tirées au hasard.
 - Dans `ingredients`, `{ titre: { fr, en, es } }` ajoute un petit titre (« Pour la farce »).
@@ -30,3 +30,9 @@ Site statique (HTML, CSS, JavaScript sans outil de compilation) : une carte du m
 
 - Chaque recette a un lien `#pays-plat` fabriqué automatiquement avec les noms français (ex : `#turquie-keskek`) : changer le nom d'un plat ou d'un pays casse les liens déjà partagés.
 - L'adresse du site est écrite une seule fois, dans `ADRESSE_SITE` en haut de `partage.js`.
+
+## Illustrations des plats (illustrations.js)
+
+- Pas de photos de plats : chaque nouvelle recette a son illustration SVG dans `illustrations.js`, dans le même style.
+- Le dessin est une fonction de `DESSINS`, reliée à la recette par `illustration: "nom-du-dessin"`. On réutilise `forme`, `trait`, `tache` et les objets déjà prêts (`assiette`, `bol`, `marmite`, `feuille`, `cube`…) pour que tout ait l'air dessiné par la même main. Pas de texte dans un dessin.
+- `Illustrations.dessiner(recette)` donne le SVG ; `Illustrations.dessiner(recette, true)` donne la version pour les petites tailles. Sans illustration, un dessin générique s'affiche selon la catégorie.

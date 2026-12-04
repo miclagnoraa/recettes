@@ -56,7 +56,8 @@
      (le site affiche leur traduction tout seul, grâce à data/traductions.js)
 
    Champs facultatifs (on peut les laisser vides "" ou les enlever) :
-   - photo          : photo DU PLAT dans le carnet (ex : "images/grece.jpg")
+   - illustration   : le nom du dessin DU PLAT, dans illustrations.js (ex : "moussaka")
+                      (sans illustration : un dessin générique selon la catégorie)
    - photoEtudiant  : photo DE L'ÉTUDIANT·E sur le mur (ex : "images/etudiants/javi.jpg")
    - phrasePerso    : petite phrase de l'étudiant·e (au dos de son polaroid)
    - phrase         : petite phrase au dos de la carte postale du mois
@@ -130,6 +131,7 @@ const PAYS = [
     recettes: [
       {
         plat: "Moussaka",             // le nom original du plat (il ne change pas)
+        illustration: "moussaka",     // le nom de son dessin dans illustrations.js
         categorie: "plat",            // entrée, plat ou dessert
         gout: "salé",                 // sucré ou salé
         vegetarien: false,            // true = oui, false = non
@@ -234,6 +236,7 @@ const PAYS = [
     recettes: [
       {
         plat: "Pasta alla Norma",
+        illustration: "pasta-alla-norma",
         platTraduction: { fr: "pâtes à la Norma", en: "pasta Norma-style", es: "pasta a la Norma" },
         categorie: "plat",
         gout: "salé",
@@ -329,6 +332,7 @@ const PAYS = [
     recettes: [
       {
         plat: "Tortas de Algarrobo",
+        illustration: "tortas-de-algarrobo",
         // En espagnol, le nom original suffit : pas de traduction dessous
         platTraduction: { fr: "galettes d'Algarrobo", en: "Algarrobo biscuits", es: "" },
         categorie: "dessert",
@@ -340,7 +344,6 @@ const PAYS = [
           es: "De 30 a 45 minutos (+ 30 minutos de reposo de la masa)"
         },
         difficulte: "facile",
-        photo: "",                    // pas encore de photo du plat
         etudiant: "Javi",
         ville: "Colmenar (Málaga)",
         phrasePerso: "",
@@ -456,6 +459,7 @@ const PAYS = [
     recettes: [
       {
         plat: "Dorayaki",
+        illustration: "dorayaki",
         platTraduction: {
           fr: "pancakes fourrés aux haricots rouges",
           en: "red bean pancakes",
@@ -554,13 +558,13 @@ const PAYS = [
     recettes: [
       {
         plat: "Skoleboller",
+        illustration: "skoleboller",
         platTraduction: { fr: "petits pains de l'école", en: "school buns", es: "bollos de la escuela" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "1 h à 1 h 30", en: "1 hr to 1 hr 30 min", es: "De 1 h a 1 h 30 min" },
         difficulte: "facile",
-        photo: "",                    // pas encore de photo du plat
         etudiant: "Iselin",
         ville: "",                    // pas de ville précisée (seulement la Norvège)
         phrasePerso: "",
@@ -669,13 +673,13 @@ const PAYS = [
       /* ----- Recette 1 : Hünkâr Beğendi ----- */
       {
         plat: "Hünkâr Beğendi",
+        illustration: "hunkar-begendi",
         platTraduction: { fr: "le délice du sultan", en: "the sultan's delight", es: "el deleite del sultán" },
         categorie: "plat",
         gout: "salé",
         vegetarien: false,
         temps: { fr: "1 h 10 à 1 h 25", en: "1 hr 10 to 1 hr 25 min", es: "De 1 h 10 a 1 h 25 min" },
         difficulte: "intermédiaire",
-        photo: "",
 
         etudiant: "Sümeyye",
         ville: "",                    // pas de ville précisée
@@ -765,6 +769,7 @@ const PAYS = [
       /* ----- Recette 2 : Keşkek ----- */
       {
         plat: "Keşkek",
+        illustration: "keskek",
         platTraduction: { fr: "blé et viande mijotés d'Anatolie", en: "Anatolian slow-cooked wheat and meat", es: "trigo y carne guisados de Anatolia" },
         categorie: "plat",
         gout: "salé",
@@ -775,7 +780,6 @@ const PAYS = [
           es: "De 2 h 15 a 3 h (+ remojo del trigo la víspera)"
         },
         difficulte: "difficile",
-        photo: "",
 
         etudiant: "Sümeyye",
         ville: "",
@@ -851,13 +855,13 @@ const PAYS = [
       /* ----- Recette 3 : İçli köfte ----- */
       {
         plat: "İçli köfte",
+        illustration: "icli-kofte",
         platTraduction: { fr: "croquettes de boulgour farcies", en: "stuffed bulgur croquettes", es: "croquetas de bulgur rellenas" },
         categorie: "entrée",
         gout: "salé",
         vegetarien: false,
         temps: { fr: "1 h à 1 h 20", en: "1 hr to 1 hr 20 min", es: "De 1 h a 1 h 20 min" },
         difficulte: "difficile",
-        photo: "",
 
         etudiant: "Sümeyye",
         ville: "",
@@ -946,13 +950,13 @@ const PAYS = [
       /* ----- Recette 4 : Yaprak sarma ----- */
       {
         plat: "Yaprak sarma",
+        illustration: "yaprak-sarma",
         platTraduction: { fr: "feuilles de vigne farcies", en: "stuffed vine leaves", es: "hojas de parra rellenas" },
         categorie: "entrée",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "1 h 25 à 1 h 50", en: "1 hr 25 to 1 hr 50 min", es: "De 1 h 25 a 1 h 50 min" },
         difficulte: "difficile",
-        photo: "",
 
         etudiant: "Sümeyye",
         ville: "",
@@ -1067,13 +1071,13 @@ const PAYS = [
       /* ----- Soupe au pistou ----- */
       {
         plat: "Soupe au pistou",
+        illustration: "soupe-au-pistou",
         platTraduction: { fr: "", en: "vegetable soup with basil and garlic", es: "sopa de verduras con albahaca y ajo" },
         categorie: "plat",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "1 h 45", en: "1 hr 45 min", es: "1 h 45 min" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "Gilbert",
         ville: "Marseille (Provence)",
@@ -1152,6 +1156,7 @@ const PAYS = [
       /* ----- Grand aïoli ----- */
       {
         plat: "Grand aïoli",
+        illustration: "grand-aioli",
         platTraduction: { fr: "", en: "salt cod and vegetables with garlic sauce", es: "bacalao y verduras con salsa de ajo" },
         categorie: "plat",
         gout: "salé",
@@ -1162,7 +1167,6 @@ const PAYS = [
           es: "1 h 30 min (+ 24 h para desalar el bacalao)"
         },
         difficulte: "intermédiaire",
-        photo: "",
 
         etudiant: "Gilbert",
         ville: "Marseille (Provence)",
@@ -1238,13 +1242,13 @@ const PAYS = [
       /* ----- Bouillabaisse ----- */
       {
         plat: "Bouillabaisse",
+        illustration: "bouillabaisse",
         platTraduction: { fr: "", en: "Marseille fish stew", es: "guiso marsellés de pescado" },
         categorie: "plat",
         gout: "salé",
         vegetarien: false,
         temps: { fr: "2 h", en: "2 hr", es: "2 h" },
         difficulte: "difficile",
-        photo: "",
 
         etudiant: "Gilbert",
         ville: "Marseille (Provence)",
@@ -1356,13 +1360,13 @@ const PAYS = [
       /* ----- Biji ketapang ----- */
       {
         plat: "Biji ketapang",
+        illustration: "biji-ketapang",
         platTraduction: { fr: "biscuits croquants à la noix de coco", en: "crunchy coconut biscuits", es: "galletitas crujientes de coco" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "1 h à 1 h 15", en: "1 hr to 1 hr 15 min", es: "De 1 h a 1 h 15 min" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "Yanti",
         ville: "",
@@ -1433,13 +1437,13 @@ const PAYS = [
       /* ----- Tinutuan ----- */
       {
         plat: "Tinutuan",
+        illustration: "tinutuan",
         platTraduction: { fr: "bouillie de riz aux légumes de Manado", en: "Manado rice porridge with vegetables", es: "gachas de arroz con verduras de Manado" },
         categorie: "plat",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "1 h", en: "1 hr", es: "1 h" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -1539,6 +1543,7 @@ const PAYS = [
       /* ----- Voanjobory sy henakisoa ----- */
       {
         plat: "Voanjobory sy henakisoa",
+        illustration: "voanjobory-sy-henakisoa",
         platTraduction: { fr: "pois bambara au porc", en: "Bambara beans with pork", es: "guisantes de Bambara con cerdo" },
         categorie: "plat",
         gout: "salé",
@@ -1549,7 +1554,6 @@ const PAYS = [
           es: "De 2 h a 2 h 30 min (+ una noche de remojo)"
         },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -1651,6 +1655,7 @@ const PAYS = [
       /* ----- Rfissa ----- */
       {
         plat: "Rfissa",
+        illustration: "rfissa",
         platTraduction: { fr: "poulet aux lentilles et au fenugrec", en: "chicken with lentils and fenugreek", es: "pollo con lentejas y fenogreco" },
         categorie: "plat",
         gout: "salé",
@@ -1661,7 +1666,6 @@ const PAYS = [
           es: "1 h 45 min (+ una noche de remojo del fenogreco)"
         },
         difficulte: "intermédiaire",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -1767,13 +1771,13 @@ const PAYS = [
       /* ----- Azifa ----- */
       {
         plat: "Azifa",
+        illustration: "azifa",
         platTraduction: { fr: "salade de lentilles à la moutarde", en: "lentil salad with mustard", es: "ensalada de lentejas con mostaza" },
         categorie: "entrée",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -1871,13 +1875,13 @@ const PAYS = [
       /* ----- Ngalakh ----- */
       {
         plat: "Ngalakh",
+        illustration: "ngalakh",
         platTraduction: { fr: "crème d'arachide et de baobab au mil", en: "millet with peanut and baobab cream", es: "mijo con crema de cacahuete y baobab" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "45 minutes (+ 2 h au frais)", en: "45 minutes (+ 2 hr in the fridge)", es: "45 minutos (+ 2 h en la nevera)" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -1976,13 +1980,13 @@ const PAYS = [
       /* ----- Besara ----- */
       {
         plat: "Besara",
+        illustration: "besara",
         platTraduction: { fr: "crème de fèves aux herbes", en: "fava bean and herb dip", es: "crema de habas con hierbas" },
         categorie: "entrée",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "1 h (+ une nuit de trempage)", en: "1 hr (+ soaking overnight)", es: "1 h (+ una noche de remojo)" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2087,13 +2091,13 @@ const PAYS = [
       /* ----- Capirotada ----- */
       {
         plat: "Capirotada",
+        illustration: "capirotada",
         platTraduction: { fr: "pudding de pain au fromage et à la cannelle", en: "bread pudding with cheese and cinnamon", es: "budín de pan con queso y canela" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "1 h 15", en: "1 hr 15 min", es: "1 h 15 min" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2192,13 +2196,13 @@ const PAYS = [
       /* ----- Locro de zapallo ----- */
       {
         plat: "Locro de zapallo",
+        illustration: "locro-de-zapallo",
         platTraduction: { fr: "ragoût de courge au fromage frais", en: "squash stew with fresh cheese", es: "guiso de calabaza con queso fresco" },
         categorie: "plat",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "50 minutes", en: "50 minutes", es: "50 minutos" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2301,13 +2305,13 @@ const PAYS = [
       /* ----- Barreado ----- */
       {
         plat: "Barreado",
+        illustration: "barreado",
         platTraduction: { fr: "bœuf cuit des heures en marmite scellée", en: "beef slow-cooked in a sealed pot", es: "ternera cocida durante horas en olla sellada" },
         categorie: "plat",
         gout: "salé",
         vegetarien: false,
         temps: { fr: "5 h", en: "5 hr", es: "5 h" },
         difficulte: "intermédiaire",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2415,13 +2419,13 @@ const PAYS = [
       /* ----- Pouding chômeur ----- */
       {
         plat: "Pouding chômeur",
+        illustration: "pouding-chomeur",
         platTraduction: { fr: "gâteau au sirop des jours difficiles", en: "poor man's syrup pudding", es: "bizcocho con sirope de los tiempos difíciles" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "1 h", en: "1 hr", es: "1 h" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2523,13 +2527,13 @@ const PAYS = [
       /* ----- Sericaia ----- */
       {
         plat: "Sericaia",
+        illustration: "sericaia",
         platTraduction: { fr: "flan soufflé à la cannelle", en: "cinnamon soufflé pudding", es: "flan suflé de canela" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "1 h 15", en: "1 hr 15 min", es: "1 h 15 min" },
         difficulte: "intermédiaire",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2631,13 +2635,13 @@ const PAYS = [
       /* ----- Himmel un Ääd ----- */
       {
         plat: "Himmel un Ääd",
+        illustration: "himmel-un-aad",
         platTraduction: { fr: "purée de pommes de terre et de pommes au boudin noir", en: "mashed potato and apple with black pudding", es: "puré de patata y manzana con morcilla" },
         categorie: "plat",
         gout: "salé",
         vegetarien: false,
         temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2738,13 +2742,13 @@ const PAYS = [
       /* ----- Cullen skink ----- */
       {
         plat: "Cullen skink",
+        illustration: "cullen-skink",
         platTraduction: { fr: "soupe écossaise au haddock fumé", en: "Scottish smoked haddock soup", es: "sopa escocesa de eglefino ahumado" },
         categorie: "entrée",
         gout: "salé",
         vegetarien: false,
         temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2846,13 +2850,13 @@ const PAYS = [
       /* ----- Kutia ----- */
       {
         plat: "Kutia",
+        illustration: "kutia",
         platTraduction: { fr: "blé au pavot, au miel et aux noix", en: "wheat with poppy seeds, honey and nuts", es: "trigo con semillas de amapola, miel y nueces" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "1 h 30 (+ une nuit de trempage)", en: "1 hr 30 min (+ soaking overnight)", es: "1 h 30 min (+ una noche de remojo)" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -2950,13 +2954,13 @@ const PAYS = [
       /* ----- Runebergintorttu ----- */
       {
         plat: "Runebergintorttu",
+        illustration: "runebergintorttu",
         platTraduction: { fr: "petits gâteaux aux amandes et à la framboise", en: "little almond cakes with raspberry jam", es: "pastelitos de almendra y frambuesa" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "1 h", en: "1 hr", es: "1 h" },
         difficulte: "intermédiaire",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -3065,13 +3069,13 @@ const PAYS = [
       /* ----- Pkhali ----- */
       {
         plat: "Pkhali",
+        illustration: "pkhali",
         platTraduction: { fr: "boulettes d'épinards aux noix", en: "spinach and walnut balls", es: "bolitas de espinacas con nueces" },
         categorie: "entrée",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "35 minutes (+ 1 h au frais)", en: "35 minutes (+ 1 hr in the fridge)", es: "35 minutos (+ 1 h en la nevera)" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -3171,13 +3175,13 @@ const PAYS = [
       /* ----- Sakkarai pongal ----- */
       {
         plat: "Sakkarai pongal",
+        illustration: "sakkarai-pongal",
         platTraduction: { fr: "riz au lait aux lentilles et au sucre brun", en: "sweet rice with lentils and jaggery", es: "arroz dulce con lentejas y azúcar moreno" },
         categorie: "dessert",
         gout: "sucré",
         vegetarien: true,
         temps: { fr: "50 minutes", en: "50 minutes", es: "50 minutos" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -3276,13 +3280,13 @@ const PAYS = [
       /* ----- Thịt kho trứng ----- */
       {
         plat: "Thịt kho trứng",
+        illustration: "thit-kho-trung",
         platTraduction: { fr: "porc caramélisé aux œufs et à l'eau de coco", en: "caramelised pork with eggs and coconut water", es: "cerdo caramelizado con huevos y agua de coco" },
         categorie: "plat",
         gout: "salé",
         vegetarien: false,
         temps: { fr: "2 h", en: "2 hr", es: "2 h" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -3381,13 +3385,13 @@ const PAYS = [
       /* ----- Patjuk ----- */
       {
         plat: "Patjuk",
+        illustration: "patjuk",
         platTraduction: { fr: "bouillie de haricots rouges aux boulettes de riz", en: "red bean porridge with rice balls", es: "gachas de judías rojas con bolitas de arroz" },
         categorie: "plat",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "2 h", en: "2 hr", es: "2 h" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -3486,13 +3490,13 @@ const PAYS = [
       /* ----- Di san xian ----- */
       {
         plat: "Di san xian",
+        illustration: "di-san-xian",
         platTraduction: { fr: "aubergines, pommes de terre et poivrons sautés", en: "stir-fried aubergine, potato and pepper", es: "salteado de berenjena, patata y pimiento" },
         categorie: "plat",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",
@@ -3596,13 +3600,13 @@ const PAYS = [
       /* ----- Damper ----- */
       {
         plat: "Damper",
+        illustration: "damper",
         platTraduction: { fr: "pain de feu de camp", en: "campfire bread", es: "pan de hoguera" },
         categorie: "entrée",
         gout: "salé",
         vegetarien: true,
         temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
         difficulte: "facile",
-        photo: "",
 
         etudiant: "",
         ville: "",

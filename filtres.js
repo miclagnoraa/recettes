@@ -197,11 +197,12 @@
       ligne.id = `resultat-${i}`;
       ligne.setAttribute("role", "option");
       ligne.setAttribute("aria-selected", "false");
-      ligne.innerHTML = `<svg class="resultat__icone" viewBox="0 0 24 24" aria-hidden="true">${ICONES[recette.categorie] || ""}</svg>`;
+      ligne.innerHTML = Illustrations.dessiner(recette, true); // le petit croquis du plat
       ligne.append(
         el("span", "resultat__plat", enLangue(recette.plat)),
         el("span", "resultat__pays", enLangue(recette.pays))
       );
+      ligne.insertAdjacentHTML("beforeend", `<svg class="resultat__icone" viewBox="0 0 24 24" aria-hidden="true">${ICONES[recette.categorie] || ""}</svg>`);
       ligne.addEventListener("click", () => allerALaRecette(recette));
       liste.append(ligne);
     });
