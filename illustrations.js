@@ -407,6 +407,190 @@ const Illustrations = (() => {
       forme("M158 115 C162 107 182 104 186 110 C186 117 166 122 160 121 Z", "#D9602F", 0.9);
       brin(120, 66, 0.45);
       vapeur(92, 42);
+    },
+
+    // Un bocal rempli de petits biscuits, et une demi-noix de coco
+    "biji-ketapang"() {
+      ombre(84, 130, 52);
+      const biscuit = (x, y) => forme(poser("M-9 0 C-5 -5 4 -6 9 -2 C6 4 -4 6 -9 0 Z", x, y, entre(-50, 50)), alea() > 0.5 ? "#D99B45" : "#E5B15C", 1);
+      forme("M46 44 C34 52 34 62 34 76 L35 118 C36 130 46 132 82 132 C118 132 130 130 131 118 L132 76 C132 62 132 52 120 44 Z", "#DCE9EA");
+      semer(83, 92, 41, 33, 46, biscuit, 10.5);
+      trait("M46 44 C34 52 34 62 34 76 L35 118 C36 130 46 132 82 132 C118 132 130 130 131 118 L132 76 C132 62 132 52 120 44", 1.3);
+      trait("M42 66 L42 104", 1.6, 0.5);
+      forme("M44 34 L122 34 L121 46 L45 46 Z", "#B98552");
+      forme(rond(83, 33, 39, 8), "#CB9A66");
+      forme(rond(164, 112, 24, 17), "#7E5636");
+      forme(rond(163, 109, 20, 12), "#FFFDF6");
+      forme(rond(163, 110, 13, 7), "#E9E1D0", 0.8);
+      [[138, 130], [154, 138], [120, 138]].forEach(([x, y]) => biscuit(x, y));
+    },
+
+    // La bouillie dorée de Manado : potiron, maïs, épinards et piment
+    "tinutuan"() {
+      bol(96, 78, 70, 48, "#8EB7C9", "#F0C65C");
+      semer(96, 79, 54, 13, 17, (x, y, i) => {
+        if (i % 4 === 0) cube(x, y, 6, "#E58A35");
+        else if (i % 4 === 1) feuille(x - 6, y, entre(-40, 30), 0.85, "#5F7F3A");
+        else [[-3, 0], [2, -2], [3, 2]].forEach(([u, v]) => grain(x + u, y + v, 2.4, "#F6D94E"));
+      }, 12);
+      feuille(98, 76, -150, 1.1, "#5F7F3A");
+      feuille(98, 76, -60, 1.1, "#6F8F3C");
+      forme("M160 124 C170 112 184 108 194 110 C188 118 176 128 164 130 C160 130 158 127 160 124 Z", "#C8342B");
+      forme("M163 130 C158 132 153 131 150 134 L152 136 C157 134 161 135 165 131 Z", "#7A8B4A", 1);
+      vapeur(96, 46);
+    },
+
+    // Les pois et le porc en sauce, contre une montagne de riz blanc
+    "voanjobory-sy-henakisoa"() {
+      assiette(100, 102, 88);
+      forme("M34 94 C36 60 60 44 74 46 C92 46 108 70 110 96 C92 106 50 106 34 94 Z", "#FFFDF4");
+      semer(72, 78, 28, 22, 34, (x, y) => trait(poser("M-2 0 Q0 -1 2 0", x, y, entre(0, 180)), 0.8, 0.55), 7);
+      forme("M92 88 C100 74 148 72 162 88 C168 104 146 116 120 115 C100 114 86 102 92 88 Z", "#A9532F");
+      semer(126, 92, 30, 13, 22, (x, y, i) => {
+        if (i % 4 === 0) cube(x, y, 8, "#C98A66");
+        else { grain(x, y, 4.6, i % 2 ? "#B98552" : "#8F5A3A"); trait(`M${x - 1} ${y - 1} L${x + 1} ${y - 1}`, 1, 0.7); }
+      }, 11);
+      brin(72, 46, 0.5);
+      vapeur(124, 62);
+    },
+
+    // Le poulet posé sur les galettes déchirées et les lentilles
+    "rfissa"() {
+      platRond(100, 92, 88, "#4F7FA3", "#E8C98E");
+      trait("M18 108 Q60 134 100 134 Q140 134 182 108", 0.9, 0.6);
+      semer(100, 93, 66, 19, 17, (x, y) => {
+        forme(poser("M-13 -2 C-8 -8 2 -5 12 -6 C14 0 8 3 10 6 C2 5 -6 8 -12 5 Z", x, y, entre(-40, 40)), alea() > 0.5 ? "#EBCF95" : "#DDB874", 1);
+      }, 15);
+      semer(100, 95, 64, 18, 44, (x, y) => grain(x, y, 2.2, alea() > 0.5 ? "#7C6A3A" : "#94793F"), 7);
+      const pilon = (x, y, angle, k = 1) => {
+        forme(poser("M22 -4 L40 -3 C43 -9 50 -5 46 0 C50 5 43 9 40 3 L22 4 Z", x, y, angle, k), "#F7F0E0");
+        forme(poser("M-24 0 C-26 -18 2 -22 16 -9 C22 -5 26 -5 28 -4 L28 4 C24 5 20 6 15 10 C2 19 -23 15 -24 0 Z", x, y, angle, k), "#C9823A");
+        tache(poser("M-18 -6 C-12 -15 4 -15 12 -8 C4 -8 -10 -8 -18 -6 Z", x, y, angle, k), "#EBB565");
+        trait(poser("M-14 5 Q-4 11 8 6", x, y, angle, k), 0.8, 0.6);
+      };
+      pilon(88, 78, -162);
+      pilon(112, 74, -24);
+      pilon(100, 88, 8, 1.05);
+      brin(92, 62, 0.55);
+      vapeur(100, 46);
+    },
+
+    // La salade de lentilles et son rouleau d'injera
+    "azifa"() {
+      bol(82, 78, 62, 44, "#B65A36", "#8C8A45");
+      semer(82, 77, 50, 13, 62, (x, y) => grain(x, y, 2.6, alea() > 0.5 ? "#8C8A45" : "#A59A52"), 6);
+      semer(82, 75, 40, 10, 11, (x, y, i) => {
+        if (i % 3 === 0) cube(x, y, 5, "#D2452F");
+        else if (i % 3 === 1) trait(poser("M-6 2 C-4 -4 4 -4 6 2", x, y, entre(-30, 30)), 2, 0.9);
+        else forme(rond(x, y, 4, 2.6), "#6F8F3C", 0.9);
+      }, 12);
+      const injera = (x, y, angle) => {
+        forme(poser("M-34 -11 C-12 -14 14 -14 34 -11 C39 -5 39 6 34 11 C14 14 -12 14 -34 11 C-38 5 -38 -6 -34 -11 Z", x, y, angle), "#C9A88A");
+        forme(poser("M32 -10 C40 -8 40 9 32 11 C25 8 25 -8 32 -10 Z", x, y, angle), "#DEC5A8", 1);
+        trait(poser("M33 -6 C37 -4 36 5 32 5 C29 3 31 -2 33 -1", x, y, angle), 0.8);
+        for (let i = 0; i < 24; i++) trait(poser("M0 0 L0.8 0.4", x + entre(-26, 20), y + entre(-7, 7) - entre(0, 1), angle), 1.3, 0.6);
+      };
+      injera(146, 112, -10);
+      injera(150, 130, -6);
+      rondelle(34, 124, 12, 0.6, "#B7C85A");
+    },
+
+    // La crème au mil et aux raisins, un fruit de baobab ouvert, des arachides
+    "ngalakh"() {
+      forme("M124 92 C124 62 142 44 160 46 C182 50 192 74 188 96 C184 118 168 128 152 124 C134 120 124 108 124 92 Z", "#8C8A52");
+      trait("M158 46 C158 38 162 32 168 28", 2.4);
+      forme("M134 92 C134 70 146 56 159 57 C174 60 181 78 178 95 C174 111 164 117 153 114 C141 111 134 104 134 92 Z", "#E9DDC4", 1);
+      semer(156, 86, 15, 22, 12, (x, y) => grain(x, y, 5.4, "#FFFBEF"), 10);
+      cuillere(102, 74, -46, "#B98552", 0.9);
+      bol(70, 84, 56, 40, "#C8643B", "#E9D2A6");
+      semer(70, 84, 42, 10, 26, (x, y, i) => {
+        if (i % 3 === 0) grain(x, y, 3.8, "#5B2F35");
+        else trait(`M${x} ${y} L${x + 1.4} ${y + 0.6}`, 1.4, 0.55);
+      }, 8);
+      [[118, 132, -14], [142, 136, 12]].forEach(([x, y, a]) => {
+        forme(poser("M-13 0 C-13 -8 -4 -8 0 -5 C5 -9 14 -7 14 0 C14 7 5 8 0 5 C-4 8 -13 7 -13 0 Z", x, y, a), "#D8AE6E");
+        trait(poser("M-9 -2 L-5 -2 M-8 2 L-4 2 M4 -3 L9 -3 M5 2 L9 2", x, y, a), 0.7, 0.7);
+      });
+    },
+
+    // La crème de fèves toute verte, couverte d'oignons frits, avec du pain plat
+    "besara"() {
+      forme(rond(154, 92, 36, 30, -16), "#D6A45C");
+      forme(rond(151, 89, 35, 29, -16), "#E9C583");
+      [[140, 80, 6], [158, 96, 5], [150, 74, 4], [164, 82, 4]].forEach(([x, y, r]) => tache(rond(x, y, r, r * 0.7), "#B0743A", 0.7));
+      bol(80, 82, 64, 44, "#E3D6BC", "#93AC58");
+      trait("M34 84 Q52 94 78 95 M104 94 Q122 91 128 84", 0.8, 0.5);
+      semer(80, 79, 30, 8, 20, (x, y) => {
+        forme(poser("M-10 3 C-7 -8 7 -8 10 3 C5 -3 -5 -3 -10 3 Z", x, y, entre(-60, 60)), "#A85E2A", 0.9);
+      }, 7);
+      brin(112, 80, 0.5);
+      brin(48, 80, 0.5);
+      trait("M30 98 L34 104 L40 100 L46 107 L52 102 L59 109 L66 103 L74 110 L82 104 L90 110 L98 103 L106 108 L112 101 L119 104 L125 97", 1, 0.6);
+    },
+
+    // Les tranches de pain au sirop, fromage, raisins et bâtons de cannelle
+    "capirotada"() {
+      platRond(94, 86, 82, "#B65A36", "#A5622F");
+      const pain = (x, y, angle) => {
+        forme(poser("M-19 8 C-26 -2 -18 -13 -6 -12 C0 -15 14 -15 19 -9 C25 -2 20 4 19 9 Z", x, y, angle), "#B9732F");
+        forme(poser("M-15 5 C-20 -2 -14 -9 -5 -9 C0 -11 11 -11 15 -7 C19 -2 16 2 15 6 Z", x, y, angle), "#E8B866", 0.9);
+      };
+      [[48, 78, -10], [86, 70, 4], [126, 74, 10], [62, 94, 4], [100, 90, -6], [138, 90, 6], [88, 104, 2]].forEach(([x, y, a]) => pain(x, y, a));
+      semer(94, 85, 58, 18, 30, (x, y, i) => {
+        if (i % 3 === 0) forme(poser("M-5 1 C-4 -4 3 -5 5 -1 C5 3 -3 5 -5 1 Z", x, y, entre(0, 90)), "#FFFDF4", 0.9);
+        else if (i % 3 === 1) grain(x, y, 3, "#5B2F35");
+        else grain(x, y, 3.2, "#D49A55");
+      }, 10);
+      [[160, 126, -12], [152, 135, -6]].forEach(([x, y, a]) => {
+        forme(poser("M-28 -4 L28 -4 C31 -2 31 3 28 4 L-28 4 C-31 2 -31 -2 -28 -4 Z", x, y, a), "#9A5A32");
+        trait(poser("M-26 -1 L26 -1", x, y, a), 0.8, 0.7);
+      });
+    },
+
+    // Le ragoût de courge, ses dés de fromage, et une petite courge
+    "locro-de-zapallo"() {
+      // La courge : des côtes rondes, les bords d'abord
+      ombre(154, 124, 38);
+      [[122, 15], [186, 15], [136, 17], [172, 17], [154, 18]].forEach(([x, r]) => forme(rond(x, 94, r, 30), "#EC9138"));
+      trait("M148 72 Q144 94 149 116", 0.8, 0.5);
+      forme("M148 68 C150 60 146 54 152 48 L161 51 C157 57 159 62 161 68 Q154 72 148 68 Z", "#6F8A45");
+      bol(76, 78, 64, 46, "#D9C39A", "#EE9B38");
+      semer(76, 78, 50, 12, 22, (x, y, i) => {
+        if (i % 4 === 0) cube(x, y, 6.5, "#FFFBEF");
+        else if (i % 4 === 1) grain(x, y, 3.8, "#7F9A45");
+        else if (i % 4 === 2) grain(x, y, 3.2, "#F8DB57");
+        else cube(x, y, 5, "#E9C777");
+      }, 11);
+      brin(78, 72, 0.55);
+      vapeur(76, 48);
+    },
+
+    // La marmite fermée par un joint de pâte, et des bananes
+    "barreado"() {
+      marmite(84, 74, 62, 54, "#8F5334", "#6B3A24");
+      forme("M20 72 C20 62 34 58 84 58 C134 58 148 62 148 72 C150 82 142 80 136 84 C124 88 112 86 100 91 C86 94 72 88 60 89 C46 88 36 86 30 82 C22 82 18 80 20 72 Z", "#F3E3C0");
+      trait("M34 77 L38 83 M58 82 L60 88 M84 84 L84 91 M110 82 L109 88 M132 77 L129 84", 0.8, 0.6);
+      forme("M30 72 C34 46 62 38 84 38 C106 38 134 46 138 72 C120 82 48 82 30 72 Z", "#A5623C");
+      trait("M46 62 Q56 48 76 45", 0.9, 0.6);
+      forme("M74 38 C70 28 98 28 94 38 C92 42 76 42 74 38 Z", "#8F5334");
+      trait("M152 60 C158 54 150 48 156 42 M162 68 C169 62 161 56 168 49", 1, 0.5);
+      [0, 1].forEach((i) => forme(poser("M-32 -8 C-22 10 14 14 32 -6 L36 -8 C35 -2 33 4 28 9 C10 25 -24 18 -35 -5 Z", 150 - i * 6, 116 + i * 10, -6 + i * 8), i ? "#F3CB45" : "#E8B93B"));
+    },
+
+    // Le gâteau au sirop, une part enlevée, et le petit pot de sirop d'érable
+    "pouding-chomeur"() {
+      platRond(82, 88, 72, "#F1E9D8", "#A85F22");
+      forme("M20 86 C26 72 54 68 82 68 C112 68 140 74 144 86 C138 96 124 98 112 96 L92 84 L78 106 C50 106 24 98 20 86 Z", "#E6AE55");
+      trait("M34 84 Q42 78 52 82 M62 76 Q74 72 84 77 M104 78 Q116 75 126 82 M42 94 Q52 90 62 95", 0.9, 0.6);
+      forme("M92 84 L78 106 L78 112 L92 92 L112 101 L112 96 Z", "#F4D08A", 1);
+      tache(rond(54, 80, 12, 4), "#B9732F", 0.5);
+      tache(rond(118, 84, 10, 4), "#B9732F", 0.5);
+      forme("M152 78 C146 92 146 112 154 120 L182 120 C190 112 190 92 184 78 Z", "#D9E6E4");
+      forme("M149 94 C147 106 149 114 155 119 L181 119 C187 114 189 106 187 94 Z", "#B5682A", 1);
+      forme("M184 84 C200 82 200 108 186 106 L187 101 C194 102 194 89 185 90 Z", "#D9E6E4", 1);
+      forme("M152 78 L146 72 L186 74 L184 79 Z", "#D9E6E4", 1);
+      forme(poser("M0 16 L1 7 L9 8 L8 4 L15 -3 L12 -4 L13 -9 L8 -8 L7 -11 L3 -6 L4 -14 L0 -20 L-4 -14 L-3 -6 L-7 -11 L-8 -8 L-13 -9 L-12 -4 L-15 -3 L-8 4 L-9 8 L-1 7 Z", 142, 130, -24, 0.85), "#D0482A", 1);
+      vapeur(78, 52);
     }
 
     /* (la suite des dessins arrive ici) */
