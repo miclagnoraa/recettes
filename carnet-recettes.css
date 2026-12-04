@@ -333,28 +333,6 @@
   rotate: -2.5deg;
 }
 
-/* Sur la couverture d'un pays à plusieurs recettes : des croquis empilés.
-   Le dernier est devant ; les autres dépassent derrière lui. */
-.pile-croquis {
-  position: relative;
-  width: min(250px, 78%);
-  margin: 2.2rem auto 1.6rem;
-}
-.pile-croquis .croquis {
-  width: 100%;
-  margin: 0;
-}
-.pile-croquis .croquis:not(:last-child) {
-  position: absolute;
-  inset: 0;
-  rotate: 7deg;
-  translate: 9% -5%;
-}
-.pile-croquis .croquis:nth-last-child(3) {
-  rotate: -9deg;
-  translate: -9% 5%;
-}
-
 /* En tout petit sur l'ardoise du menu */
 .ardoise__croquis {
   width: 76px;

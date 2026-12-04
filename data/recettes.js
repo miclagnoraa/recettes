@@ -36,6 +36,7 @@
    - bonjour        : le « bonjour » dans la langue du pays (ne se traduit pas)
    - bonjourPrononciation : comment le prononcer ("" si inutile)
    - conseils       : les 3 conseils de voyage (3 langues) : UNE page à la fin du carnet
+   - illustration   : (pays à plusieurs recettes) le dessin de la couverture du carnet
 
    DANS CHAQUE RECETTE :
    - plat           : le nom ORIGINAL du plat, dans sa langue (ne se traduit pas)
@@ -645,6 +646,7 @@ const PAYS = [
   /* ---------------------- TURQUIE ---------------------- */
   {
     code: "792",
+    illustration: "couverture-turquie",   // le dessin de la couverture du carnet
     pays: { fr: "Turquie", en: "Turkey", es: "Turquía" },
     couleur: "bougainvillier",
     bonjour: "Merhaba!",
@@ -1043,6 +1045,7 @@ const PAYS = [
   /* ---------------------- FRANCE ---------------------- */
   {
     code: "250",
+    illustration: "couverture-france",   // le dessin de la couverture du carnet
     pays: { fr: "France", en: "France", es: "Francia" },
     couleur: "bleu-egeen",
     bonjour: "Bonjour !",
@@ -1332,6 +1335,7 @@ const PAYS = [
   /* ---------------------- INDONÉSIE ---------------------- */
   {
     code: "360",
+    illustration: "couverture-indonesie",   // le dessin de la couverture du carnet
     pays: { fr: "Indonésie", en: "Indonesia", es: "Indonesia" },
     couleur: "olive",
     bonjour: "Selamat siang!",

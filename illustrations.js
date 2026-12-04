@@ -811,6 +811,138 @@ const Illustrations = (() => {
         trait(poser("M-22 -1 L4 -1 M-8 2 L22 2", x, y, a), 0.7, 0.6);
       });
       trait("M146 62 L147 60 M176 70 L178 67 M162 50 L162 47", 1.6, 0.7);
+    },
+
+
+    /* --- Les couvertures des pays à plusieurs recettes (reliées au pays dans data/recettes.js) --- */
+
+    // Turquie : la double théière, les verres tulipes et les loukoums
+    "couverture-turquie"() {
+      ombre(100, 128, 92);
+      forme(rond(100, 116, 92, 26), "#D08A50");
+      trait(rond(100, 115, 82, 21), 0.8, 0.6);
+      for (let i = 0; i < 22; i++) {
+        const t = (i / 22) * Math.PI * 2;
+        trait(`M${100 + Math.cos(t) * 84} ${115 + Math.sin(t) * 22} L${100 + Math.cos(t) * 89} ${115 + Math.sin(t) * 24.4}`, 0.7, 0.6);
+      }
+      // La grande théière en bas, la petite au-dessus
+      forme("M88 92 C102 92 102 78 112 72 L117 76 C110 84 110 104 90 106 Z", "#5E8FB0");
+      forme("M34 88 C14 82 12 112 34 108 L34 103 C20 105 21 89 34 93 Z", "#8A5A36", 1);
+      forme("M34 82 C24 98 28 116 40 120 Q62 125 84 120 C96 116 100 98 90 82 Z", "#5E8FB0");
+      trait("M30 96 Q62 106 94 96", 0.9, 0.6);
+      [44, 62, 80].forEach((x) => {
+        [0, 90, 180, 270].forEach((a) => forme(poser("M0 0 C2 -4 7 -4 9 0 C7 4 2 4 0 0 Z", x, 110 - Math.abs(x - 62) * 0.08, a - 45, 0.6), "#C9502F", 0.7));
+      });
+      forme("M82 56 C92 56 92 48 99 44 L103 47 C98 53 98 66 84 68 Z", "#5E8FB0");
+      forme("M42 52 C28 48 27 70 42 70 L42 66 C33 67 33 53 42 56 Z", "#8A5A36", 1);
+      forme("M42 50 C34 62 36 76 44 82 Q62 86 80 82 C88 76 90 62 82 50 Z", "#5E8FB0");
+      forme("M40 51 C46 36 78 36 84 51 Q62 57 40 51 Z", "#7FA9C4");
+      forme(rond(62, 37, 4.5), "#8A5A36", 1);
+      tache(rond(48, 64, 3, 8, 10), "#D5E6EF");
+      tache(rond(42, 98, 3.5, 9, 14), "#D5E6EF");
+      // Un verre de thé en forme de tulipe, sur sa soucoupe
+      const verre = (x, y, k) => {
+        forme(poser("M-19 17 C-18 10 18 10 19 17 C17 24 -17 24 -19 17 Z", x, y, 0, k), "#FFF7EA");
+        forme(poser("M-10 -22 C-11 -12 -6 -9 -6 -3 C-6 3 -11 7 -9 14 C-7 19 7 19 9 14 C11 7 6 3 6 -3 C6 -9 11 -12 10 -22 Z", x, y, 0, k), "#EAF2F2");
+        forme(poser("M-9 -14 C-8 -10 -6 -8 -6 -3 C-6 3 -10 7 -8 13 C-6 17 6 17 8 13 C10 7 6 3 6 -3 C6 -8 8 -10 9 -14 Z", x, y, 0, k), "#C2432B", 0.8);
+        tache(poser("M-5 4 C-7 7 -7 10 -6 13 C-4 10 -4 7 -5 4 Z", x, y, 0, k), "#F0A07A");
+      };
+      verre(136, 86, 1.15);
+      verre(168, 98, 1.15);
+      [[112, 116, "#EBA3B4"], [130, 122, "#B9CB84"], [118, 128, "#F3D58A"]].forEach(([x, y, c]) => cube(x, y, 8, c));
+      semer(120, 120, 18, 9, 14, (x, y) => forme(rond(x, y, 0.9), "#FFFDF6", 0.4), 4);
+      vapeur(152, 56, 13);
+    },
+
+    // France : le panier du marché, baguettes, tomates et lavande
+    "couverture-france"() {
+      ombre(98, 132, 72);
+      forme("M42 82 C40 8 156 8 154 82 L147 82 C148 18 48 18 49 82 Z", "#C08A4E");
+      // La lavande
+      [[128, 84, -62, 1], [134, 84, -78, 1.1], [140, 84, -52, 0.9], [122, 84, -84, 0.95]].forEach(([x, y, a, k]) => {
+        trait(poser("M0 0 Q20 2 42 0", x, y, a, k), 1.4);
+        for (let i = 0; i < 6; i++) [-1, 1].forEach((s) => forme(poser(`M${36 + i * 4} 0 C${37 + i * 4} ${s * 5} ${42 + i * 4} ${s * 5} ${42 + i * 4} ${s} Z`, x, y, a, k), i % 2 ? "#8D76B5" : "#A48FCB", 0.8));
+      });
+      // Deux baguettes
+      const baguette = (x, y, a) => {
+        forme(poser("M-46 0 C-44 -10 -30 -10 0 -10 C30 -10 44 -10 48 0 C44 10 30 10 0 10 C-30 10 -44 10 -46 0 Z", x, y, a), "#D59A4E");
+        [-30, -14, 2, 18, 33].forEach((u) => forme(poser(`M${u - 6} 6 C${u - 3} -2 ${u + 3} -6 ${u + 9} -7 C${u + 7} 0 ${u} 5 ${u - 6} 6 Z`, x, y, a), "#F3D9A4", 0.8));
+      };
+      baguette(60, 64, -112);
+      baguette(80, 66, -97);
+      // Les légumes
+      aubergine(98, 80, -32, 0.85);
+      const tomate = (x, y, r) => {
+        forme(rond(x, y, r, r * 0.9), "#D2452F");
+        tache(rond(x - r * 0.35, y - r * 0.3, r * 0.2, r * 0.3, 20), "#F5B09A");
+        [0, 72, 144, 216, 288].forEach((a) => forme(poser("M0 0 C2 -2 6 -1 8 0 C6 1 2 2 0 0 Z", x, y - r * 0.6, a, 0.8), "#6F8F3C", 0.7));
+      };
+      tomate(112, 80, 14);
+      tomate(134, 84, 13);
+      feuille(142, 80, -20, 1.2);
+      // Le panier tressé, devant
+      forme("M34 84 C38 108 46 126 56 131 Q98 138 140 131 C150 126 158 108 162 84 Z", "#CF9E61");
+      [[45, 11], [49, 10], [53, 9], [59, 8]].forEach(([gauche, nombre], l) => {
+        for (let i = 0; i < nombre; i++) {
+          const x = gauche + i * 10;
+          const y = 101 + l * 8;
+          trait(`M${x} ${y} Q${x + 5} ${y + (i % 2 === l % 2 ? -4 : 4)} ${x + 10} ${y}`, 0.9, 0.7);
+        }
+      });
+      forme("M30 80 C50 87 146 87 166 80 C169 84 168 90 164 92 C140 98 56 98 32 92 C28 90 27 84 30 80 Z", "#B98552");
+      for (let i = 0; i < 14; i++) trait(`M${38 + i * 9} 85 L${43 + i * 9} 94`, 0.8, 0.6);
+      // Une part de fromage
+      forme("M148 124 L188 112 L192 118 L192 132 L150 138 Z", "#F3DDA0");
+      forme("M148 124 C160 114 176 110 188 112 L192 118 Z", "#FFF9EC", 1);
+      [[164, 130, 3], [180, 124, 2.6]].forEach(([x, y, r]) => forme(rond(x, y, r, r * 0.8), "#D9B45E", 0.8));
+    },
+
+    // Indonésie : des fruits tropicaux et des épices sur une feuille de bananier
+    "couverture-indonesie"() {
+      forme("M4 116 C34 88 90 84 136 90 C166 94 186 104 198 116 C176 138 130 146 86 144 C48 142 20 132 4 116 Z", "#6F9A45");
+      trait("M8 116 Q100 110 194 115", 1.1);
+      for (let i = 0; i < 9; i++) trait(`M${30 + i * 18} 114 L${22 + i * 18} ${102 - (i > 1 && i < 7 ? 7 : 0)} M${30 + i * 18} 114 L${24 + i * 18} ${128 + (i > 1 && i < 7 ? 7 : 0)}`, 0.6, 0.5);
+      // L'ananas
+      [[-150, 1.1], [-30, 1.1], [-130, 1.5], [-50, 1.5], [-110, 1.7], [-70, 1.7], [-90, 1.9]].forEach(([a, k]) => forme(poser("M0 0 C5 -5 15 -4 22 0 C15 3 5 5 0 0 Z", 58, 50, a, k), "#6F8F3C", 1));
+      forme(rond(58, 80, 24, 33), "#E5A93A");
+      // Les écailles : des lignes croisées qui s'arrêtent au bord du fruit
+      [-60, 60].forEach((a) => [-0.75, -0.45, -0.15, 0.15, 0.45, 0.75].forEach((d) => {
+        const b = Math.acos(d) * 0.94;
+        const bord = (t) => `${58 + Math.cos(t + a / 57.3) * 23} ${80 + Math.sin(t + a / 57.3) * 31.5}`;
+        trait(`M${bord(b)} L${bord(-b)}`, 0.8, 0.65);
+      }));
+      // Les bananes
+      [0, 1, 2].forEach((i) => forme(poser("M-34 -10 C-24 10 14 15 33 -5 L37 -8 C37 -2 34 4 29 9 C10 26 -26 18 -37 -7 Z", 120 + i * 2, 70 + i * 10, -14 + i * 7), ["#E8B93B", "#F0C445", "#F6D25C"][i]));
+      // La noix de coco ouverte
+      forme(rond(162, 94, 25, 20), "#7E5636");
+      forme(rond(160, 91, 21, 14), "#FFFDF6");
+      forme(rond(160, 92, 14, 8.5), "#E6E0D2", 0.8);
+      // Les mangoustans, dont un ouvert
+      const mangoustan = (x, y) => {
+        forme(rond(x, y, 15, 13.5), "#6B3552");
+        [-160, -110, -70, -20].forEach((a) => forme(poser("M0 0 C2 -5 8 -5 10 0 C8 3 2 3 0 0 Z", x, y - 9, a, 0.8), "#8FA356", 0.8));
+        tache(rond(x - 6, y - 1, 2.4, 4, 16), "#B98AA4");
+      };
+      mangoustan(88, 108);
+      forme(rond(118, 116, 16, 12), "#6B3552");
+      forme(rond(118, 115, 12.5, 9), "#B5607C", 0.8);
+      [0, 72, 144, 216, 288].forEach((a) => forme(rond(118 + Math.cos(a / 57.3) * 5, 115 + Math.sin(a / 57.3) * 3.4, 4.2, 3.2), "#FFFDF6", 0.8));
+      // Les ramboutans tout poilus
+      [[30, 116, 10], [48, 124, 10.5]].forEach(([x, y, r]) => {
+        for (let i = 0; i < 18; i++) {
+          const t = (i / 18) * Math.PI * 2;
+          trait(`M${x + Math.cos(t) * r * 0.8} ${y + Math.sin(t) * r * 0.8} Q${x + Math.cos(t + 0.15) * r * 1.2} ${y + Math.sin(t + 0.15) * r * 1.2} ${x + Math.cos(t + 0.4) * r * 1.4} ${y + Math.sin(t + 0.4) * r * 1.4}`, 0.9, 0.8);
+        }
+        forme(rond(x, y, r), "#CF3F3A");
+        semer(x, y, r * 0.7, r * 0.7, 8, (u, v) => trait(`M${u} ${v} Q${u + 2} ${v - 2} ${u + 3} ${v + 1}`, 0.8, 0.7), 4);
+      });
+      // Les épices : cannelle et badiane
+      [[158, 124, -10], [154, 132, -5]].forEach(([x, y, a]) => {
+        forme(poser("M-22 -3.4 L22 -3.4 C25 -2 25 2 22 3.4 L-22 3.4 C-25 2 -25 -2 -22 -3.4 Z", x, y, a), "#9A5A32", 1);
+        trait(poser("M-20 -0.6 L20 -0.6", x, y, a), 0.7, 0.7);
+      });
+      for (let i = 0; i < 8; i++) forme(poser("M0 0 C3 -3 8 -2 11 0 C8 2 3 3 0 0 Z", 88, 134, i * 45, 0.9), "#8A4E26", 0.8);
+      forme(rond(88, 134, 2), "#C98A50", 0.7);
     }
   };
 

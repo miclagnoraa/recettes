@@ -36,4 +36,5 @@ Site statique (HTML, CSS, JavaScript sans outil de compilation) : une carte du m
 
 - Pas de photos de plats : chaque nouvelle recette a son illustration SVG dans `illustrations.js`, dans le même style.
 - Le dessin est une fonction de `DESSINS`, reliée à la recette par `illustration: "nom-du-dessin"`. On réutilise `forme`, `trait`, `tache` et les objets déjà prêts (`assiette`, `bol`, `marmite`, `feuille`, `cube`…) pour que tout ait l'air dessiné par la même main. Pas de texte dans un dessin.
+- Un pays à plusieurs recettes a aussi son dessin de couverture, qui montre le pays et pas une de ses recettes : `illustration: "couverture-turquie"` dans le bloc du pays.
 - `Illustrations.dessiner(recette)` donne le SVG ; `Illustrations.dessiner(recette, true)` donne la version pour les petites tailles. Sans illustration, un dessin générique s'affiche selon la catégorie.
