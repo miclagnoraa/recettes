@@ -316,6 +316,14 @@ function dessinerPays(listePays) {
 // Il est posé près du centre du pays, grandit avec le zoom et ne gêne pas les clics.
 const groupeNombres = coucheZoom.append("g").attr("class", "nombres-recettes");
 
+// Le centre d'un pays = le centre de son plus grand morceau
+// (sinon la Guyane décale la France vers l'Espagne, le Svalbard la Norvège vers le nord…)
+function centreDuPays(d) {
+  if (d.geometry.type !== "MultiPolygon") return chemin.centroid(d);
+  const morceaux = d.geometry.coordinates.map((coordinates) => ({ type: "Polygon", coordinates }));
+  return chemin.centroid(morceaux.reduce((a, b) => (chemin.area(b) > chemin.area(a) ? b : a)));
+}
+
 function dessinerNombresDeRecettes(listePays) {
   const avecPlusieurs = listePays.filter((d) => {
     const pays = paysParCode.get(d.id);
@@ -326,7 +334,7 @@ function dessinerNombresDeRecettes(listePays) {
     .join("g")
     .attr("class", "nombre-recettes")
     .attr("transform", (d) => {
-      const [x, y] = chemin.centroid(d);
+      const [x, y] = centreDuPays(d);
       return `translate(${x + 12},${y - 9}) rotate(-8)`; // un peu à côté du tampon du passeport
     });
   // Le cercle tracé à la main
@@ -466,7 +474,7 @@ function tracerTrajet(d) {
 
     // Point d'arrivée : le centre du pays, en tenant compte du zoom actuel
     const transformation = d3.zoomTransform(elementSvg);
-    const [cx, cy] = transformation.apply(chemin.centroid(d));
+    const [cx, cy] = transformation.apply(centreDuPays(d));
     const point = elementSvg.createSVGPoint();
     point.x = cx;
     point.y = cy;
@@ -831,7 +839,8 @@ function pageCouverture(r, presentation = false) {
   }
   page.append(photo);
 
-  page.append(el("p", "page-couv__etudiant", trad(cleAvecElision("carnet.recetteDe", r.etudiant), { nom: r.etudiant })));
+  // Une recette sans prénom n'affiche pas la ligne « Recette de… »
+  if (r.etudiant) page.append(el("p", "page-couv__etudiant", trad(cleAvecElision("carnet.recetteDe", r.etudiant), { nom: r.etudiant })));
 
   // Les étiquettes : la valeur de recettes.js reste en français, on affiche sa traduction
   const tags = [valeurTraduite("categorie", r.categorie), valeurTraduite("gout", r.gout)];
@@ -870,9 +879,12 @@ function pageCouverturePays() {
   page.append(photo);
 
   // Les prénoms des étudiant·es (sans doublon)
-  const prenoms = [...new Set(recettesOuvertes.map((r) => r.etudiant))];
+  const prenoms = [...new Set(recettesOuvertes.map((r) => r.etudiant).filter(Boolean))];
   const noms = prenoms.join(" & ");
-  page.append(el("p", "page-couv__etudiant", trad(cleAvecElision("carnet.recettesDe", noms), { nom: noms })));
+  // (seulement si TOUTES les recettes du pays ont été données par quelqu'un)
+  if (recettesOuvertes.every((r) => r.etudiant)) {
+    page.append(el("p", "page-couv__etudiant", trad(cleAvecElision("carnet.recettesDe", noms), { nom: noms })));
+  }
   page.append(el("p", "page-couv__infos", trad("carnet.voirMenu")));
   return page;
 }
@@ -911,11 +923,13 @@ function pageSommaire() {
       ligne.dataset.action = "aller";               // un clic → la recette
       ligne.dataset.page = premierePageDe(r);
       ligne.setAttribute("aria-label", trad("carnet.allerRecette", { plat }));
-      ligne.append(
-        el("span", "menu-carnet__nom", plat),
-        el("span", "menu-carnet__points"),          // les pointillés, comme sur un vrai menu
-        el("span", "menu-carnet__etudiant", r.etudiant)
-      );
+      ligne.append(el("span", "menu-carnet__nom", plat));
+      if (r.etudiant) {
+        ligne.append(
+          el("span", "menu-carnet__points"),        // les pointillés, comme sur un vrai menu
+          el("span", "menu-carnet__etudiant", r.etudiant)
+        );
+      }
       const traduction = enLangue(r.platTraduction);
       if (traduction) ligne.append(el("span", "menu-carnet__traduction", traduction));
       menu.append(ligne);
@@ -1060,8 +1074,9 @@ function pageConseils() {
   cote.append(timbre, cachet);
 
   // La signature : le ou les prénoms des étudiant·es du pays
-  const prenoms = [...new Set(recettesOuvertes.map((r) => r.etudiant))].join(" & ");
-  carte.append(liste, cote, el("p", "carte-postale__signature", `— ${prenoms}`));
+  const prenoms = [...new Set(recettesOuvertes.map((r) => r.etudiant).filter(Boolean))].join(" & ");
+  carte.append(liste, cote);
+  if (prenoms) carte.append(el("p", "carte-postale__signature", `— ${prenoms}`));
   page.append(carte);
   return page;
 }

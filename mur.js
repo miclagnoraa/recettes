@@ -165,8 +165,9 @@
   }
 
   // ★ Un·e étudiant·e = UN polaroid : on regroupe ses recettes (même prénom, même pays)
+  // (les recettes sans prénom n'ont pas de polaroid)
   const ETUDIANTS = [];
-  RECETTES.forEach((recette) => {
+  RECETTES.filter((recette) => recette.etudiant).forEach((recette) => {
     const cle = `${recette.code}|${recette.etudiant}`;
     let etudiant = ETUDIANTS.find((e) => e.cle === cle);
     if (!etudiant) {

@@ -255,7 +255,7 @@
     const nouvelles = marques.enter().append("g")
       .attr("class", "marque")
       .attr("transform", (d) => {
-        const [x, y] = chemin.centroid(d);
+        const [x, y] = centreDuPays(d);
         return `translate(${x},${y}) rotate(-12)`;
       });
     nouvelles.append("circle").attr("r", 7);

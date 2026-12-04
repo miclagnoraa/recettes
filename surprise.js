@@ -100,7 +100,7 @@
   /* ---------- 3. ZOOMER VERS LE PAYS ---------- */
 
   function zoomerVers(d) {
-    const [x, y] = chemin.centroid(d);
+    const [x, y] = centreDuPays(d);
     const k = 3;
     const transformation = d3.zoomIdentity
       .translate(LARGEUR / 2, HAUTEUR / 2)

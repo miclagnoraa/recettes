@@ -40,7 +40,10 @@
    DANS CHAQUE RECETTE :
    - plat           : le nom ORIGINAL du plat, dans sa langue (ne se traduit pas)
                       (+ platTraduction : la petite traduction écrite dessous)
-   - etudiant       : le prénom ; ville : la ville ("" si pas précisée)
+   - etudiant       : le prénom de la personne qui a donné la recette
+                      ("" = personne : pas de « Recette de… » ni de polaroid sur le mur)
+   - ville          : la ville ("" si pas précisée). Si c'est une région (Provence),
+                      ajouter villeRegion: true (le quiz ne la prendra pas pour une ville)
      (ville peut s'écrire dans les 3 langues quand son nom change :
       { fr: "Thessalonique", en: "Thessaloniki", es: "Tesalónica" })
    - categorie      : entrée, plat ou dessert
@@ -1018,6 +1021,481 @@ const PAYS = [
           es: [
             "«Sarma» viene del verbo turco «sarmak», que significa «envolver». Hay platos muy parecidos en los Balcanes, en Oriente Próximo y alrededor del Mediterráneo: la huella de siglos de intercambios entre las culturas del antiguo Imperio otomano.",
             "En Turquía hay dos versiones muy populares: la «zeytinyağlı sarma», con arroz, hierbas y aceite de oliva, que se sirve fría (la de esta receta); y la «etli sarma», con carne picada y arroz, que se sirve caliente."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- FRANCE ---------------------- */
+  {
+    code: "250",
+    pays: { fr: "France", en: "France", es: "Francia" },
+    couleur: "bleu-egeen",
+    bonjour: "Bonjour !",
+    bonjourPrononciation: "",
+    conseils: {
+      fr: [
+        "Près de Marseille, va marcher dans les calanques tôt le matin, avec de l'eau et de bonnes chaussures. L'été, l'accès à la calanque de Sugiton se réserve en ligne : c'est gratuit.",
+        "Dis toujours « bonjour » en entrant dans une boutique, avant même de poser ta question : c'est le petit mot magique qui change tout l'accueil !",
+        "Tu as moins de 26 ans et tu habites dans l'Union européenne ? Les musées nationaux, comme le Louvre, sont gratuits pour toi : garde ta carte d'identité sur toi."
+      ],
+      en: [
+        "Near Marseille, go hiking in the calanques early in the morning, with water and good shoes. In summer, you have to book online to visit the Sugiton calanque: it's free.",
+        "Always say “bonjour” when you walk into a shop, before you even ask your question: it's the little magic word that changes the whole welcome!",
+        "Are you under 26 and living in the European Union? National museums such as the Louvre are free for you: keep your ID with you."
+      ],
+      es: [
+        "Cerca de Marsella, sal a caminar por las calanques temprano, con agua y buen calzado. En verano, el acceso a la calanque de Sugiton se reserva en línea: es gratis.",
+        "Di siempre «bonjour» al entrar en una tienda, incluso antes de hacer tu pregunta: ¡es la palabra mágica que lo cambia todo!",
+        "¿Tienes menos de 26 años y vives en la Unión Europea? Los museos nacionales, como el Louvre, son gratis para ti: lleva tu documento de identidad."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Soupe au pistou ----- */
+      {
+        plat: "Soupe au pistou",
+        platTraduction: { fr: "", en: "vegetable soup with basil and garlic", es: "sopa de verduras con albahaca y ajo" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "1 h 45", en: "1 hr 45 min", es: "1 h 45 min" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "Gilbert",
+        ville: "Provence",
+        villeRegion: true,
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["haricots rouges", "tomate", "pomme de terre", "pâtes", "basilic", "olive", "fromage"],
+
+        personnes: 6,
+        ingredients: [
+          { titre: { fr: "Pour la soupe", en: "For the soup", es: "Para la sopa" } },
+          { quantite: 250, unite: "g", nom: { fr: "haricots blancs frais écossés", en: "fresh shelled white beans", es: "alubias blancas frescas desgranadas" } },
+          { quantite: 250, unite: "g", nom: { fr: "haricots rouges frais écossés", en: "fresh shelled red beans", es: "alubias rojas frescas desgranadas" } },
+          { quantite: 250, unite: "g", nom: { fr: "haricots verts plats", en: "flat green beans", es: "judías verdes planas" } },
+          { quantite: 300, unite: "g", nom: { fr: "pommes de terre", en: "potatoes", es: "patatas" } },
+          { quantite: 2, unite: "", nom: { fr: "courgettes", en: "courgettes", es: "calabacines" } },
+          { quantite: 2, unite: "", nom: { fr: "carottes", en: "carrots", es: "zanahorias" } },
+          { quantite: 3, unite: "", nom: { fr: "tomates", en: "tomatoes", es: "tomates" } },
+          { quantite: 1, unite: "", nom: { fr: "oignon", en: "onion", es: "cebolla" } },
+          { quantite: 2.5, unite: "l", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 150, unite: "g", nom: { fr: "petites pâtes (coudes ou coquillettes)", en: "small pasta (elbows or shells)", es: "pasta pequeña (coditos o conchitas)" } },
+          { quantite: null, unite: "", nom: { fr: "sel et poivre", en: "salt and pepper", es: "sal y pimienta" } },
+          { titre: { fr: "Pour le pistou", en: "For the pistou", es: "Para el pistou" } },
+          { quantite: 4, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 1, unite: "", nom: { fr: "gros bouquet de basilic", en: "large bunch of basil", es: "manojo grande de albahaca" } },
+          { quantite: 100, unite: "g", nom: { fr: "parmesan râpé", en: "grated Parmesan", es: "parmesano rallado" } },
+          { quantite: 100, unite: "ml", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } }
+        ],
+        etapes: {
+          fr: [
+            "Coupe l'oignon, les carottes, les courgettes, les pommes de terre et les tomates en petits dés, et les haricots verts en tronçons.",
+            "Mets l'eau, les haricots blancs et rouges, l'oignon et les carottes dans une grande marmite. Fais cuire 30 minutes à petits bouillons.",
+            "Ajoute tous les autres légumes et le sel, puis laisse cuire encore 30 minutes.",
+            "Verse les pâtes et poursuis la cuisson 10 à 12 minutes : la soupe doit être bien épaisse.",
+            "Pendant ce temps, pile l'ail et le basilic au mortier, ajoute le parmesan, puis l'huile petit à petit.",
+            "Hors du feu, sers la soupe et laisse chacun ajouter une cuillerée de pistou dans son assiette. Ne fais jamais bouillir le pistou : il perdrait son parfum."
+          ],
+          en: [
+            "Dice the onion, carrots, courgettes, potatoes and tomatoes, and cut the green beans into short pieces.",
+            "Put the water, white and red beans, onion and carrots in a large pot. Simmer for 30 minutes.",
+            "Add all the other vegetables and the salt, then cook for another 30 minutes.",
+            "Add the pasta and cook for another 10 to 12 minutes: the soup should be nice and thick.",
+            "Meanwhile, pound the garlic and basil in a mortar, add the Parmesan, then the oil little by little.",
+            "Off the heat, serve the soup and let everyone stir a spoonful of pistou into their bowl. Never boil the pistou: it would lose its fragrance."
+          ],
+          es: [
+            "Corta la cebolla, las zanahorias, los calabacines, las patatas y los tomates en daditos, y las judías verdes en trozos.",
+            "Pon el agua, las alubias blancas y rojas, la cebolla y las zanahorias en una olla grande. Cuece 30 minutos a fuego suave.",
+            "Añade las demás verduras y la sal, y deja cocer otros 30 minutos.",
+            "Echa la pasta y cuece de 10 a 12 minutos más: la sopa debe quedar bien espesa.",
+            "Mientras tanto, maja el ajo y la albahaca en un mortero, añade el parmesano y luego el aceite poco a poco.",
+            "Fuera del fuego, sirve la sopa y deja que cada uno añada una cucharada de pistou a su plato. Nunca hiervas el pistou: perdería su aroma."
+          ]
+        },
+        occasions: {
+          fr: "C'est la grande soupe de l'été, quand les haricots frais et le basilic arrivent au marché. On la prépare dans une énorme marmite pour toute la famille, et elle est encore meilleure tiède, ou le lendemain.",
+          en: "It's the great summer soup, when fresh beans and basil reach the market. People make it in a huge pot for the whole family, and it's even better lukewarm, or the next day.",
+          es: "Es la gran sopa del verano, cuando llegan al mercado las alubias frescas y la albahaca. Se prepara en una olla enorme para toda la familia, y está aún más rica templada, o al día siguiente."
+        },
+        funFacts: {
+          fr: [
+            "« Pistou » vient du mot provençal qui veut dire « pilé » : c'est le cousin du pesto de Gênes, mais sans pignons de pin.",
+            "L'été, beaucoup de villages organisent une grande soupe au pistou sur la place : on s'assoit à de longues tables, et on apporte souvent sa propre assiette et ses couverts."
+          ],
+          en: [
+            "“Pistou” comes from the Provençal word for “pounded”: it's a cousin of Genoese pesto, but without pine nuts.",
+            "In summer, many villages hold a big pistou soup evening in the square: everyone sits at long tables, often bringing their own bowl and cutlery."
+          ],
+          es: [
+            "«Pistou» viene de la palabra provenzal que significa «majado»: es primo del pesto de Génova, pero sin piñones.",
+            "En verano, muchos pueblos organizan una gran sopa de pistou en la plaza: todos se sientan en largas mesas y a menudo llevan su propio plato y sus cubiertos."
+          ]
+        }
+      },
+
+      /* ----- Grand aïoli ----- */
+      {
+        plat: "Grand aïoli",
+        platTraduction: { fr: "", en: "salt cod and vegetables with garlic sauce", es: "bacalao y verduras con salsa de ajo" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: {
+          fr: "1 h 30 (+ 24 h de dessalage de la morue)",
+          en: "1 hr 30 min (+ 24 hr to desalt the cod)",
+          es: "1 h 30 min (+ 24 h para desalar el bacalao)"
+        },
+        difficulte: "intermédiaire",
+        photo: "",
+
+        etudiant: "Gilbert",
+        ville: "Provence",
+        villeRegion: true,
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["poisson", "pomme de terre", "œuf", "olive", "citron"],
+
+        personnes: 6,
+        ingredients: [
+          { titre: { fr: "Pour le plat", en: "For the platter", es: "Para la fuente" } },
+          { quantite: 900, unite: "g", nom: { fr: "morue salée", en: "salt cod", es: "bacalao salado" } },
+          { quantite: 500, unite: "g", nom: { fr: "bulots cuits", en: "cooked whelks", es: "buccinos cocidos (caracoles de mar)" } },
+          { quantite: 900, unite: "g", nom: { fr: "pommes de terre", en: "potatoes", es: "patatas" } },
+          { quantite: 6, unite: "", nom: { fr: "carottes", en: "carrots", es: "zanahorias" } },
+          { quantite: 500, unite: "g", nom: { fr: "haricots verts", en: "green beans", es: "judías verdes" } },
+          { quantite: 1, unite: "", nom: { fr: "chou-fleur", en: "cauliflower", es: "coliflor" } },
+          { quantite: 6, unite: "", nom: { fr: "œufs", en: "eggs", es: "huevos" } },
+          { titre: { fr: "Pour la sauce aïoli", en: "For the aïoli sauce", es: "Para la salsa alioli" } },
+          { quantite: 6, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 2, unite: "", nom: { fr: "jaunes d'œufs", en: "egg yolks", es: "yemas de huevo" } },
+          { quantite: 400, unite: "ml", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
+          { quantite: 0.5, unite: "", nom: { fr: "citron", en: "lemon", es: "limón" } },
+          { quantite: null, unite: "", nom: { fr: "sel", en: "salt", es: "sal" } }
+        ],
+        etapes: {
+          fr: [
+            "La veille, mets la morue à dessaler dans un grand saladier d'eau froide au réfrigérateur, et change l'eau 4 ou 5 fois.",
+            "Fais cuire les légumes séparément à l'eau salée : 20 minutes pour les pommes de terre, 15 pour les carottes et le chou-fleur, 8 pour les haricots verts.",
+            "Fais durcir les œufs 10 minutes. Couvre la morue d'eau froide, chauffe doucement et laisse-la pocher 8 à 10 minutes sans faire bouillir.",
+            "Pour la sauce, pile l'ail avec une pincée de sel jusqu'à obtenir une pâte, puis mélange-la avec les jaunes d'œufs.",
+            "Ajoute l'huile en filet très fin, sans cesser de tourner, jusqu'à ce que la sauce soit bien ferme. Termine par le jus de citron.",
+            "Dispose la morue au centre d'un grand plat, entourée des légumes, des œufs et des bulots. Sers tiède, avec l'aïoli au milieu de la table."
+          ],
+          en: [
+            "The day before, leave the cod to desalt in a large bowl of cold water in the fridge, changing the water 4 or 5 times.",
+            "Boil the vegetables separately in salted water: 20 minutes for the potatoes, 15 for the carrots and cauliflower, 8 for the green beans.",
+            "Hard-boil the eggs for 10 minutes. Cover the cod with cold water, heat gently and poach for 8 to 10 minutes without letting it boil.",
+            "For the sauce, pound the garlic with a pinch of salt to a paste, then mix it with the egg yolks.",
+            "Add the oil in a very thin stream, stirring all the time, until the sauce is nice and firm. Finish with the lemon juice.",
+            "Arrange the cod in the middle of a large platter, surrounded by the vegetables, eggs and whelks. Serve warm, with the aïoli in the middle of the table."
+          ],
+          es: [
+            "La víspera, pon el bacalao a desalar en un bol grande de agua fría en la nevera y cambia el agua 4 o 5 veces.",
+            "Cuece las verduras por separado en agua con sal: 20 minutos las patatas, 15 las zanahorias y la coliflor, 8 las judías verdes.",
+            "Cuece los huevos 10 minutos. Cubre el bacalao con agua fría, calienta suavemente y escálfalo de 8 a 10 minutos sin que hierva.",
+            "Para la salsa, maja el ajo con una pizca de sal hasta obtener una pasta y mézclala con las yemas.",
+            "Añade el aceite en un hilo muy fino, sin dejar de remover, hasta que la salsa esté bien firme. Termina con el zumo de limón.",
+            "Coloca el bacalao en el centro de una fuente grande, rodeado de las verduras, los huevos y los buccinos. Sirve templado, con el alioli en medio de la mesa."
+          ]
+        },
+        occasions: {
+          fr: "C'est le repas du Vendredi saint, quand on ne mange pas de viande. On le retrouve aussi l'été, partagé par tout le village sur la place à la fin de la fête votive.",
+          en: "It's the Good Friday meal, when people don't eat meat. It also appears in summer, shared by the whole village in the square at the end of the local festival.",
+          es: "Es la comida del Viernes Santo, cuando no se come carne. También aparece en verano, compartida por todo el pueblo en la plaza al final de las fiestas."
+        },
+        funFacts: {
+          fr: [
+            "Le nom vient de deux mots provençaux, « ai » (ail) et « òli » (huile) : le mot désigne à la fois la sauce et tout le plat.",
+            "L'écrivain Frédéric Mistral, prix Nobel de littérature, aimait tellement ce plat qu'il a donné son nom à un journal en provençal : « L'Aiòli », créé en 1891."
+          ],
+          en: [
+            "The name comes from two Provençal words, “ai” (garlic) and “òli” (oil): it means both the sauce and the whole dish.",
+            "The writer Frédéric Mistral, winner of the Nobel Prize in Literature, loved this dish so much that he named a Provençal-language newspaper after it: “L'Aiòli”, founded in 1891."
+          ],
+          es: [
+            "El nombre viene de dos palabras provenzales, «ai» (ajo) y «òli» (aceite): designa a la vez la salsa y el plato entero.",
+            "Al escritor Frédéric Mistral, premio Nobel de Literatura, le gustaba tanto este plato que le puso su nombre a un periódico en provenzal: «L'Aiòli», creado en 1891."
+          ]
+        }
+      },
+
+      /* ----- Bouillabaisse ----- */
+      {
+        plat: "Bouillabaisse",
+        platTraduction: { fr: "", en: "Marseille fish stew", es: "guiso marsellés de pescado" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: { fr: "2 h", en: "2 hr", es: "2 h" },
+        difficulte: "difficile",
+        photo: "",
+
+        etudiant: "Gilbert",
+        ville: "Provence",
+        villeRegion: true,
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["poisson", "tomate", "pomme de terre", "oignon", "olive", "piment", "œuf"],
+
+        personnes: 6,
+        ingredients: [
+          { titre: { fr: "Pour le bouillon et les poissons", en: "For the broth and the fish", es: "Para el caldo y los pescados" } },
+          { quantite: 1000, unite: "g", nom: { fr: "petits poissons de roche (pour le bouillon)", en: "small rockfish (for the broth)", es: "pescaditos de roca (para el caldo)" } },
+          { quantite: 2000, unite: "g", nom: { fr: "poissons entiers vidés, au moins 4 sortes (rascasse, vive, saint-pierre, congre, grondin…)", en: "whole gutted fish, at least 4 kinds (scorpion fish, weever, John Dory, conger, gurnard…)", es: "pescados enteros limpios, al menos 4 tipos (cabracho, araña, gallo de San Pedro, congrio, rubio…)" } },
+          { quantite: 1000, unite: "g", nom: { fr: "pommes de terre", en: "potatoes", es: "patatas" } },
+          { quantite: 4, unite: "", nom: { fr: "tomates", en: "tomatoes", es: "tomates" } },
+          { quantite: 2, unite: "", nom: { fr: "oignons", en: "onions", es: "cebollas" } },
+          { quantite: 6, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 1, unite: "", nom: { fr: "bulbe de fenouil", en: "fennel bulb", es: "bulbo de hinojo" } },
+          { quantite: 1, unite: "", nom: { fr: "zeste d'orange", en: "strip of orange zest", es: "tira de piel de naranja" } },
+          { quantite: 100, unite: "ml", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
+          { quantite: 2.5, unite: "l", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 2, unite: "", nom: { fr: "doses de safran", en: "sachets of saffron", es: "sobres de azafrán" } },
+          { quantite: null, unite: "", nom: { fr: "sel et poivre", en: "salt and pepper", es: "sal y pimienta" } },
+          { titre: { fr: "Pour la rouille et les croûtons", en: "For the rouille and the croutons", es: "Para la rouille y el pan tostado" } },
+          { quantite: 2, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 1, unite: "", nom: { fr: "petit piment rouge", en: "small red chilli", es: "guindilla roja pequeña" } },
+          { quantite: 1, unite: "", nom: { fr: "jaune d'œuf", en: "egg yolk", es: "yema de huevo" } },
+          { quantite: 200, unite: "ml", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
+          { quantite: 1, unite: "", nom: { fr: "baguette", en: "baguette", es: "barra de pan" } }
+        ],
+        etapes: {
+          fr: [
+            "Fais revenir les oignons, l'ail, le fenouil et les tomates coupés dans l'huile d'olive. Ajoute les petits poissons de roche et remue 10 minutes.",
+            "Verse l'eau, ajoute le zeste d'orange, le sel et le poivre, et laisse bouillir 30 minutes. Passe ce bouillon en écrasant bien, pour ne garder que le liquide.",
+            "Remets le bouillon dans la marmite avec le safran et les pommes de terre en grosses rondelles. Fais cuire 10 minutes à gros bouillons.",
+            "Ajoute les poissons à chair ferme (congre, rascasse), puis, 5 minutes après, les plus fragiles (saint-pierre, grondin). Laisse encore 8 minutes.",
+            "Pour la rouille, pile l'ail et le piment, ajoute le jaune d'œuf, puis monte la sauce avec l'huile versée en filet. Fais griller des tranches de baguette.",
+            "Sers dans deux plats : le bouillon avec les croûtons et la rouille d'un côté, les poissons et les pommes de terre de l'autre."
+          ],
+          en: [
+            "Fry the chopped onions, garlic, fennel and tomatoes in the olive oil. Add the small rockfish and stir for 10 minutes.",
+            "Pour in the water, add the orange zest, salt and pepper, and boil for 30 minutes. Strain the broth, pressing well, to keep only the liquid.",
+            "Return the broth to the pot with the saffron and the thickly sliced potatoes. Boil hard for 10 minutes.",
+            "Add the firm-fleshed fish (conger, scorpion fish), then 5 minutes later the more delicate ones (John Dory, gurnard). Cook for another 8 minutes.",
+            "For the rouille, pound the garlic and chilli, add the egg yolk, then whisk in the oil in a thin stream. Toast slices of baguette.",
+            "Serve in two dishes: the broth with the croutons and rouille in one, the fish and potatoes in the other."
+          ],
+          es: [
+            "Sofríe las cebollas, el ajo, el hinojo y los tomates troceados en el aceite. Añade los pescaditos de roca y remueve 10 minutos.",
+            "Vierte el agua, añade la piel de naranja, la sal y la pimienta, y hierve 30 minutos. Cuela el caldo apretando bien para quedarte solo con el líquido.",
+            "Vuelve a poner el caldo en la olla con el azafrán y las patatas en rodajas gruesas. Cuece 10 minutos a fuego fuerte.",
+            "Añade los pescados de carne firme (congrio, cabracho) y, 5 minutos después, los más delicados (gallo de San Pedro, rubio). Deja 8 minutos más.",
+            "Para la rouille, maja el ajo y la guindilla, añade la yema y monta la salsa con el aceite en un hilo. Tuesta rebanadas de pan.",
+            "Sirve en dos fuentes: el caldo con el pan y la rouille por un lado, los pescados y las patatas por otro."
+          ]
+        },
+        occasions: {
+          fr: "On la prépare pour les grands repas entre amis ou en famille, au retour du marché aux poissons. C'est un plat qui ne se fait jamais pour deux : il faut une grande tablée !",
+          en: "It's made for big meals with friends or family, straight from the fish market. You never make it for two: you need a big table of guests!",
+          es: "Se prepara para las grandes comidas con amigos o en familia, al volver del mercado de pescado. Nunca se hace para dos: ¡hace falta una mesa llena!"
+        },
+        funFacts: {
+          fr: [
+            "Le nom vient du provençal et raconte la recette : « quand ça bout, on baisse » le feu. À l'origine, c'était le repas des pêcheurs, avec les poissons qu'ils n'arrivaient pas à vendre.",
+            "En 1980, des restaurateurs de Marseille ont écrit une charte pour défendre la vraie recette : il faut au moins quatre poissons différents, découpés devant les clients."
+          ],
+          en: [
+            "The name comes from Provençal and tells you the recipe: “when it boils, lower” the heat. It began as a fishermen's meal, made with the fish they couldn't sell.",
+            "In 1980, restaurant owners in Marseille wrote a charter to protect the real recipe: it takes at least four different fish, cut up in front of the guests."
+          ],
+          es: [
+            "El nombre viene del provenzal y cuenta la receta: «cuando hierve, baja» el fuego. Al principio era la comida de los pescadores, hecha con el pescado que no conseguían vender.",
+            "En 1980, unos restauradores de Marsella escribieron una carta para defender la receta auténtica: hacen falta al menos cuatro pescados distintos, cortados delante de los clientes."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- INDONÉSIE ---------------------- */
+  {
+    code: "360",
+    pays: { fr: "Indonésie", en: "Indonesia", es: "Indonesia" },
+    couleur: "olive",
+    bonjour: "Selamat siang!",
+    bonjourPrononciation: "",
+    conseils: {
+      fr: [
+        "Visite les temples de Prambanan, près de Yogyakarta, en fin d'après-midi : les tours de pierre prennent une couleur dorée au coucher du soleil.",
+        "Donne, reçois et mange toujours avec la main droite : la gauche est considérée comme impolie. Et on enlève ses chaussures avant d'entrer chez quelqu'un.",
+        "Pour Java et Bali, pars plutôt entre mai et septembre, pendant la saison sèche. Évite la semaine de Lebaran : des millions de personnes rentrent dans leur famille et les transports sont pleins."
+      ],
+      en: [
+        "Visit the Prambanan temples, near Yogyakarta, in the late afternoon: the stone towers turn golden at sunset.",
+        "Always give, receive and eat with your right hand: the left one is considered rude. And take off your shoes before entering someone's home.",
+        "For Java and Bali, go between May and September, in the dry season. Avoid the week of Lebaran: millions of people travel home to their families and transport is packed."
+      ],
+      es: [
+        "Visita los templos de Prambanan, cerca de Yogyakarta, al final de la tarde: las torres de piedra se vuelven doradas al atardecer.",
+        "Da, recibe y come siempre con la mano derecha: la izquierda se considera de mala educación. Y quítate los zapatos antes de entrar en casa de alguien.",
+        "Para Java y Bali, ve mejor entre mayo y septiembre, en la estación seca. Evita la semana de Lebaran: millones de personas vuelven con su familia y los transportes van llenos."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Biji ketapang ----- */
+      {
+        plat: "Biji ketapang",
+        platTraduction: { fr: "biscuits croquants à la noix de coco", en: "crunchy coconut biscuits", es: "galletitas crujientes de coco" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "1 h à 1 h 15", en: "1 hr to 1 hr 15 min", es: "De 1 h a 1 h 15 min" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "Yanti",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["farine", "œuf"],
+
+        personnes: 8,
+        ingredients: [
+          { quantite: 500, unite: "g", nom: { fr: "farine de blé", en: "wheat flour", es: "harina de trigo" } },
+          { quantite: 125, unite: "g", nom: { fr: "noix de coco râpée", en: "desiccated coconut", es: "coco rallado" } },
+          { quantite: 125, unite: "g", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 125, unite: "g", nom: { fr: "beurre ou margarine fondu", en: "melted butter or margarine", es: "mantequilla o margarina derretida" } },
+          { quantite: 1, unite: "", nom: { fr: "œuf", en: "egg", es: "huevo" } },
+          { quantite: 160, unite: "ml", nom: { fr: "lait de coco", en: "coconut milk", es: "leche de coco" } },
+          { quantite: 0.5, unite: "c. à c.", nom: { fr: "extrait de vanille", en: "vanilla extract", es: "extracto de vainilla" } },
+          { quantite: 1, unite: "pincée", nom: { fr: "sel", en: "salt", es: "sal" } },
+          { quantite: 1, unite: "l", nom: { fr: "huile pour la friture", en: "oil for frying", es: "aceite para freír" } }
+        ],
+        etapes: {
+          fr: [
+            "Fais griller la noix de coco à sec dans une poêle, à feu doux, en remuant, jusqu'à ce qu'elle soit bien sèche et légèrement dorée.",
+            "Fouette l'œuf avec le sucre, puis ajoute le beurre fondu tiédi, la vanille et le sel.",
+            "Ajoute la farine et la noix de coco, puis le lait de coco petit à petit : la pâte doit être souple, mais ne pas coller.",
+            "Roule la pâte en longs boudins de la grosseur d'un doigt, puis coupe-les en biais tous les centimètres pour former de petites graines.",
+            "Fais-les frire par petites quantités dans l'huile à feu moyen-doux, en remuant, jusqu'à ce qu'elles soient dorées partout.",
+            "Égoutte-les sur du papier absorbant. Une fois froides et croquantes, garde-les dans un bocal bien fermé."
+          ],
+          en: [
+            "Toast the coconut in a dry pan over a low heat, stirring, until very dry and lightly golden.",
+            "Whisk the egg with the sugar, then add the cooled melted butter, the vanilla and the salt.",
+            "Add the flour and coconut, then the coconut milk little by little: the dough should be soft but not sticky.",
+            "Roll the dough into long ropes as thick as a finger, then cut them diagonally every centimetre to make little seed shapes.",
+            "Fry them in small batches in the oil over a medium-low heat, stirring, until golden all over.",
+            "Drain them on kitchen paper. Once cold and crunchy, keep them in a tightly closed jar."
+          ],
+          es: [
+            "Tuesta el coco en una sartén sin grasa, a fuego suave y removiendo, hasta que esté muy seco y ligeramente dorado.",
+            "Bate el huevo con el azúcar y añade la mantequilla derretida templada, la vainilla y la sal.",
+            "Añade la harina y el coco, y luego la leche de coco poco a poco: la masa debe quedar blanda, pero no pegarse.",
+            "Haz cilindros largos del grosor de un dedo y córtalos en diagonal cada centímetro para formar pequeñas semillas.",
+            "Fríelas en pequeñas tandas en el aceite a fuego medio-bajo, removiendo, hasta que estén doradas por todos lados.",
+            "Escúrrelas sobre papel absorbente. Cuando estén frías y crujientes, guárdalas en un bote bien cerrado."
+          ]
+        },
+        occasions: {
+          fr: "On les mange pour l'Aïd el-Fitr, appelé Lebaran, la grande fête qui marque la fin du ramadan. Chaque maison remplit des bocaux de biscuits, pour accueillir la famille et les voisins qui passent les uns après les autres.",
+          en: "People eat them for Eid al-Fitr, called Lebaran, the great celebration that marks the end of Ramadan. Every home fills jars with biscuits to welcome the relatives and neighbours who drop by one after another.",
+          es: "Se comen en el Eid al-Fitr, llamado Lebaran, la gran fiesta que marca el final del ramadán. Cada casa llena botes de galletas para recibir a la familia y a los vecinos que van pasando uno tras otro."
+        },
+        funFacts: {
+          fr: [
+            "Elles tiennent leur nom du ketapang, l'amandier tropical : on les découpe pour qu'elles ressemblent à ses graines. C'est une spécialité des Betawi, les habitants d'origine de Jakarta.",
+            "Pour Lebaran, des millions de personnes font le « mudik », le voyage de retour vers leur village. On se demande pardon pour les erreurs de l'année, puis on ouvre les bocaux de biscuits !"
+          ],
+          en: [
+            "They're named after the ketapang, the tropical almond tree: they're cut to look like its seeds. They're a speciality of the Betawi, the original inhabitants of Jakarta.",
+            "For Lebaran, millions of people make the “mudik”, the journey back to their home village. Everyone asks forgiveness for the year's mistakes, then the biscuit jars are opened!"
+          ],
+          es: [
+            "Deben su nombre al ketapang, el almendro tropical: se cortan para que parezcan sus semillas. Son una especialidad de los betawi, los habitantes originarios de Yakarta.",
+            "Para Lebaran, millones de personas hacen el «mudik», el viaje de vuelta a su pueblo. Todos se piden perdón por los errores del año, ¡y luego se abren los botes de galletas!"
+          ]
+        }
+      },
+
+      /* ----- Tinutuan ----- */
+      {
+        plat: "Tinutuan",
+        platTraduction: { fr: "bouillie de riz aux légumes de Manado", en: "Manado rice porridge with vegetables", es: "gachas de arroz con verduras de Manado" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "1 h", en: "1 hr", es: "1 h" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["riz", "basilic", "piment"],
+
+        personnes: 4,
+        ingredients: [
+          { quantite: 150, unite: "g", nom: { fr: "riz", en: "rice", es: "arroz" } },
+          { quantite: 1.25, unite: "l", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 1, unite: "", nom: { fr: "tige de citronnelle écrasée", en: "crushed lemongrass stalk", es: "tallo de citronela machacado" } },
+          { quantite: 300, unite: "g", nom: { fr: "courge ou potiron", en: "squash or pumpkin", es: "calabaza" } },
+          { quantite: 200, unite: "g", nom: { fr: "patate douce", en: "sweet potato", es: "boniato" } },
+          { quantite: 150, unite: "g", nom: { fr: "maïs en grains", en: "sweetcorn kernels", es: "maíz en grano" } },
+          { quantite: 200, unite: "g", nom: { fr: "épinards frais", en: "fresh spinach", es: "espinacas frescas" } },
+          { quantite: 1, unite: "", nom: { fr: "petit bouquet de basilic", en: "small bunch of basil", es: "manojo pequeño de albahaca" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "sel", en: "salt", es: "sal" } },
+          { quantite: null, unite: "", nom: { fr: "piment frais, pour servir", en: "fresh chilli, to serve", es: "guindilla fresca, para servir" } }
+        ],
+        etapes: {
+          fr: [
+            "Rince le riz et mets-le dans une grande casserole avec l'eau et la citronnelle. Fais cuire 20 minutes à feu doux, en remuant souvent.",
+            "Épluche la courge et la patate douce, et coupe-les en petits dés.",
+            "Ajoute la courge, la patate douce et le maïs. Laisse cuire 25 minutes : la courge doit fondre et colorer la bouillie en jaune.",
+            "Sale, retire la citronnelle, puis ajoute les épinards et le basilic. Remue 2 minutes, juste le temps qu'ils tombent.",
+            "Sers brûlant, avec du piment frais haché pour ceux qui aiment."
+          ],
+          en: [
+            "Rinse the rice and put it in a large saucepan with the water and lemongrass. Cook gently for 20 minutes, stirring often.",
+            "Peel the squash and sweet potato and cut them into small dice.",
+            "Add the squash, sweet potato and corn. Cook for 25 minutes: the squash should melt and turn the porridge yellow.",
+            "Add the salt, remove the lemongrass, then add the spinach and basil. Stir for 2 minutes, just until wilted.",
+            "Serve piping hot, with chopped fresh chilli for those who like it."
+          ],
+          es: [
+            "Enjuaga el arroz y ponlo en una cazuela grande con el agua y la citronela. Cuece 20 minutos a fuego suave, removiendo a menudo.",
+            "Pela la calabaza y el boniato y córtalos en daditos.",
+            "Añade la calabaza, el boniato y el maíz. Deja cocer 25 minutos: la calabaza debe deshacerse y teñir las gachas de amarillo.",
+            "Sala, retira la citronela y añade las espinacas y la albahaca. Remueve 2 minutos, solo hasta que se ablanden.",
+            "Sirve muy caliente, con guindilla fresca picada para quien quiera."
+          ]
+        },
+        occasions: {
+          fr: "On le mange surtout le matin, en famille ou dans les petits restaurants de quartier, souvent avec une sauce pimentée et du poisson salé à côté.",
+          en: "People mostly eat it in the morning, with the family or in small local eateries, often with a chilli sauce and salted fish on the side.",
+          es: "Se come sobre todo por la mañana, en familia o en los pequeños restaurantes de barrio, a menudo con una salsa picante y pescado salado al lado."
+        },
+        funFacts: {
+          fr: [
+            "C'est la fierté de Manado, une ville du nord de l'île de Sulawesi, qui a même choisi pour devise « la ville du tinutuan ».",
+            "Sans viande ni poisson dans la marmite, il convient à presque tout le monde : dans cette ville où vivent plusieurs religions, chacun peut s'asseoir à la même table."
+          ],
+          en: [
+            "It's the pride of Manado, a city in the north of Sulawesi island, which even chose “the city of tinutuan” as its motto.",
+            "With no meat or fish in the pot, it suits almost everyone: in a city that is home to several religions, everybody can sit at the same table."
+          ],
+          es: [
+            "Es el orgullo de Manado, una ciudad del norte de la isla de Célebes, que hasta eligió como lema «la ciudad del tinutuan».",
+            "Sin carne ni pescado en la olla, sirve para casi todo el mundo: en una ciudad donde conviven varias religiones, todos pueden sentarse a la misma mesa."
           ]
         }
       }

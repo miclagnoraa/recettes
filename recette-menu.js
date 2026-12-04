@@ -132,7 +132,7 @@
       // Le verso. "phrase" est facultatif dans recettes.js : sinon on prend les occasions.
       document.getElementById("cpm-plat").textContent = enLangue(recette.plat);
       document.getElementById("cpm-phrase").textContent = enLangue(recette.phrase) || enLangue(recette.occasions) || "";
-      document.getElementById("cpm-etudiant").textContent = `— ${recette.etudiant}`;
+      document.getElementById("cpm-etudiant").textContent = recette.etudiant ? `— ${recette.etudiant}` : "";
     }
     remplirCartePostale();
     document.addEventListener("langue-changee", remplirCartePostale);

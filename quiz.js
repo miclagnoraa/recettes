@@ -139,7 +139,7 @@
     },
 
     // La ville de l'étudiant·e
-    (r) => assezDePays && r.ville && r.etudiant && {
+    (r) => assezDePays && r.ville && !r.villeRegion && r.etudiant && {
       type: "ville",
       recette: r,
       texte: () => t("quiz.question.ville", { etudiant: r.etudiant, ville: enLangue(r.ville) }),
