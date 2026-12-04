@@ -586,15 +586,13 @@ body {
   rotate: -2deg;
 }
 .fleche-main {
-  width: 46px;
-  height: 32px;
+  width: 38px;
+  height: 42px;
   flex-shrink: 0;
   overflow: visible;
 }
-.fleche-main path {
-  fill: none;
-  stroke: var(--encre-nuit);
-  stroke-width: 2;
+.fleche-main path {          /* le trait et la pointe sont ceux de .fleche-entete */
+  stroke: var(--encre-sepia);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
