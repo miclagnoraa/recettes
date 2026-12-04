@@ -62,6 +62,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 /* LE FOND : une journée de voyage en descendant la page
@@ -70,7 +71,8 @@ body {
   margin: 0;
   position: relative;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: hidden;   /* pour les vieux navigateurs */
+  overflow-x: clip;     /* rien ne dépasse à droite : pas de bande beige sur téléphone */
   font-family: "Lora", Georgia, serif;
   color: var(--encre-sepia);
   line-height: 1.6;
@@ -3854,6 +3856,7 @@ body {
   position: relative;
   display: flow-root;
   background: #1E2A3A;
+  box-shadow: 0 2px 0 #1E2A3A;   /* déborde de 2px sur le pied de page : aucune ligne au raccord */
 }
 /* De toutes petites étoiles fixes, répétées sur tout le ciel */
 .etoiles--soir,
