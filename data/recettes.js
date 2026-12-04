@@ -1501,6 +1501,554 @@ const PAYS = [
       }
 
     ]
+  },
+
+  /* ---------------------- MADAGASCAR ---------------------- */
+  {
+    code: "450",
+    pays: { fr: "Madagascar", en: "Madagascar", es: "Madagascar" },
+    couleur: "bleu-egeen",
+    bonjour: "Manao ahoana!",
+    bonjourPrononciation: "manao aouna",
+    conseils: {
+      fr: [
+        "Près de Morondava, va voir l'allée des Baobabs au coucher du soleil : les arbres géants deviennent des ombres noires sur un ciel orange.",
+        "Avant de visiter un lieu ou une tombe, demande s'il y a un « fady » (un interdit local) : il peut concerner une couleur, un geste ou un aliment.",
+        "Voyage plutôt d'avril à octobre, à la saison sèche, et garde du temps : les routes sont lentes. Ici, on dit « mora mora », tout doucement !"
+      ],
+      en: [
+        "Near Morondava, go and see the Avenue of the Baobabs at sunset: the giant trees turn into black shadows against an orange sky.",
+        "Before visiting a place or a tomb, ask if there's a “fady” (a local taboo): it can be about a colour, a gesture or a food.",
+        "Travel between April and October, in the dry season, and allow plenty of time: the roads are slow. Here people say “mora mora”, nice and easy!"
+      ],
+      es: [
+        "Cerca de Morondava, ve a ver la Avenida de los Baobabs al atardecer: los árboles gigantes se vuelven sombras negras sobre un cielo naranja.",
+        "Antes de visitar un lugar o una tumba, pregunta si hay un «fady» (una prohibición local): puede ser un color, un gesto o un alimento.",
+        "Viaja mejor de abril a octubre, en la estación seca, y con tiempo: las carreteras son lentas. Aquí se dice «mora mora», ¡despacito!"
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Voanjobory sy henakisoa ----- */
+      {
+        plat: "Voanjobory sy henakisoa",
+        platTraduction: { fr: "pois bambara au porc", en: "Bambara beans with pork", es: "guisantes de Bambara con cerdo" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: {
+          fr: "2 h à 2 h 30 (+ une nuit de trempage)",
+          en: "2 hr to 2 hr 30 min (+ soaking overnight)",
+          es: "De 2 h a 2 h 30 min (+ una noche de remojo)"
+        },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["viande", "tomate", "oignon", "riz", "pois chiches"],
+
+        personnes: 4,
+        ingredients: [
+          { quantite: 250, unite: "g", nom: { fr: "pois bambara secs (à défaut, des pois chiches)", en: "dried Bambara beans (or chickpeas)", es: "guisantes de Bambara secos (o garbanzos)" } },
+          { quantite: 600, unite: "g", nom: { fr: "échine ou épaule de porc en morceaux", en: "pork shoulder, cut into pieces", es: "paletilla o aguja de cerdo en trozos" } },
+          { quantite: 1, unite: "", nom: { fr: "gros oignon", en: "large onion", es: "cebolla grande" } },
+          { quantite: 3, unite: "", nom: { fr: "tomates", en: "tomatoes", es: "tomates" } },
+          { quantite: 3, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "gingembre frais râpé", en: "grated fresh ginger", es: "jengibre fresco rallado" } },
+          { quantite: 2, unite: "c. à s.", nom: { fr: "huile", en: "oil", es: "aceite" } },
+          { quantite: null, unite: "", nom: { fr: "sel et poivre", en: "salt and pepper", es: "sal y pimienta" } },
+          { quantite: 320, unite: "g", nom: { fr: "riz, pour servir", en: "rice, to serve", es: "arroz, para servir" } }
+        ],
+        etapes: {
+          fr: [
+            "La veille, mets les pois à tremper dans un grand saladier d'eau froide.",
+            "Égoutte-les et fais-les cuire dans une marmite d'eau 1 h à 1 h 30, jusqu'à ce qu'ils soient tendres. Garde un peu d'eau de cuisson.",
+            "Pendant ce temps, fais dorer le porc dans l'huile, sur toutes ses faces.",
+            "Ajoute l'oignon, l'ail et le gingembre, puis les tomates en dés. Sale, poivre et laisse fondre 10 minutes.",
+            "Ajoute les pois et 300 ml de leur eau, couvre et laisse mijoter 45 minutes à feu doux : la sauce doit devenir épaisse.",
+            "Sers avec une montagne de riz blanc."
+          ],
+          en: [
+            "The day before, leave the beans to soak in a large bowl of cold water.",
+            "Drain them and cook in a pot of water for 1 to 1½ hours, until tender. Keep some of the cooking water.",
+            "Meanwhile, brown the pork in the oil on all sides.",
+            "Add the onion, garlic and ginger, then the diced tomatoes. Season and let them soften for 10 minutes.",
+            "Add the beans and 300 ml of their water, cover and simmer gently for 45 minutes: the sauce should thicken.",
+            "Serve with a mountain of white rice."
+          ],
+          es: [
+            "La víspera, pon los guisantes en remojo en un bol grande de agua fría.",
+            "Escúrrelos y cuécelos en una olla con agua de 1 h a 1 h 30, hasta que estén tiernos. Guarda un poco del agua de cocción.",
+            "Mientras tanto, dora el cerdo en el aceite por todos lados.",
+            "Añade la cebolla, el ajo y el jengibre, y luego los tomates en dados. Salpimienta y deja que se ablanden 10 minutos.",
+            "Añade los guisantes y 300 ml de su agua, tapa y deja cocer 45 minutos a fuego suave: la salsa debe espesar.",
+            "Sirve con una montaña de arroz blanco."
+          ]
+        },
+        occasions: {
+          fr: "C'est un plat de famille qu'on prépare surtout le dimanche et les jours de fête, parce qu'il mijote longtemps. On pose la marmite au milieu de la table, à côté du riz.",
+          en: "It's a family dish, made mostly on Sundays and special days because it simmers for a long time. The pot goes in the middle of the table, next to the rice.",
+          es: "Es un plato familiar que se prepara sobre todo los domingos y días de fiesta, porque se cuece mucho tiempo. La olla se pone en medio de la mesa, junto al arroz."
+        },
+        funFacts: {
+          fr: [
+            "« Voanjobory » veut dire « arachide ronde » : comme la cacahuète, ce pois pousse sous la terre, et il faut le déterrer pour le récolter.",
+            "Sur la grande île, on mange du riz jusqu'à trois fois par jour. Tout ce qu'on sert avec porte un seul nom, « laoka » : l'accompagnement du riz."
+          ],
+          en: [
+            "“Voanjobory” means “round peanut”: like a peanut, this bean grows underground and has to be dug up.",
+            "On the big island, people eat rice up to three times a day. Everything served with it has one name, “laoka”: what goes with the rice."
+          ],
+          es: [
+            "«Voanjobory» significa «cacahuete redondo»: como el cacahuete, este guisante crece bajo tierra y hay que desenterrarlo.",
+            "En la gran isla se come arroz hasta tres veces al día. Todo lo que lo acompaña tiene un solo nombre, «laoka»: lo que va con el arroz."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- MAROC ---------------------- */
+  {
+    code: "504",
+    pays: { fr: "Maroc", en: "Morocco", es: "Marruecos" },
+    couleur: "terracotta",
+    bonjour: "السلام عليكم",
+    bonjourPrononciation: "as-salâm aleykoum",
+    conseils: {
+      fr: [
+        "À Chefchaouen, la ville bleue, sors te promener avant 9 heures du matin : les ruelles sont presque vides et la lumière est magnifique.",
+        "Si on t'offre un thé à la menthe, accepte-le : c'est un geste d'accueil. Et pour manger dans le plat commun, utilise la main droite, devant toi.",
+        "Dans les « petits taxis », demande le compteur avant de partir. Entre Tanger et Casablanca, prends le train à grande vitesse Al Boraq : un peu plus de deux heures."
+      ],
+      en: [
+        "In Chefchaouen, the blue city, go for a walk before 9 in the morning: the lanes are almost empty and the light is beautiful.",
+        "If you're offered mint tea, accept it: it's a gesture of welcome. And when eating from the shared dish, use your right hand, on your own side.",
+        "In the “petits taxis”, ask for the meter before setting off. Between Tangier and Casablanca, take the Al Boraq high-speed train: just over two hours."
+      ],
+      es: [
+        "En Chefchaouen, la ciudad azul, sal a pasear antes de las 9 de la mañana: las callejuelas están casi vacías y la luz es preciosa.",
+        "Si te ofrecen té con menta, acéptalo: es un gesto de bienvenida. Y para comer del plato común, usa la mano derecha y tu lado del plato.",
+        "En los «petits taxis», pide el taxímetro antes de salir. Entre Tánger y Casablanca, toma el tren de alta velocidad Al Boraq: algo más de dos horas."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Rfissa ----- */
+      {
+        plat: "Rfissa",
+        platTraduction: { fr: "poulet aux lentilles et au fenugrec", en: "chicken with lentils and fenugreek", es: "pollo con lentejas y fenogreco" },
+        categorie: "plat",
+        gout: "salé",
+        vegetarien: false,
+        temps: {
+          fr: "1 h 45 (+ une nuit de trempage du fenugrec)",
+          en: "1 hr 45 min (+ soaking the fenugreek overnight)",
+          es: "1 h 45 min (+ una noche de remojo del fenogreco)"
+        },
+        difficulte: "intermédiaire",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["poulet", "oignon", "olive"],
+
+        personnes: 6,
+        ingredients: [
+          { quantite: 1500, unite: "g", nom: { fr: "poulet fermier en morceaux", en: "free-range chicken, cut into pieces", es: "pollo de corral en trozos" } },
+          { quantite: 3, unite: "", nom: { fr: "oignons", en: "onions", es: "cebollas" } },
+          { quantite: 150, unite: "g", nom: { fr: "lentilles vertes ou brunes", en: "green or brown lentils", es: "lentejas verdes o pardinas" } },
+          { quantite: 2, unite: "c. à s.", nom: { fr: "graines de fenugrec", en: "fenugreek seeds", es: "semillas de fenogreco" } },
+          { quantite: 2, unite: "c. à c.", nom: { fr: "ras el-hanout", en: "ras el hanout", es: "ras el hanout" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "curcuma", en: "turmeric", es: "cúrcuma" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "gingembre moulu", en: "ground ginger", es: "jengibre molido" } },
+          { quantite: 1, unite: "", nom: { fr: "dose de safran", en: "sachet of saffron", es: "sobre de azafrán" } },
+          { quantite: 4, unite: "c. à s.", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
+          { quantite: 1, unite: "", nom: { fr: "petit bouquet de coriandre", en: "small bunch of coriander", es: "manojo pequeño de cilantro" } },
+          { quantite: 1.5, unite: "l", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 400, unite: "g", nom: { fr: "msemen (galettes feuilletées)", en: "msemen (layered flatbreads)", es: "msemen (tortas hojaldradas)" } },
+          { quantite: null, unite: "", nom: { fr: "sel et poivre", en: "salt and pepper", es: "sal y pimienta" } }
+        ],
+        etapes: {
+          fr: [
+            "La veille, mets le fenugrec à tremper dans de l'eau froide.",
+            "Mélange le poulet avec les oignons émincés, l'huile, les épices, le sel et le poivre. Fais revenir 10 minutes dans une grande marmite.",
+            "Égoutte le fenugrec, enferme-le dans un petit linge et mets-le dans la marmite avec l'eau et la coriandre. Laisse mijoter 30 minutes.",
+            "Ajoute les lentilles et poursuis la cuisson 35 à 40 minutes, jusqu'à ce que tout soit tendre. Il doit rester beaucoup de bouillon.",
+            "Réchauffe les msemen à la poêle ou à la vapeur, puis déchire-les en petits morceaux dans un grand plat.",
+            "Pose le poulet au centre, arrose généreusement de bouillon et de lentilles, et sers tout de suite."
+          ],
+          en: [
+            "The day before, leave the fenugreek to soak in cold water.",
+            "Mix the chicken with the sliced onions, oil, spices, salt and pepper. Fry for 10 minutes in a large pot.",
+            "Drain the fenugreek, tie it in a small cloth and put it in the pot with the water and coriander. Simmer for 30 minutes.",
+            "Add the lentils and cook for another 35 to 40 minutes, until everything is tender. There should be plenty of broth left.",
+            "Warm the msemen in a pan or steam them, then tear them into small pieces in a large dish.",
+            "Put the chicken in the middle, pour over plenty of broth and lentils, and serve at once."
+          ],
+          es: [
+            "La víspera, pon el fenogreco en remojo en agua fría.",
+            "Mezcla el pollo con las cebollas en láminas, el aceite, las especias, la sal y la pimienta. Sofríe 10 minutos en una olla grande.",
+            "Escurre el fenogreco, ciérralo en un pañito y ponlo en la olla con el agua y el cilantro. Deja cocer 30 minutos.",
+            "Añade las lentejas y sigue la cocción de 35 a 40 minutos, hasta que todo esté tierno. Debe quedar mucho caldo.",
+            "Calienta los msemen en la sartén o al vapor y desmenúzalos en una fuente grande.",
+            "Pon el pollo en el centro, riega con abundante caldo y lentejas, y sirve enseguida."
+          ]
+        },
+        occasions: {
+          fr: "On la prépare pour une femme qui vient d'avoir un bébé, afin qu'elle reprenne des forces. La famille et les voisines viennent la partager autour d'un grand plat.",
+          en: "It's made for a woman who has just had a baby, to help her get her strength back. Family and neighbours come to share it from one large dish.",
+          es: "Se prepara para una mujer que acaba de tener un bebé, para que recupere fuerzas. La familia y las vecinas vienen a compartirla alrededor de una gran fuente."
+        },
+        funFacts: {
+          fr: [
+            "Son ingrédient secret est le fenugrec, une petite graine un peu amère : on dit depuis longtemps qu'elle aide les jeunes mamans. Son parfum reste dans la cuisine pendant des heures !",
+            "C'est une cousine du « tharid », un plat de pain trempé dans du bouillon, déjà très apprécié dans le monde arabe il y a plus de mille ans."
+          ],
+          en: [
+            "Its secret ingredient is fenugreek, a slightly bitter little seed long said to help new mothers. Its smell stays in the kitchen for hours!",
+            "It's a cousin of “tharid”, a dish of bread soaked in broth that was already popular across the Arab world more than a thousand years ago."
+          ],
+          es: [
+            "Su ingrediente secreto es el fenogreco, una semillita algo amarga que, según se dice desde hace mucho, ayuda a las nuevas mamás. ¡Su aroma se queda horas en la cocina!",
+            "Es prima del «tharid», un plato de pan empapado en caldo que ya gustaba mucho en el mundo árabe hace más de mil años."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- ÉTHIOPIE ---------------------- */
+  {
+    code: "231",
+    pays: { fr: "Éthiopie", en: "Ethiopia", es: "Etiopía" },
+    couleur: "bougainvillier",
+    bonjour: "ሰላም",
+    bonjourPrononciation: "selam",
+    conseils: {
+      fr: [
+        "À Addis-Abeba, entre au Musée national pour rencontrer Lucy, notre célèbre ancêtre de plus de 3 millions d'années : son squelette y est présenté en copie.",
+        "Si on t'invite à une cérémonie du café, reste jusqu'à la troisième tasse : la dernière, « bereka », porte chance.",
+        "Vérifie toujours de quelle heure on parle : ici, on commence à compter au lever du soleil, donc 7 heures du matin se dit « 1 heure »."
+      ],
+      en: [
+        "In Addis Ababa, visit the National Museum to meet Lucy, our famous ancestor more than 3 million years old: a replica of her skeleton is on display.",
+        "If you're invited to a coffee ceremony, stay until the third cup: the last one, “bereka”, brings blessings.",
+        "Always check which time people mean: here the clock starts at sunrise, so 7 in the morning is called “1 o'clock”."
+      ],
+      es: [
+        "En Adís Abeba, entra en el Museo Nacional para conocer a Lucy, nuestra famosa antepasada de más de 3 millones de años: se expone una copia de su esqueleto.",
+        "Si te invitan a una ceremonia del café, quédate hasta la tercera taza: la última, «bereka», trae buena suerte.",
+        "Comprueba siempre de qué hora se habla: aquí se empieza a contar al amanecer, así que las 7 de la mañana se llaman «la 1»."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Azifa ----- */
+      {
+        plat: "Azifa",
+        platTraduction: { fr: "salade de lentilles à la moutarde", en: "lentil salad with mustard", es: "ensalada de lentejas con mostaza" },
+        categorie: "entrée",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "45 minutes", en: "45 minutes", es: "45 minutos" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["citron", "tomate", "oignon", "piment"],
+
+        personnes: 4,
+        ingredients: [
+          { quantite: 200, unite: "g", nom: { fr: "lentilles vertes", en: "green lentils", es: "lentejas verdes" } },
+          { quantite: 1, unite: "", nom: { fr: "petit oignon rouge", en: "small red onion", es: "cebolla roja pequeña" } },
+          { quantite: 1, unite: "", nom: { fr: "tomate", en: "tomato", es: "tomate" } },
+          { quantite: 1, unite: "", nom: { fr: "piment vert", en: "green chilli", es: "guindilla verde" } },
+          { quantite: 3, unite: "c. à s.", nom: { fr: "jus de citron vert", en: "lime juice", es: "zumo de lima" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "moutarde forte", en: "strong mustard", es: "mostaza fuerte" } },
+          { quantite: 3, unite: "c. à s.", nom: { fr: "huile", en: "oil", es: "aceite" } },
+          { quantite: null, unite: "", nom: { fr: "sel et poivre", en: "salt and pepper", es: "sal y pimienta" } }
+        ],
+        etapes: {
+          fr: [
+            "Fais cuire les lentilles 25 minutes dans de l'eau, jusqu'à ce qu'elles soient bien tendres. Égoutte-les et laisse-les refroidir.",
+            "Écrase-en grossièrement la moitié à la fourchette : la salade sera plus crémeuse.",
+            "Hache finement l'oignon et le piment, et coupe la tomate en petits dés.",
+            "Fouette le citron vert, la moutarde, l'huile, le sel et le poivre. Mélange avec tout le reste.",
+            "Sers bien frais, avec de l'injera ou un autre pain plat pour l'attraper avec les doigts."
+          ],
+          en: [
+            "Cook the lentils in water for 25 minutes, until very tender. Drain and leave to cool.",
+            "Roughly mash half of them with a fork: the salad will be creamier.",
+            "Finely chop the onion and chilli, and dice the tomato.",
+            "Whisk the lime juice, mustard, oil, salt and pepper. Mix with everything else.",
+            "Serve chilled, with injera or another flatbread to scoop it up with your fingers."
+          ],
+          es: [
+            "Cuece las lentejas 25 minutos en agua, hasta que estén muy tiernas. Escúrrelas y deja que se enfríen.",
+            "Aplasta más o menos la mitad con un tenedor: la ensalada quedará más cremosa.",
+            "Pica finamente la cebolla y la guindilla, y corta el tomate en daditos.",
+            "Bate la lima, la mostaza, el aceite, la sal y la pimienta. Mézclalo con todo lo demás.",
+            "Sirve bien frío, con injera u otro pan plano para cogerlo con los dedos."
+          ]
+        },
+        occasions: {
+          fr: "On la mange surtout pendant les jours de jeûne de l'Église orthodoxe, le mercredi, le vendredi et tout le carême, quand la viande, les œufs et le lait sont interdits.",
+          en: "It's eaten mostly on the fasting days of the Orthodox Church, on Wednesdays, Fridays and throughout Lent, when meat, eggs and milk are not allowed.",
+          es: "Se come sobre todo en los días de ayuno de la Iglesia ortodoxa, los miércoles, los viernes y toda la Cuaresma, cuando no se permiten la carne, los huevos ni la leche."
+        },
+        funFacts: {
+          fr: [
+            "Les croyants orthodoxes les plus pratiquants jeûnent près de 200 jours par an : c'est pour ça que la cuisine du pays est l'une des plus riches du monde en plats sans viande.",
+            "À table, on prépare parfois une belle bouchée à la main pour la glisser dans la bouche de son voisin. Ce geste d'amitié s'appelle la « gursha »."
+          ],
+          en: [
+            "The most devout Orthodox believers fast for nearly 200 days a year: that's why the local cuisine is one of the world's richest in meat-free dishes.",
+            "At the table, people sometimes make a nice mouthful by hand and pop it into their neighbour's mouth. This gesture of friendship is called “gursha”."
+          ],
+          es: [
+            "Los creyentes ortodoxos más practicantes ayunan casi 200 días al año: por eso la cocina del país es una de las más ricas del mundo en platos sin carne.",
+            "En la mesa, a veces se prepara un buen bocado con la mano para meterlo en la boca del vecino. Este gesto de amistad se llama «gursha»."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- SÉNÉGAL ---------------------- */
+  {
+    code: "686",
+    pays: { fr: "Sénégal", en: "Senegal", es: "Senegal" },
+    couleur: "jaune-soleil",
+    bonjour: "Nanga def?",
+    bonjourPrononciation: "nanga dèf",
+    conseils: {
+      fr: [
+        "Depuis Dakar, prends le ferry pour l'île de Gorée : vingt minutes de mer, des maisons colorées, aucune voiture et un lieu de mémoire très fort.",
+        "Prends le temps de saluer : on demande des nouvelles de la santé et de la famille avant de parler d'autre chose. Aller droit au but paraît brusque !",
+        "Viens plutôt entre novembre et mai, à la saison sèche, et mets-toi d'accord sur le prix du taxi avant de monter."
+      ],
+      en: [
+        "From Dakar, take the ferry to Gorée Island: twenty minutes at sea, colourful houses, no cars and a very powerful place of remembrance.",
+        "Take your time with greetings: people ask about your health and family before talking about anything else. Getting straight to the point seems abrupt!",
+        "Come between November and May, in the dry season, and agree on the taxi fare before you get in."
+      ],
+      es: [
+        "Desde Dakar, toma el ferri a la isla de Gorea: veinte minutos de mar, casas de colores, ningún coche y un lugar de memoria muy intenso.",
+        "Tómate tu tiempo para saludar: se pregunta por la salud y la familia antes de hablar de otra cosa. ¡Ir directo al grano resulta brusco!",
+        "Ven mejor entre noviembre y mayo, en la estación seca, y acuerda el precio del taxi antes de subir."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Ngalakh ----- */
+      {
+        plat: "Ngalakh",
+        platTraduction: { fr: "crème d'arachide et de baobab au mil", en: "millet with peanut and baobab cream", es: "mijo con crema de cacahuete y baobab" },
+        categorie: "dessert",
+        gout: "sucré",
+        vegetarien: true,
+        temps: { fr: "45 minutes (+ 2 h au frais)", en: "45 minutes (+ 2 hr in the fridge)", es: "45 minutos (+ 2 h en la nevera)" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["farine"],
+
+        personnes: 8,
+        ingredients: [
+          { quantite: 300, unite: "g", nom: { fr: "semoule de mil précuite", en: "precooked millet couscous", es: "sémola de mijo precocida" } },
+          { quantite: 150, unite: "g", nom: { fr: "poudre de fruit de baobab (bouye)", en: "baobab fruit powder (bouye)", es: "polvo de fruto de baobab (bouye)" } },
+          { quantite: 200, unite: "g", nom: { fr: "pâte d'arachide sans sucre", en: "unsweetened peanut paste", es: "pasta de cacahuete sin azúcar" } },
+          { quantite: 175, unite: "g", nom: { fr: "sucre", en: "sugar", es: "azúcar" } },
+          { quantite: 1, unite: "l", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 50, unite: "g", nom: { fr: "raisins secs", en: "raisins", es: "pasas" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "eau de fleur d'oranger", en: "orange blossom water", es: "agua de azahar" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "extrait de vanille", en: "vanilla extract", es: "extracto de vainilla" } },
+          { quantite: 1, unite: "pincée", nom: { fr: "sel", en: "salt", es: "sal" } }
+        ],
+        etapes: {
+          fr: [
+            "Fais gonfler le mil à la vapeur ou avec un peu d'eau chaude, comme indiqué sur le paquet. Égrène-le et laisse-le refroidir.",
+            "Délaye la poudre de baobab dans l'eau tiède, en fouettant, puis passe-la au tamis pour enlever les fibres.",
+            "Ajoute la pâte d'arachide petit à petit et fouette jusqu'à obtenir une crème lisse.",
+            "Incorpore le sucre, la vanille, la fleur d'oranger et le sel.",
+            "Mélange avec le mil et les raisins secs, puis mets au frais au moins 2 heures. Ajoute un peu d'eau si c'est trop épais."
+          ],
+          en: [
+            "Steam the millet or soak it in a little hot water, as shown on the packet. Fluff it up and leave to cool.",
+            "Whisk the baobab powder into the lukewarm water, then strain to remove the fibres.",
+            "Add the peanut paste little by little and whisk to a smooth cream.",
+            "Stir in the sugar, vanilla, orange blossom water and salt.",
+            "Mix with the millet and raisins, then chill for at least 2 hours. Add a little water if it's too thick."
+          ],
+          es: [
+            "Hidrata el mijo al vapor o con un poco de agua caliente, como indica el paquete. Suéltalo y deja que se enfríe.",
+            "Disuelve el polvo de baobab en el agua tibia, batiendo, y cuélalo para quitar las fibras.",
+            "Añade la pasta de cacahuete poco a poco y bate hasta obtener una crema lisa.",
+            "Incorpora el azúcar, la vainilla, el agua de azahar y la sal.",
+            "Mezcla con el mijo y las pasas y deja en la nevera al menos 2 horas. Añade un poco de agua si queda demasiado espeso."
+          ]
+        },
+        occasions: {
+          fr: "Les familles catholiques le préparent en grande quantité pour le Vendredi saint, juste avant Pâques. Elles en portent de pleins seaux à leurs voisins musulmans.",
+          en: "Catholic families make huge amounts of it for Good Friday, just before Easter. They carry buckets of it to their Muslim neighbours.",
+          es: "Las familias católicas lo preparan en gran cantidad para el Viernes Santo, justo antes de Pascua. Llevan cubos llenos a sus vecinos musulmanes."
+        },
+        funFacts: {
+          fr: [
+            "C'est un symbole d'amitié entre les religions : les chrétiens offrent le ngalakh à Pâques, et les musulmans partagent la viande du mouton à la fête de la Tabaski.",
+            "Son petit goût acidulé vient du fruit du baobab, qu'on appelle ici « pain de singe ». Dans sa coque dure, la pulpe sèche toute seule et devient une poudre blanche."
+          ],
+          en: [
+            "It's a symbol of friendship between religions: Christians give ngalakh at Easter, and Muslims share their mutton at the feast of Tabaski.",
+            "Its slightly tangy taste comes from the baobab fruit, known here as “monkey bread”. Inside its hard shell, the pulp dries by itself and turns into a white powder."
+          ],
+          es: [
+            "Es un símbolo de amistad entre religiones: los cristianos regalan ngalakh en Pascua, y los musulmanes comparten la carne de cordero en la fiesta de Tabaski.",
+            "Su toque ácido viene del fruto del baobab, que aquí llaman «pan de mono». Dentro de su cáscara dura, la pulpa se seca sola y se convierte en un polvo blanco."
+          ]
+        }
+      }
+
+    ]
+  },
+
+  /* ---------------------- ÉGYPTE ---------------------- */
+  {
+    code: "818",
+    pays: { fr: "Égypte", en: "Egypt", es: "Egipto" },
+    couleur: "olive",
+    bonjour: "أهلاً",
+    bonjourPrononciation: "ahlan",
+    conseils: {
+      fr: [
+        "À Louxor, sois à la Vallée des Rois dès l'ouverture, à 6 heures du matin : il fait frais et les tombes sont presque à toi.",
+        "Garde toujours des petits billets sur toi : on donne un « bakchich », un petit pourboire, pour presque chaque service rendu.",
+        "Près des pyramides de Gizeh, le Grand Musée égyptien réunit le trésor de Toutânkhamon : réserve ton billet en ligne avant de venir."
+      ],
+      en: [
+        "In Luxor, be at the Valley of the Kings when it opens at 6 in the morning: it's cool and you almost have the tombs to yourself.",
+        "Always carry small notes: people give a “baksheesh”, a small tip, for almost every service.",
+        "Near the pyramids of Giza, the Grand Egyptian Museum brings together Tutankhamun's treasure: book your ticket online before you go."
+      ],
+      es: [
+        "En Lúxor, llega al Valle de los Reyes a la hora de apertura, a las 6 de la mañana: hace fresco y casi tienes las tumbas para ti.",
+        "Lleva siempre billetes pequeños: se da un «bakshish», una pequeña propina, por casi cualquier servicio.",
+        "Cerca de las pirámides de Guiza, el Gran Museo Egipcio reúne el tesoro de Tutankamón: reserva tu entrada en línea antes de ir."
+      ]
+    },
+
+    // Les recettes de ce pays (une ou plusieurs, séparées par une virgule)
+    recettes: [
+
+      /* ----- Besara ----- */
+      {
+        plat: "Besara",
+        platTraduction: { fr: "crème de fèves aux herbes", en: "fava bean and herb dip", es: "crema de habas con hierbas" },
+        categorie: "entrée",
+        gout: "salé",
+        vegetarien: true,
+        temps: { fr: "1 h (+ une nuit de trempage)", en: "1 hr (+ soaking overnight)", es: "1 h (+ una noche de remojo)" },
+        difficulte: "facile",
+        photo: "",
+
+        etudiant: "",
+        ville: "",
+        phrasePerso: "",
+        photoEtudiant: "",
+
+        motsCles: ["oignon", "olive"],
+
+        personnes: 6,
+        ingredients: [
+          { quantite: 250, unite: "g", nom: { fr: "fèves sèches décortiquées", en: "dried split fava beans", es: "habas secas peladas" } },
+          { quantite: 3, unite: "", nom: { fr: "oignons", en: "onions", es: "cebollas" } },
+          { quantite: 4, unite: "", nom: { fr: "gousses d'ail", en: "garlic cloves", es: "dientes de ajo" } },
+          { quantite: 1, unite: "", nom: { fr: "bouquet de coriandre", en: "bunch of coriander", es: "manojo de cilantro" } },
+          { quantite: 1, unite: "", nom: { fr: "bouquet de persil", en: "bunch of parsley", es: "manojo de perejil" } },
+          { quantite: 0.5, unite: "", nom: { fr: "bouquet d'aneth", en: "bunch of dill", es: "manojo de eneldo" } },
+          { quantite: 1, unite: "c. à s.", nom: { fr: "menthe séchée", en: "dried mint", es: "hierbabuena seca" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "cumin moulu", en: "ground cumin", es: "comino molido" } },
+          { quantite: 1, unite: "c. à c.", nom: { fr: "coriandre moulue", en: "ground coriander", es: "cilantro molido" } },
+          { quantite: 750, unite: "ml", nom: { fr: "eau", en: "water", es: "agua" } },
+          { quantite: 4, unite: "c. à s.", nom: { fr: "huile d'olive", en: "olive oil", es: "aceite de oliva" } },
+          { quantite: null, unite: "", nom: { fr: "sel et poivre", en: "salt and pepper", es: "sal y pimienta" } }
+        ],
+        etapes: {
+          fr: [
+            "La veille, mets les fèves à tremper dans de l'eau froide. Rince-les bien.",
+            "Mets-les dans une casserole avec l'eau, un oignon en morceaux et l'ail. Fais cuire 30 à 40 minutes, jusqu'à ce qu'elles s'écrasent toutes seules.",
+            "Ajoute les herbes fraîches et laisse cuire encore 5 minutes.",
+            "Mixe avec la menthe, les épices, le sel et le poivre, puis remets sur le feu quelques minutes pour épaissir.",
+            "Émince les deux autres oignons et fais-les frire dans l'huile jusqu'à ce qu'ils soient bruns et croustillants.",
+            "Verse la crème dans des bols : elle fige en refroidissant. Couvre d'oignons frits et sers avec du pain plat."
+          ],
+          en: [
+            "The day before, leave the beans to soak in cold water. Rinse them well.",
+            "Put them in a saucepan with the water, one chopped onion and the garlic. Cook for 30 to 40 minutes, until they fall apart.",
+            "Add the fresh herbs and cook for another 5 minutes.",
+            "Blend with the mint, spices, salt and pepper, then put back on the heat for a few minutes to thicken.",
+            "Slice the other two onions and fry them in the oil until brown and crisp.",
+            "Pour the cream into bowls: it sets as it cools. Top with the fried onions and serve with flatbread."
+          ],
+          es: [
+            "La víspera, pon las habas en remojo en agua fría. Enjuágalas bien.",
+            "Ponlas en una cazuela con el agua, una cebolla troceada y el ajo. Cuece de 30 a 40 minutos, hasta que se deshagan solas.",
+            "Añade las hierbas frescas y cuece 5 minutos más.",
+            "Tritura con la hierbabuena, las especias, la sal y la pimienta, y vuelve a poner al fuego unos minutos para espesar.",
+            "Corta en láminas las otras dos cebollas y fríelas en el aceite hasta que estén doradas y crujientes.",
+            "Vierte la crema en cuencos: cuaja al enfriarse. Cubre con la cebolla frita y sirve con pan plano."
+          ]
+        },
+        occasions: {
+          fr: "On la mange en famille les soirs d'hiver, et pendant les longs jeûnes des chrétiens coptes, qui ne mangent alors ni viande ni lait.",
+          en: "Families eat it on winter evenings, and during the long fasts of Coptic Christians, when they have no meat or milk.",
+          es: "Se come en familia en las noches de invierno, y durante los largos ayunos de los cristianos coptos, que entonces no toman carne ni leche."
+        },
+        funFacts: {
+          fr: [
+            "Son nom viendrait de la langue copte, l'héritière de la langue des pharaons, et voudrait dire « fèves cuites ».",
+            "Ici, la fève est la reine du petit déjeuner : on la mange en purée, le « foul », et même les falafels sont faits avec des fèves au lieu de pois chiches."
+          ],
+          en: [
+            "Its name is thought to come from Coptic, the descendant of the pharaohs' language, and to mean “cooked beans”.",
+            "Here, the fava bean is the queen of breakfast: people eat it mashed, as “ful”, and even falafel is made with fava beans instead of chickpeas."
+          ],
+          es: [
+            "Se cree que su nombre viene del copto, heredero de la lengua de los faraones, y que significa «habas cocidas».",
+            "Aquí, el haba es la reina del desayuno: se come en puré, el «ful», y hasta los falafel se hacen con habas en vez de garbanzos."
+          ]
+        }
+      }
+
+    ]
   }
 
 ];
