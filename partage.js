@@ -101,7 +101,7 @@
     fiche.append(colonnes);
 
     // En bas : l'adresse du site
-    fiche.append(el("p", "fiche-cuisine__pied", `${trad("pied.petit")} · ${ADRESSE_SITE.replace("https://", "").replace(/\/$/, "")}`));
+    fiche.append(el("p", "fiche-cuisine__pied", `${trad("entete.titre")} · ${ADRESSE_SITE.replace("https://", "").replace(/\/$/, "")}`));
     return fiche;
   }
 

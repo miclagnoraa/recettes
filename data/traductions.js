@@ -545,16 +545,16 @@ const TRADUCTIONS = {
   "guide.petit": { fr: "Guide papier", en: "Paper guide", es: "Guía en papel" },
   "guide.recettesErasmus": { fr: "Recettes Erasmus", en: "Erasmus recipes", es: "Recetas Erasmus" },
   "guide.image": {
-    fr: "Couverture du guide papier « Le Carnet des Saveurs du Monde »",
-    en: "Cover of the paper guide “Le Carnet des Saveurs du Monde”",
-    es: "Portada de la guía en papel «Le Carnet des Saveurs du Monde»"
+    fr: "Couverture du guide papier « Taste the World »",
+    en: "Cover of the paper guide “Taste the World”",
+    es: "Portada de la guía en papel «Taste the World»"
   },
   "guide.surtitre": { fr: "Le guide papier", en: "The paper guide", es: "La guía en papel" },
   "guide.titre": { fr: "Tu nous lis aussi sur papier ?", en: "Do you read us on paper too?", es: "¿Nos lees también en papel?" },
   "guide.texte1": {
-    fr: "Ce site accompagne notre guide <em>Le Carnet des Saveurs du Monde</em> : des recettes traditionnelles confiées par des étudiant·es Erasmus, avec les petites histoires qui vont avec, les fêtes où on les cuisine et leurs meilleurs conseils de voyage.",
-    en: "This website goes with our guide <em>Le Carnet des Saveurs du Monde</em> (The World Flavours Notebook): traditional recipes shared by Erasmus students, with the little stories behind them, the celebrations when they're cooked and their best travel tips.",
-    es: "Esta web acompaña a nuestra guía <em>Le Carnet des Saveurs du Monde</em> (El Cuaderno de Sabores del Mundo): recetas tradicionales compartidas por estudiantes Erasmus, con las pequeñas historias que las acompañan, las fiestas en las que se cocinan y sus mejores consejos de viaje."
+    fr: "Ce site accompagne notre guide <em>Taste the World</em> : des recettes traditionnelles confiées par des étudiant·es Erasmus, avec les petites histoires qui vont avec, les fêtes où on les cuisine et leurs meilleurs conseils de voyage.",
+    en: "This website goes with our guide <em>Taste the World</em>: traditional recipes shared by Erasmus students, with the little stories behind them, the celebrations when they're cooked and their best travel tips.",
+    es: "Esta web acompaña a nuestra guía <em>Taste the World</em>: recetas tradicionales compartidas por estudiantes Erasmus, con las pequeñas historias que las acompañan, las fiestas en las que se cocinan y sus mejores consejos de viaje."
   },
   "guide.texte2": {
     fr: "Le guide se feuillette à table ; le site, lui, continue le voyage : une carte à explorer, des carnets à lire, des tampons à collectionner… et une boîte aux lettres pour ajouter ta propre recette !",
@@ -647,7 +647,7 @@ const TRADUCTIONS = {
     en: "Thank you to all the Erasmus students and to the people with roots all over the world who shared their recipes, their memories and their favourite places with us ✦",
     es: "Gracias a todos los estudiantes Erasmus y a las personas con raíces de todo el mundo que nos confiaron sus recetas, sus recuerdos y sus mejores direcciones ✦"
   },
-  "pied.petit": { fr: "Le Carnet des Saveurs du Monde", en: "The World Flavours Notebook", es: "El Cuaderno de Sabores del Mundo" },
+  "pied.petit": { fr: "Taste the World", en: "Taste the World", es: "Taste the World" },
   "pied.retourEnHaut": { fr: "Retour en haut", en: "Back to top", es: "Volver arriba" },
 
   /* ---------------------- LE SOMMAIRE ET LE SON ---------------------- */

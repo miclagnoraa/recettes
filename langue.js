@@ -72,6 +72,15 @@
       valeurs && valeurs[nom] !== undefined && valeurs[nom] !== null ? valeurs[nom] : trou);
   }
 
+  // ★ En français, la ponctuation reste collée au mot (« papier ? » ne se coupe jamais en fin de ligne) :
+  // l'espace avant ? ! : ; » et après « devient une espace fine insécable (U+202F).
+  // Dans data/traductions.js et data/recettes.js, on écrit donc des espaces normales.
+  function collerPonctuation(valeur) {
+    if (Array.isArray(valeur)) return valeur.map(collerPonctuation); // les étapes, les conseils…
+    if (typeof valeur !== "string") return valeur;
+    return valeur.replace(/[ \u00a0]([?!:;»])/g, "\u202f$1").replace(/«[ \u00a0]/g, "«\u202f");
+  }
+
   // Choisit "un" ou "autres" quand le texte dépend d'un nombre
   function selonNombre(valeur, n) {
     if (valeur && typeof valeur === "object") return n === 1 ? valeur.un : valeur.autres;
@@ -87,7 +96,8 @@
     let texte = selonNombre(entree[actuelle], n);
     if (texte === undefined || texte === null) texte = selonNombre(entree[PAR_DEFAUT], n);
     if (texte === undefined || texte === null) return cle;
-    return remplir(String(texte), valeurs);
+    const complet = remplir(String(texte), valeurs);
+    return actuelle === "fr" ? collerPonctuation(complet) : complet;
   }
 
   // Un texte de recette : soit un simple texte, soit { fr: …, en: …, es: … }.
@@ -97,7 +107,7 @@
     if (valeur === undefined || valeur === null) return "";
     if (typeof valeur !== "object" || Array.isArray(valeur)) return valeur;
     const choix = valeur[langue || actuelle];
-    if (choix !== undefined && choix !== null) return choix;
+    if (choix !== undefined && choix !== null) return (langue || actuelle) === "fr" ? collerPonctuation(choix) : choix;
     if (valeur[PAR_DEFAUT] !== undefined && valeur[PAR_DEFAUT] !== null) return valeur[PAR_DEFAUT];
     const premiere = Object.values(valeur)[0];
     return premiere === undefined ? "" : premiere;
