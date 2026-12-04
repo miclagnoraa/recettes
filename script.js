@@ -730,9 +730,15 @@ const SVG_FLECHE = '<svg class="note__fleche" viewBox="0 0 46 32" aria-hidden="t
 
 const SVG_SOLEIL = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7" fill="#E8B64A"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M9 9l4 4M27 27l4 4M31 9l-4 4M13 27l-4 4" stroke="#E8B64A" stroke-width="2" stroke-linecap="round"/></svg>';
 
+// Faut-il écrire "d'" devant ce mot ? Oui devant une voyelle ou un h muet (d'Iselin, d'huile),
+// non devant un h aspiré (de haricots) ni un y suivi d'une voyelle (de Yanti, de yaourt)
+function demandeElision(mot) {
+  return /^(?!haricot|haddock|hareng|homard|houmous|hach)([aeiouhéèêàâîôûœ]|y(?![aeiouéè]))/i.test(mot || "");
+}
+
 // Ajoute "de" ou "d'" devant un ingrédient : "200 g de feta", "4 c. à s. d'huile"
 function avecDe(nom) {
-  return /^[aeiouyhéèêàâîôûœ]/i.test(nom) ? `d'${nom}` : `de ${nom}`;
+  return demandeElision(nom) ? `d'${nom}` : `de ${nom}`;
 }
 
 // ★ LANGUES : le nom de l'ingrédient après sa quantité, selon la langue
@@ -760,7 +766,7 @@ function valeurTraduite(prefixe, valeur) {
 
 // « Recette d'Iselin » mais « Recette de Javi » (en français, de → d' devant une voyelle)
 function cleAvecElision(cle, mot) {
-  return /^[aeiouyhéèêàâîôûœ]/i.test(mot || "") ? `${cle}Voyelle` : cle;
+  return demandeElision(mot) ? `${cle}Voyelle` : cle;
 }
 
 // "entrée" → "entree" (pour comparer sans se soucier des accents)
