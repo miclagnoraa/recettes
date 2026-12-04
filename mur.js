@@ -217,7 +217,7 @@
       verso.append(liste);
     }
     const avecPhrase = etudiant.recettes.find((r) => enLangue(r.phrasePerso));
-    if (avecPhrase) verso.append(el("span", "polaroid__phrase", `«\u202f${enLangue(avecPhrase.phrasePerso)}\u202f»`));
+    if (avecPhrase) verso.append(el("span", "polaroid__phrase", `«\u00a0${enLangue(avecPhrase.phrasePerso)}\u00a0»`));
     verso.append(el("span", "polaroid__ouvrir", t("mur.ouvrir")));
   }
 

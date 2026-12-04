@@ -108,7 +108,7 @@ const PAYS = [
     code: "300",                  // code ISO numérique du pays (3 chiffres, entre guillemets)
     pays: { fr: "Grèce", en: "Greece", es: "Grecia" },
     couleur: "terracotta",        // terracotta, olive, jaune-soleil, bleu-egeen ou bougainvillier
-    bonjour: "Γειά σου\u202f!",
+    bonjour: "Γειά σου\u00a0!",
     bonjourPrononciation: "Yiá sou",
     conseils: {
       fr: [
@@ -213,7 +213,7 @@ const PAYS = [
     code: "380",
     pays: { fr: "Italie", en: "Italy", es: "Italia" },
     couleur: "olive",
-    bonjour: "Ciao\u202f!",
+    bonjour: "Ciao\u00a0!",
     bonjourPrononciation: "",
     conseils: {
       fr: [
@@ -1048,7 +1048,7 @@ const PAYS = [
     illustration: "couverture-france",   // le dessin de la couverture du carnet
     pays: { fr: "France", en: "France", es: "Francia" },
     couleur: "bleu-egeen",
-    bonjour: "Bonjour\u202f!",
+    bonjour: "Bonjour\u00a0!",
     bonjourPrononciation: "",
     conseils: {
       fr: [

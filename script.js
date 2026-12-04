@@ -829,7 +829,7 @@ function pageCouverture(r, presentation = false) {
   if (!presentation) {
     page.append(el("p", "page-couv__bonjour", r.bonjour)); // le « bonjour » reste dans la langue du pays
     if (r.bonjourPrononciation) {
-      page.append(el("p", "page-couv__prononciation", `«\u202f${r.bonjourPrononciation}\u202f»`));
+      page.append(el("p", "page-couv__prononciation", `«\u00a0${r.bonjourPrononciation}\u00a0»`));
     }
   }
   page.append(el("p", "page-couv__pays", enLangue(r.pays)));
@@ -867,7 +867,7 @@ function pageCouverturePays() {
   const page = el("div", "page-couv");
   page.append(el("p", "page-couv__bonjour", paysOuvert.bonjour));
   if (paysOuvert.bonjourPrononciation) {
-    page.append(el("p", "page-couv__prononciation", `«\u202f${paysOuvert.bonjourPrononciation}\u202f»`));
+    page.append(el("p", "page-couv__prononciation", `«\u00a0${paysOuvert.bonjourPrononciation}\u00a0»`));
   }
   page.append(el("h2", "page-couv__plat", enLangue(paysOuvert.pays)));
 

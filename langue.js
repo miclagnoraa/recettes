@@ -73,12 +73,12 @@
   }
 
   // ★ En français, la ponctuation reste collée au mot (« papier ? » ne se coupe jamais en fin de ligne) :
-  // l'espace avant ? ! : ; » et après « devient une espace fine insécable (U+202F).
+  // l'espace avant ? ! : ; » et après « devient une espace insécable (U+00A0). L'espace fine est trop serrée avec nos polices.
   // Dans data/traductions.js et data/recettes.js, on écrit donc des espaces normales.
   function collerPonctuation(valeur) {
     if (Array.isArray(valeur)) return valeur.map(collerPonctuation); // les étapes, les conseils…
     if (typeof valeur !== "string") return valeur;
-    return valeur.replace(/[ \u00a0]([?!:;»])/g, "\u202f$1").replace(/«[ \u00a0]/g, "«\u202f");
+    return valeur.replace(/[ \u00a0]([?!:;»])/g, "\u00a0$1").replace(/«[ \u00a0]/g, "«\u00a0");
   }
 
   // Choisit "un" ou "autres" quand le texte dépend d'un nombre
