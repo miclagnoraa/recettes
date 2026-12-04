@@ -77,7 +77,7 @@
   // Chaque ligne est une rangée de pixels. Un point "." = transparent.
 
   // Transforme un tableau de pixels en petite image, une seule fois au départ
-  function creerSprite(lignes) {
+  function creerSprite(lignes, couleurs = PALETTE) {
     const largeur = Math.max(...lignes.map((ligne) => ligne.length));
     const image = document.createElement("canvas");
     image.width = largeur;
@@ -85,7 +85,7 @@
     const c = image.getContext("2d");
     lignes.forEach((ligne, y) => {
       [...ligne].forEach((lettre, x) => {
-        const couleur = PALETTE[lettre];
+        const couleur = couleurs[lettre];
         if (couleur) {
           c.fillStyle = couleur;
           c.fillRect(x, y, 1, 1);
@@ -95,46 +95,25 @@
     return image;
   }
 
-  // --- L'explorateur : chapeau, sac à dos (terracotta) et gourde (bleue) ---
-  const EXPLO_HAUT = [
-    "....SSSS....",
-    "...SOOOOS...",
-    ".SSSSSSSSSS.",
-    "....KKNK....",
-    "....KKKK....",
-    "..TTCCCC....",
-    ".TTTCCCCKK..",
-    ".TTTCCCC....",
-    ".TTTBCCC....",
-    "..TTSSSS...."
-  ];
+  // --- L'explorateur ---
+  // ★ Son corps, son chapeau et ses couleurs viennent de explorateur.js :
+  // c'est le personnage choisi par le visiteur dans son passeport.
   const JAMBES_1 = ["...SS..SS...", "..SS....SS..", "..S......S..", ".NN......NN."];
   const JAMBES_2 = ["....SSSS....", "....SSSS....", ".....SS.....", "....NNN....."];
   const JAMBES_3 = ["....SS.SS...", "...SS...SS..", "...S.....S..", "..NN....NN.."];
   const JAMBES_SAUT = ["...SS..SS...", "...SS...SS..", "..NN.....NN.", "............"];
 
-  const EXPLO_BAISSE = [
-    "......SSSS......",
-    ".....SOOOOS.....",
-    "...SSSSSSSSSS...",
-    "..TTTCCCCKKNK...",
-    ".TTTTCCCCKKKK...",
-    ".TTTBCCCCCKK....",
-    "..TTSSSSSS......",
-    "..SS.SS..SS.....",
-    ".NN..NN...NN...."
-  ];
-
-  const SPRITES_EXPLO = {
-    course: [
-      creerSprite([...EXPLO_HAUT, ...JAMBES_1]),
-      creerSprite([...EXPLO_HAUT, ...JAMBES_2]),
-      creerSprite([...EXPLO_HAUT, ...JAMBES_3]),
-      creerSprite([...EXPLO_HAUT, ...JAMBES_2])
-    ],
-    saut: creerSprite([...EXPLO_HAUT, ...JAMBES_SAUT]),
-    baisse: creerSprite(EXPLO_BAISSE)
-  };
+  function creerSpritesExplo() {
+    const couleurs = { ...PALETTE, ...Explorateur.palette() };
+    const haut = Explorateur.debout();
+    const debout = (jambes) => creerSprite([...haut, ...jambes], couleurs);
+    return {
+      course: [debout(JAMBES_1), debout(JAMBES_2), debout(JAMBES_3), debout(JAMBES_2)],
+      saut: debout(JAMBES_SAUT),
+      baisse: creerSprite(Explorateur.baisse(), couleurs)
+    };
+  }
+  let SPRITES_EXPLO = creerSpritesExplo();
 
   // --- Obstacles au sol (à sauter) ---
   const VALISE = [
@@ -277,7 +256,7 @@
     { nom: "cerf-volant", sprites: [creerSprite(CERF_VOLANT)], marge: 2 },
     { nom: "pancarte", sprites: [creerSprite(PANCARTE)], marge: 2, cordes: true }
   ];
-  const TYPES_INGREDIENTS = [TOMATE, OLIVE, PIMENT, CITRON].map(creerSprite);
+  const TYPES_INGREDIENTS = [TOMATE, OLIVE, PIMENT, CITRON].map((lignes) => creerSprite(lignes));
 
 
   /* ---------- 5. PETITE POLICE EN PIXELS (pour les « +50 ») ---------- */
@@ -1049,6 +1028,13 @@
   /* ---------- 15. C'EST PARTI ! ---------- */
   // On dessine une première image pour l'écran de départ
   reinitialiser();
+
+  // ★ Le visiteur change son personnage dans le passeport : le jeu le redessine
+  document.addEventListener("explorateur-change", () => {
+    SPRITES_EXPLO = creerSpritesExplo();
+    dessiner();
+  });
+
   dessiner();
 
 })();

@@ -275,13 +275,81 @@
   const pagesConteneur = document.getElementById("passeport-pages");
   const points = document.getElementById("passeport-points");
 
-  const SVG_SILHOUETTE = '<svg viewBox="0 0 84 104" aria-hidden="true">'
-    + '<path d="M12 104 Q14 72 42 70 Q70 72 72 104 Z" fill="#F7F3EA" stroke="#4A3424" stroke-width="1.5"/>'
-    + '<path d="M28 76 L24 104 M56 76 L60 104" stroke="#C8643B" stroke-width="3"/>'
-    + '<circle cx="42" cy="50" r="14" fill="#E8B28A" stroke="#4A3424" stroke-width="1.5"/>'
-    + '<path d="M28 37 Q30 18 42 18 Q54 18 56 37 Z" fill="#7A8B4A" stroke="#4A3424" stroke-width="1.5"/>'
-    + '<ellipse cx="42" cy="37" rx="26" ry="5" fill="#7A8B4A" stroke="#4A3424" stroke-width="1.5"/>'
-    + '</svg>';
+  // ★ Le portrait de l'explorateur en pixel art (dessiné par explorateur.js)
+  function portraitExplorateur() {
+    const canvas = el("canvas", "explo__portrait");
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", t("explo.portrait"));
+    Explorateur.dessinerPortrait(canvas);
+    return canvas;
+  }
+
+  // ★ Les réglages du personnage : des flèches ‹ › pour les objets, des ronds pour les couleurs
+  function reglagesExplorateur(canvas) {
+    const bloc = el("div", "explo");
+    bloc.setAttribute("role", "group");
+    bloc.setAttribute("aria-label", t("explo.titre"));
+
+    const ligne = (cle) => {
+      const rangee = el("div", "explo__ligne");
+      const nom = t(`explo.${cle}`);
+      rangee.append(el("span", "explo__nom", nom));
+      bloc.append(rangee);
+      return { rangee, nom };
+    };
+    const choisir = (cle, valeur) => {
+      Explorateur.changer(cle, valeur);
+      Explorateur.dessinerPortrait(canvas); // l'aperçu change tout de suite
+    };
+
+    // ‹ chapeau › et ‹ accessoire ›
+    const fleches = (cle) => {
+      const { rangee, nom } = ligne(cle);
+      const valeurs = Explorateur.OPTIONS[cle];
+      const texte = el("span", "explo__valeur", t(`explo.${cle}.${Explorateur.choix[cle]}`));
+      texte.setAttribute("aria-live", "polite");
+      const bouton = (signe, sens, cleTexte) => {
+        const b = el("button", "explo__fleche", signe);
+        b.type = "button";
+        b.setAttribute("aria-label", t(cleTexte, { nom }));
+        b.addEventListener("click", () => {
+          const i = valeurs.indexOf(Explorateur.choix[cle]);
+          choisir(cle, valeurs[(i + sens + valeurs.length) % valeurs.length]);
+          texte.textContent = t(`explo.${cle}.${Explorateur.choix[cle]}`);
+        });
+        return b;
+      };
+      rangee.append(bouton("‹", -1, "explo.precedent"), texte, bouton("›", 1, "explo.suivant"));
+    };
+
+    // Les ronds de couleur
+    const ronds = (cle, couleurDe, nomDe) => {
+      const { rangee, nom } = ligne(cle);
+      const groupe = el("span", "explo__ronds");
+      Explorateur.OPTIONS[cle].forEach((valeur) => {
+        const rond = el("button", "explo__rond");
+        rond.type = "button";
+        rond.style.setProperty("--couleur", couleurDe(valeur));
+        rond.setAttribute("aria-label", `${nom} : ${nomDe(valeur)}`);
+        rond.setAttribute("aria-pressed", String(Explorateur.choix[cle] === valeur));
+        rond.addEventListener("click", () => {
+          choisir(cle, valeur);
+          groupe.querySelectorAll(".explo__rond").forEach((r) => r.setAttribute("aria-pressed", String(r === rond)));
+        });
+        groupe.append(rond);
+      });
+      rangee.append(groupe);
+    };
+
+    const couleur = (valeur) => Explorateur.COULEURS[valeur];
+    const nomCouleur = (valeur) => t(`explo.couleur.${valeur}`);
+    fleches("chapeau");
+    ronds("couleurChapeau", couleur, nomCouleur);
+    ronds("couleurSac", couleur, nomCouleur);
+    ronds("peau", (i) => Explorateur.PEAUX[i], (i) => t("explo.teinte", { n: i + 1 }));
+    fleches("accessoire");
+    return bloc;
+  }
 
   function creerPage(titre) {
     const page = el("article", "passeport__page");
@@ -306,7 +374,8 @@
 
     const bloc = el("div", "identite");
     const photo = el("div", "passeport__photo");
-    photo.innerHTML = SVG_SILHOUETTE;
+    const portrait = portraitExplorateur();
+    photo.append(portrait);
 
     const infos = el("div", "passeport__infos");
 
@@ -336,7 +405,7 @@
 
     infos.append(label, champ, ligneTitre);
     bloc.append(photo, infos);
-    page.append(bloc);
+    page.append(bloc, reglagesExplorateur(portrait));
 
     // La progression avec une barre dessinée à la main
     page.append(el("p", "passeport__progression", t("passeport.progression", { n: nombre, total: TOTAL_PAYS })));

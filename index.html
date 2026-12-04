@@ -146,9 +146,10 @@
     </div>
     <p class="entete__phrase" data-i18n="entete.phrase">Clique sur un pays… et goûte au voyage !</p>
         <!-- ★ ÉTAPE 3 : flèche dessinée vers la carte -->
-    <svg class="fleche-entete" viewBox="0 0 48 44" aria-hidden="true">
-      <path d="M8 4 C 30 6, 40 20, 26 38" />
-      <path d="M18 32 L26 39 L33 30" />
+    <svg class="fleche-entete" viewBox="0 0 70 78" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <!-- Le trait courbé, puis la pointe pleine (comme remplie à la plume) -->
+      <path class="fleche-entete__trait" d="M10 6 C 43 7, 58 29, 45 58" />
+      <path class="fleche-entete__pointe" d="M39 73 Q 39.5 60, 35.5 47 Q 41 52.5, 46 54 Q 52 55.5, 60 54.5 Q 47 62, 39 73 Z" />
     </svg>
   </header>
 
@@ -462,6 +463,20 @@
        <!-- =========================================================
          ★ ÉTAPE 9 : PRÉPARE TA VALISE (code : valise.js)
          ========================================================= -->
+    <!-- ★ LE CRÉPUSCULE : le ciel passe du sable à la nuit derrière la valise, le quiz et le guide -->
+    <div class="crepuscule">
+      <div class="etoiles etoiles--soir" aria-hidden="true">
+        <span style="--x: 5%; --y: 52%; --d: 0.4s"></span>
+        <span style="--x: 13%; --y: 70%; --d: 1.6s"></span>
+        <span style="--x: 22%; --y: 60%; --d: 2.5s"></span>
+        <span style="--x: 31%; --y: 84%; --d: 0.9s"></span>
+        <span style="--x: 44%; --y: 66%; --d: 3.1s"></span>
+        <span style="--x: 57%; --y: 90%; --d: 1.2s"></span>
+        <span style="--x: 66%; --y: 58%; --d: 2.2s"></span>
+        <span style="--x: 76%; --y: 76%; --d: 0.2s"></span>
+        <span style="--x: 86%; --y: 62%; --d: 1.9s"></span>
+        <span style="--x: 94%; --y: 86%; --d: 2.8s"></span>
+      </div>
     <section class="zone-valise" aria-labelledby="titre-valise">
       <h2 class="titre-manuscrit" id="titre-valise" data-i18n="valise.titre">Prépare ta valise</h2>
       <p class="zone-valise__intro" data-i18n="valise.intro">Glisse des ingrédients dans la valise (ou clique dessus), puis ferme-la : on t'emmène vers la recette qui leur ressemble le plus !</p>
@@ -563,6 +578,20 @@
       </div>
     </section>
 
+    </div><!-- fin du crépuscule -->
+
+    <!-- ★ LA NUIT : le ciel étoilé derrière la boîte aux lettres (il continue dans le pied de page) -->
+    <div class="nuit">
+      <div class="etoiles etoiles--nuit" aria-hidden="true">
+        <span style="--x: 4%; --y: 12%; --d: 1.1s"></span>
+        <span style="--x: 12%; --y: 58%; --d: 0.3s"></span>
+        <span style="--x: 20%; --y: 30%; --d: 2.6s"></span>
+        <span style="--x: 28%; --y: 82%; --d: 1.7s"></span>
+        <span style="--x: 70%; --y: 18%; --d: 0.7s"></span>
+        <span style="--x: 78%; --y: 70%; --d: 2.9s"></span>
+        <span style="--x: 87%; --y: 36%; --d: 1.4s"></span>
+        <span style="--x: 95%; --y: 60%; --d: 0.1s"></span>
+      </div>
     <!-- =========================================================
          ★ ÉTAPE 6 : LA BOÎTE AUX LETTRES (le code est dans lettre.js)
          ========================================================= -->
@@ -690,7 +719,8 @@
           <span class="lettre__envoyer-texte" data-i18n="lettre.envoyer">Glisser dans la boîte</span>
         </button>
       </form>
-    </section> 
+    </section>
+    </div><!-- fin de la nuit -->
 </main>
 
   <!-- =========================================================
@@ -743,6 +773,8 @@
         <path d="M30 2 C 22 14 21 40 26 60 L34 60 C 39 40 38 14 30 2 Z" fill="#E8B64A"/>
         <path d="M12 12 C 9 26 14 44 24 60 M48 12 C 51 26 46 44 36 60" fill="none" stroke="#F7F3EA" stroke-width="2"/>
         <path d="M24 60 L23 70 M36 60 L37 70" stroke="#4A3424" stroke-width="1.2"/>
+        <!-- ★ La flamme du brûleur (elle s'allume au décollage) -->
+        <path class="montgolfiere__flamme" d="M30 70 C 24.5 66, 28 62, 30 55 C 32 62, 35.5 66, 30 70 Z"/>
         <rect x="21" y="70" width="18" height="11" rx="2" fill="#8A5A36" stroke="#4A3424" stroke-width="1.2"/>
         <path d="M21 75 H39" stroke="#4A3424" stroke-width="1"/>
       </svg>
@@ -810,6 +842,8 @@
   <script src="langue.js"></script>
   <script src="data/recettes.js"></script>
   <script src="script.js"></script>
+  <!-- ★ Le personnage de l'explorateur (utilisé par le jeu ET le passeport : avant eux) -->
+  <script src="explorateur.js"></script>
     <script src="jeu.js"></script>
       <script src="passeport.js"></script>
   <script src="surprise.js"></script>
@@ -820,5 +854,7 @@
   <script src="quiz.js"></script>
     <script src="son.js"></script>
   <script src="finitions.js"></script>
+  <!-- ★ La montgolfière « Retour en haut » qui décolle -->
+  <script src="montgolfiere.js"></script>
 </body>
 </html>
