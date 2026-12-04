@@ -550,10 +550,10 @@ const Illustrations = (() => {
     // Le ragoût de courge, ses dés de fromage, et une petite courge
     "locro-de-zapallo"() {
       // La courge : des côtes rondes, les bords d'abord
-      ombre(154, 124, 38);
-      [[122, 15], [186, 15], [136, 17], [172, 17], [154, 18]].forEach(([x, r]) => forme(rond(x, 94, r, 30), "#EC9138"));
-      trait("M148 72 Q144 94 149 116", 0.8, 0.5);
-      forme("M148 68 C150 60 146 54 152 48 L161 51 C157 57 159 62 161 68 Q154 72 148 68 Z", "#6F8A45");
+      ombre(144, 124, 36);
+      [[112, 15], [176, 15], [126, 17], [162, 17], [144, 18]].forEach(([x, r]) => forme(rond(x, 94, r, 30), "#EC9138"));
+      trait("M138 72 Q134 94 139 116", 0.8, 0.5);
+      forme("M138 68 C140 60 136 54 142 48 L151 51 C147 57 149 62 151 68 Q144 72 138 68 Z", "#6F8A45");
       bol(76, 78, 64, 46, "#D9C39A", "#EE9B38");
       semer(76, 78, 50, 12, 22, (x, y, i) => {
         if (i % 4 === 0) cube(x, y, 6.5, "#FFFBEF");
@@ -591,9 +591,227 @@ const Illustrations = (() => {
       forme("M152 78 L146 72 L186 74 L184 79 Z", "#D9E6E4", 1);
       forme(poser("M0 16 L1 7 L9 8 L8 4 L15 -3 L12 -4 L13 -9 L8 -8 L7 -11 L3 -6 L4 -14 L0 -20 L-4 -14 L-3 -6 L-7 -11 L-8 -8 L-13 -9 L-12 -4 L-15 -3 L-8 4 L-9 8 L-1 7 Z", 142, 130, -24, 0.85), "#D0482A", 1);
       vapeur(78, 52);
-    }
+    },
 
-    /* (la suite des dessins arrive ici) */
+    // Le flan gonflé et fendu sous la cannelle, avec ses prunes
+    "sericaia"() {
+      platRond(86, 86, 76, "#B65A36", "#E9C06A");
+      forme("M20 84 C24 66 50 60 66 63 C84 56 112 58 122 65 C142 66 154 76 152 86 C146 98 126 104 104 103 C80 108 48 104 36 98 C26 96 18 92 20 84 Z", "#E6B45C");
+      semer(86, 82, 56, 16, 10, (x, y) => tache(rond(x, y, entre(7, 13), entre(3, 5)), "#8F4E26", 0.65), 10);
+      trait("M44 70 Q58 78 54 88 Q62 94 60 100 M76 62 Q86 74 80 84 Q92 92 90 102 M108 62 Q116 72 110 82 Q124 88 124 98 M54 86 Q68 82 80 84 M110 82 Q98 80 84 84", 1.2);
+      semer(86, 82, 58, 17, 44, (x, y) => trait(`M${x} ${y} L${x + 0.8} ${y + 0.4}`, 1.2, 0.5), 5);
+      [[156, 116, 14], [178, 124, 13], [152, 134, 12]].forEach(([x, y, r]) => {
+        forme(rond(x, y, r, r * 0.86), "#6D5A86");
+        trait(`M${x - r * 0.3} ${y - r * 0.75} Q${x + r * 0.2} ${y} ${x - r * 0.1} ${y + r * 0.75}`, 0.8, 0.7);
+        tache(rond(x + r * 0.4, y - r * 0.3, r * 0.2, r * 0.25), "#C9BEDD");
+      });
+      feuille(158, 103, -50, 0.8);
+    },
+
+    // La purée « ciel et terre », le boudin grillé et une pomme
+    "himmel-un-aad"() {
+      assiette(84, 104, 80);
+      // La purée, avec les creux laissés par la cuillère
+      forme("M18 98 C16 90 24 84 30 84 C30 74 42 68 50 72 C54 60 74 58 80 68 C92 64 104 72 102 82 C114 84 116 98 106 102 C100 110 84 108 78 110 C66 116 52 110 46 110 C34 112 20 108 18 98 Z", "#F6E6AE");
+      trait("M32 94 C36 86 46 88 46 94 C44 99 37 98 38 94 M56 82 C62 74 76 76 76 84 C74 91 62 90 64 84 M72 102 C78 94 90 96 90 102 C88 106 80 105 81 101 M50 72 Q50 77 54 79 M102 82 Q97 82 95 86", 1, 0.75);
+      const boudin = (x, y, angle) => {
+        forme(poser("M-13 -4 C-13 -12 13 -12 13 -4 L13 4 C13 12 -13 12 -13 4 Z", x, y, angle), "#5A3036");
+        forme(rond(x, y - 4, 13, 7, angle), "#7A4248");
+        [[-5, -5], [3, -7], [5, -2], [-2, -2]].forEach(([u, v]) => grain(x + u, y + v, 1.7, "#E8C9B8"));
+      };
+      boudin(112, 82, 6);
+      boudin(134, 94, 10);
+      boudin(110, 104, 4);
+      semer(64, 76, 24, 9, 9, (x, y) => {
+        forme(poser("M-10 3 C-7 -7 7 -7 10 3 C5 -3 -5 -3 -10 3 Z", x, y, entre(-70, 70)), "#A85E2A", 0.9); // les oignons dorés
+      }, 9);
+      forme("M168 78 C158 70 144 78 146 96 C148 112 158 120 168 116 C178 120 190 112 191 96 C192 78 178 70 168 78 Z", "#C8442F");
+      tache(rond(156, 90, 5, 9, 14), "#F0A48A");
+      trait("M168 79 Q166 70 171 62", 1.8);
+      feuille(170, 69, -20, 0.9);
+      vapeur(70, 52);
+    },
+
+    // La soupe crémeuse au poisson fumé et son pain grillé
+    "cullen-skink"() {
+      bol(82, 82, 66, 46, "#5E8FB0", "#F7EBCB");
+      semer(82, 82, 50, 12, 14, (x, y, i) => {
+        if (i % 2) cube(x, y, 7, "#EFD488");
+        else {
+          forme(poser("M-11 1 C-8 -6 6 -7 12 -2 C8 5 -6 6 -11 1 Z", x, y, entre(-25, 25)), "#F0BE78", 1);
+          trait(poser("M-5 -3 L-3 3 M1 -4 L3 3", x, y), 0.7, 0.7);
+        }
+      }, 15);
+      semer(82, 82, 46, 11, 18, (x, y) => forme(poser("M-2 0 L0 -2 L2 0 L0 2 Z", x, y), "#6F8F3C", 0.6), 8);
+      forme("M136 106 C130 98 138 90 148 92 L178 98 C188 100 190 110 184 114 L180 134 L132 126 Z", "#A9672F");
+      forme("M140 106 C136 100 141 96 149 97 L176 102 C183 104 184 109 179 112 L176 129 L137 122 Z", "#EBC27A", 1);
+      trait("M148 104 L145 118 M158 105 L155 121 M168 107 L165 123", 1, 0.45);
+      poisson(44, 131, -4, 0.95, "#DDA548");
+      vapeur(70, 52);
+    },
+
+    // Le blé au pavot et aux noix, la cuillère à miel et un épi
+    "kutia"() {
+      forme(poser("M0 -2 L60 -2 L60 2 L0 2 Z", 120, 66, -44), "#B98552");
+      const epi = (x, y, angle) => {
+        trait(poser("M0 0 Q30 4 62 0", x, y, angle), 1.4);
+        for (let i = 0; i < 6; i++) [-1, 1].forEach((s) => {
+          forme(poser(`M0 0 C3 ${s * -2} 9 ${s * 1} 12 ${s * 6} C6 ${s * 8} 1 ${s * 5} 0 0 Z`, x + Math.cos((angle * Math.PI) / 180) * (30 + i * 7), y + Math.sin((angle * Math.PI) / 180) * (30 + i * 7), angle), "#E5B44E", 0.9);
+        });
+      };
+      bol(86, 78, 66, 48, "#B5402F", "#DDBD83");
+      // Un motif peint sur le bol
+      [[44, 102], [66, 112], [106, 112], [128, 102]].forEach(([x, y]) => {
+        forme(rond(x, y, 4.5), "#F1C64F", 0.9);
+        [0, 72, 144, 216, 288].forEach((a) => forme(rond(x + Math.cos(a / 57.3) * 6.5, y + Math.sin(a / 57.3) * 6.5, 3), "#FFF7E6", 0.7));
+      });
+      semer(86, 78, 52, 13, 46, (x, y) => forme(poser("M-4 0 Q0 -4 4 0 Q0 4 -4 0 Z", x, y, entre(0, 180)), "#E9C98C", 0.7), 7);
+      semer(86, 78, 52, 13, 60, (x, y) => trait(`M${x} ${y} L${x + 0.6} ${y + 0.4}`, 1.8), 5);
+      [[62, 74], [94, 82], [112, 72]].forEach(([x, y]) => {
+        forme(`M${x - 9} ${y} C${x - 10} ${y - 8} ${x - 2} ${y - 9} ${x} ${y - 5} C${x + 3} ${y - 9} ${x + 10} ${y - 7} ${x + 9} ${y} C${x + 9} ${y + 6} ${x + 2} ${y + 6} ${x} ${y + 3} C${x - 2} ${y + 6} ${x - 9} ${y + 6} ${x - 9} ${y} Z`, "#B5793F");
+        trait(`M${x - 5} ${y - 4} Q${x - 3} ${y} ${x - 6} ${y + 3} M${x + 5} ${y - 4} Q${x + 3} ${y} ${x + 6} ${y + 3}`, 0.8);
+      });
+      [[78, 84], [100, 72], [124, 80]].forEach(([x, y]) => grain(x, y, 3.8, "#5B2F35"));
+      epi(116, 134, -12);
+    },
+
+    // Les petits gâteaux hauts, avec leur confiture et leur anneau de sucre
+    "runebergintorttu"() {
+      assiette(100, 112, 84, "#E3ECEB");
+      const gateau = (x, y, r, h) => {
+        disque(x, y, r, h, "#B9773A", 0.32);
+        trait(`M${x - r * 0.7} ${y + h * 0.5} L${x - r * 0.64} ${y + h * 0.5} M${x - r * 0.2} ${y + h * 0.9} L${x - r * 0.1} ${y + h * 0.9} M${x + r * 0.4} ${y + h * 0.6} L${x + r * 0.5} ${y + h * 0.6} M${x + r * 0.1} ${y + h * 0.6} L${x + r * 0.16} ${y + h * 0.66} M${x + r * 0.72} ${y + h * 0.9} L${x + r * 0.76} ${y + h * 0.86}`, 1.6, 0.6);
+        forme(rond(x, y - 1, r * 0.72, r * 0.23), "#FFFDF6", 1);
+        forme(rond(x, y - 2, r * 0.5, r * 0.15), "#C22F45", 1);
+        tache(rond(x - r * 0.14, y - 3, r * 0.14, r * 0.04), "#F0A0A8");
+      };
+      gateau(64, 58, 29, 46);
+      gateau(130, 66, 32, 48);
+      [[86, 124, -10], [98, 130, 24]].forEach(([x, y, a]) => amande(x, y, a, 0.9));
+      const framboise = (x, y) => {
+        forme(`M${x - 8} ${y - 5} C${x - 9} ${y + 6} ${x - 2} ${y + 11} ${x} ${y + 11} C${x + 3} ${y + 11} ${x + 9} ${y + 6} ${x + 8} ${y - 5} Z`, "#C22F45");
+        [[-4, -2], [2, -3], [-2, 3], [4, 2], [0, 7]].forEach(([u, v]) => trait(rond(x + u, y + v, 2.4), 0.6, 0.8));
+        brin(x, y - 4, 0.3);
+      };
+      framboise(46, 120);
+      framboise(62, 128);
+    },
+
+    // Les boulettes vertes couronnées de grenade, et une demi-grenade
+    "pkhali"() {
+      assiette(94, 104, 84);
+      const boulette = (x, y, r) => {
+        forme(rond(x, y, r, r * 0.86), alea() > 0.5 ? "#5F8040" : "#6E8E48");
+        semer(x, y, r * 0.75, r * 0.6, 9, (u, v) => trait(poser("M-2 0 Q0 -2 2 0", u, v, entre(0, 180)), 0.8, 0.6), 7);
+        [[-3, 0], [3, -1], [0, 3]].forEach(([u, v]) => grain(x + u, y - r * 0.5 + v, 2.9, "#C2273F"));
+      };
+      [[72, 72, 20], [112, 72, 20], [48, 94, 21], [92, 98, 22], [134, 94, 20]].forEach(([x, y, r]) => boulette(x, y, r));
+      forme(rond(168, 112, 25, 23), "#C8453F");
+      forme("M162 91 L158 82 L165 86 L169 79 L172 86 L179 83 L175 92 Z", "#C8453F", 1);
+      forme(rond(166, 113, 19, 17), "#F5E2B8", 1);
+      semer(166, 113, 15, 13, 26, (x, y) => grain(x, y, 3, "#B5203A"), 6.4);
+      [[134, 134], [144, 138], [126, 138]].forEach(([x, y]) => grain(x, y, 3, "#C2273F"));
+    },
+
+    // Le pot en laiton qui déborde de riz doré, sur une feuille de bananier
+    "sakkarai-pongal"() {
+      forme("M6 122 C36 100 90 96 136 102 C164 104 184 112 196 120 C176 136 130 144 88 142 C52 142 22 136 6 122 Z", "#6F9A45");
+      trait("M10 122 Q100 116 192 120", 1.1);
+      for (let i = 0; i < 9; i++) trait(`M${30 + i * 18} 120 L${22 + i * 18} ${108 - (i > 1 && i < 7 ? 5 : 0)} M${30 + i * 18} 120 L${24 + i * 18} ${132 + (i > 1 && i < 7 ? 5 : 0)}`, 0.6, 0.5);
+      ombre(100, 128, 50);
+      forme("M60 62 C56 70 44 78 42 94 C40 116 66 130 100 130 C134 130 160 116 158 94 C156 78 144 70 140 62 Z", "#D9A637");
+      trait("M46 86 Q100 104 154 86 M47 92 Q100 110 153 92", 0.9, 0.6);
+      tache(rond(66, 100, 6, 14, 14), "#FBE6A0");
+      forme(rond(100, 60, 50, 13), "#E5B648");
+      forme("M58 58 C60 42 78 32 100 32 C124 32 140 42 142 58 C140 68 132 66 128 74 C122 80 118 68 106 68 C90 68 64 70 58 58 Z", "#C98A3C");
+      semer(100, 50, 36, 15, 40, (x, y) => trait(poser("M-2.4 0 Q0 -1.6 2.4 0", x, y, entre(0, 180)), 0.9, 0.6), 6);
+      const cajou = (x, y, a) => forme(poser("M-9 2 C-10 -8 8 -9 9 2 C8 6 3 5 3 2 C2 -2 -3 -2 -4 2 C-4 6 -8 6 -9 2 Z", x, y, a), "#F3DDA4");
+      cajou(82, 44, -20); cajou(104, 40, 30); cajou(120, 50, -40); cajou(96, 56, 10);
+      [[70, 54], [112, 60], [92, 34], [128, 58]].forEach(([x, y]) => grain(x, y, 3.6, "#6B3532"));
+    },
+
+    // La cocotte de porc caramélisé et ses œufs bruns
+    "thit-kho-trung"() {
+      marmite(96, 78, 70, 46, "#7B5540", "#A8541F");
+      const oeuf = (x, y, a) => {
+        forme(rond(x, y, 15, 11, a), "#D9A066");
+        tache(rond(x - 4, y - 4, 4.5, 2.4, a), "#F6DDB4");
+      };
+      const porc = (x, y, k = 1) => {
+        forme(poser("M-13 -5 L2 -11 L14 -5 L13 5 L-1 11 L-13 5 Z", x, y, 0, k), "#B5602F");
+        forme(poser("M-13 -5 L2 -11 L14 -5 L-1 1 Z", x, y, 0, k), "#8F3F20", 1);
+        trait(poser("M-13 0 L-1 6 L13 0", x, y, 0, k), 0.8, 0.8);
+        tache(poser("M-13 0 L-1 6 L13 0 L13 3 L-1 9 L-13 3 Z", x, y, 0, k), "#F0D2AE");
+      };
+      oeuf(62, 70, -8);
+      porc(92, 66);
+      oeuf(124, 70, 10);
+      porc(48, 82, 0.9);
+      porc(146, 82, 0.85);
+      oeuf(94, 84, 4);
+      porc(70, 86, 0.95);
+      porc(122, 86, 0.95);
+      forme("M26 80 C40 100 152 100 166 80 C160 96 128 102 96 102 C64 102 32 96 26 80 Z", "#7B5540", 1);
+      forme("M74 58 C82 50 94 48 104 51 C98 57 86 62 77 62 Z", "#C8342B", 1);
+      brin(108, 62, 0.5);
+      vapeur(98, 42);
+    },
+
+    // La bouillie de haricots rouges et ses boulettes de riz toutes blanches
+    "patjuk"() {
+      forme(poser("M-40 -2 L30 -3 L30 3 L-40 2 Z", 138, 124, -8), "#C9A45C");
+      forme(poser("M28 -3 C34 -10 52 -9 54 0 C52 9 34 10 28 3 Z", 138, 124, -8), "#DDBB74");
+      bol(90, 80, 70, 46, "#2F3B48", "#8A3B3E");
+      trait("M42 90 Q60 100 84 101", 0.9, 0.5);
+      [[62, 78], [90, 74], [118, 79], [78, 87], [106, 88]].forEach(([x, y]) => {
+        forme(rond(x, y, 10, 8), "#FFFDF6");
+        trait(`M${x - 5} ${y + 3} Q${x} ${y + 6} ${x + 5} ${y + 3}`, 0.7, 0.5);
+      });
+      [[44, 82], [134, 84], [104, 70], [74, 71], [92, 95]].forEach(([x, y]) => grain(x, y, 3.6, "#6A2329"));
+      vapeur(90, 48);
+      [[30, 134], [42, 138], [52, 133]].forEach(([x, y]) => grain(x, y, 4.2, "#8F2E33"));
+    },
+
+    // Les « trois trésors de la terre » sautés : aubergine, pomme de terre, poivron
+    "di-san-xian"() {
+      assiette(96, 100, 86, "#DCE8EC");
+      tache(rond(96, 94, 60, 20), "#9A5A2C", 0.8);
+      semer(96, 84, 52, 19, 24, (x, y, i) => {
+        const a = entre(-40, 40);
+        if (i % 3 === 0) {
+          forme(poser("M-15 -4 C-6 -11 10 -10 15 -2 L10 8 L-11 8 Z", x, y, a), "#6E4468");
+          forme(poser("M-11 8 L10 8 L12 4 L-13 3 Z", x, y, a), "#E5CF9E", 0.9);
+        } else if (i % 3 === 1) {
+          forme(poser("M-13 -2 C-9 -10 8 -10 13 -3 C13 5 6 9 -2 9 C-10 8 -14 4 -13 -2 Z", x, y, a), "#EDBF55");
+          trait(poser("M-8 2 Q0 6 8 1", x, y, a), 0.7, 0.6);
+        } else {
+          forme(poser("M-14 -3 C-6 -9 6 -4 14 -8 L12 3 C4 8 -6 2 -13 6 Z", x, y, a), "#5F9040");
+          trait(poser("M-10 1 Q0 -3 9 -2", x, y, a), 0.7, 0.6);
+        }
+      }, 17);
+      semer(96, 80, 46, 16, 18, (x, y) => forme(rond(x, y, 1.9), "#FFF7E0", 0.6), 9);
+      baguettes(140, 122, -14);
+      vapeur(94, 50);
+    },
+
+    // Le pain rond doré, posé à côté du feu de camp
+    "damper"() {
+      ombre(70, 118, 60);
+      forme("M12 100 C10 72 36 54 70 54 C104 54 130 72 128 100 C126 118 104 124 70 124 C36 124 14 118 12 100 Z", "#D59A4E");
+      tache("M24 90 C28 70 50 60 72 60 C96 60 114 72 116 88 C100 78 40 78 24 90 Z", "#EBC078");
+      forme("M30 82 C50 76 90 76 112 84 C92 88 50 88 30 82 Z", "#F7E4B8", 1);
+      forme("M64 60 C70 70 76 96 74 112 C68 98 60 74 64 60 Z", "#F7E4B8", 1);
+      semer(70, 98, 46, 16, 18, (x, y) => trait(`M${x} ${y} L${x + 1.6} ${y + 0.4}`, 1.1, 0.5), 9);
+      // Le feu : les flammes, puis les bûches devant
+      forme("M134 118 C124 100 138 92 138 76 C150 84 150 92 152 98 C156 88 154 78 162 64 C166 84 182 90 184 104 C186 112 182 118 176 122 Z", "#E5702E");
+      forme("M146 120 C140 108 150 104 152 94 C158 100 158 106 160 110 C164 104 164 98 168 94 C170 106 176 112 170 121 Z", "#F3C644", 1);
+      [[158, 124, 12], [160, 124, -14]].forEach(([x, y, a]) => {
+        forme(poser("M-34 -5 L32 -5 C36 -3 36 3 32 5 L-34 5 Z", x, y, a), "#8A5A36");
+        forme(poser("M-36 -5 C-31 -5 -31 5 -36 5 C-40 4 -40 -4 -36 -5 Z", x, y, a), "#D9B37E", 0.9);
+        trait(poser("M-22 -1 L4 -1 M-8 2 L22 2", x, y, a), 0.7, 0.6);
+      });
+      trait("M146 62 L147 60 M176 70 L178 67 M162 50 L162 47", 1.6, 0.7);
+    }
   };
 
 
